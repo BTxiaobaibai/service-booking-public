@@ -1,14 +1,49 @@
 # PC 管理后台
 
-Vue 3、Element Plus 和 Pinia 构成的管理后台。运营人员通过工作台和预约详情处理业务，管理员还可维护门店、项目分类、账号权限和查看操作日志。
+面向门店运营和管理员。日常从工作台查看预约、签到和处理异常，也可维护门店资料、服务项目和分类。账号权限、顾客档案和操作日志由管理员负责。登录页还可进入独立的游客演示。
 
-## 代码入口
+[预约管理截图](../../design/screenshots/admin-bookings.webp) · [项目管理截图](../../design/screenshots/admin-services.webp) · [账号与权限截图](../../design/screenshots/admin-accounts.webp)
 
-| 目录或文件 | 职责 |
+## 技术栈
+
+| 用途 | 技术 |
 | --- | --- |
-| `src/router/`、`src/layouts/`、`src/views/` | 管理路由、页面布局和功能页 |
-| `src/api/`、`src/stores/` | HTTP 请求、登录会话和页面状态 |
-| `src/components/`、[Element Plus 组件入口](src/plugins/element-plus.js) | 通用交互组件、组件注册与样式 |
+| 界面 | Vue 3、Element Plus、Sass |
+| 导航与状态 | Vue Router 管理路由和访问条件，Pinia 保存会话、工作区标签和列表状态 |
+| 接口请求 | Axios 统一处理鉴权和响应 |
+| 开发与构建 | npm、Vite |
+
+## 目录结构
+
+```text
+.
+├── src/
+│   ├── main.js        # Vue 应用入口
+│   ├── router/        # 正式后台路由、角色与工作区定义
+│   ├── layouts/       # 后台导航与工作区布局
+│   ├── views/         # 工作台、预约、项目和账号等业务页
+│   ├── components/    # 通用表单、弹框和导航组件
+│   ├── plugins/       # Element Plus 组件注册
+│   ├── api/           # 业务接口与 Axios 封装
+│   ├── stores/        # 登录、页签和列表状态
+│   └── styles/        # 主题和公共样式
+├── tourist/
+│   ├── main.js        # 独立的游客入口
+│   ├── router.js      # 游客路由
+│   ├── api/           # 基于演示数据的模拟接口
+│   ├── fixtures/      # 演示数据
+│   ├── tests/         # 游客版测试
+│   └── vite.config.js # 游客版独立构建配置
+├── tests/            # 正式后台测试
+└── vite.config.js    # 正式后台构建与本地联调配置
+```
+
+## 关键设计
+
+- **工作区和权限**　[工作区路由](src/router/workspace.js)描述每个页面的角色、侧栏入口和页签行为。路由守卫根据 Pinia 会话决定页面能否打开，后端继续校验每个业务请求的权限。
+- **游客演示**　游客版复用可演示的页面组件，通过独立入口加载[演示数据与模拟接口](tourist/api/)。正式版使用[真实 API](src/api/)。两套入口各自构建和测试，游客操作只影响演示会话。
+
+[后台前端说明](../../docs/reference/admin-frontend-notes.md) · [设计留档](../../design/README.md)
 
 ## 拉取代码后本地启动
 
@@ -20,24 +55,17 @@ npm ci
 npm run dev
 ```
 
-打开 [PC 管理后台](http://127.0.0.1:5174)，用本机开发管理员登录。默认 API 为 `http://127.0.0.1:8000`。要连接另一套开发环境，在本应用的 `.env.development.local` 设置 `VITE_API_BASE_URL` 并重启。`npm run dev` 默认自动构建并启动游客版。发布构建和本地预览见[PC 管理后台部署](../../启动教程.md#18-pc-管理后台)和[游客演示说明](../../启动教程.md#19-pc-后台游客演示)。
+打开 [PC 管理后台](http://127.0.0.1:5174)，用本机开发管理员登录。默认 API 为 `http://127.0.0.1:8000`。要连接另一套开发环境，在本应用的 `.env.development.local` 设置 `VITE_API_BASE_URL` 并重启。`npm run dev` 默认构建并提供游客版，可从登录页进入。
 
-## CI 与发布产物
+### 构建与预览
 
-后台 CI 对两个入口分别运行测试和构建。`npm run build` 输出 `dist`，`npm run build:tourist` 输出 `dist-tourist`。游客版独立发布并提供 `/tourist/` 路由。路由配置按[游客演示部署](../../启动教程.md#19-pc-后台游客演示)核对。测试 ECS 的两份产物由同一次 [PC 发布](../../启动教程.md#43-日常发布更新与故障定位)更新。
+正式包构建前在 `.env.production.local` 设置 `VITE_API_BASE_URL`。本地预览正式包和游客版时，先完成两项构建。
 
-## 页面效果
+| 命令 | 用途 |
+| --- | --- |
+| `npm run build` | 构建正式后台，输出到 `dist/` |
+| `npm run build:tourist` | 构建游客版，输出到 `dist-tourist/` |
+| `npm run preview` | 在 `http://127.0.0.1:5174` 预览构建产物，游客入口位于 `/tourist/` |
+| `npm run preview:tourist` | 仅预览游客版，构建后打开 `http://127.0.0.1:5176/tourist/`，无需启动后端 |
 
-### 预约管理
-
-[![后台预约管理列表，展示日期筛选和预约状态](../../design/screenshots/admin-bookings.webp)](../../design/screenshots/admin-bookings.webp)
-
-### 项目管理
-
-[![后台项目管理列表，展示项目分类、时长与上下架入口](../../design/screenshots/admin-services.webp)](../../design/screenshots/admin-services.webp)
-
-### 账号与权限
-
-[![后台账号管理列表，展示登录方式、角色和启停状态](../../design/screenshots/admin-accounts.webp)](../../design/screenshots/admin-accounts.webp)
-
-[后台前端说明](../../docs/reference/admin-frontend-notes.md) · [设计留档](../../design/README.md)
+线上构建和 Nginx 配置见[PC 管理后台部署](../../启动教程.md#18-pc-管理后台)和[游客演示部署](../../启动教程.md#19-pc-后台游客演示)。测试 ECS 的两份产物由同一次 [PC 发布](../../启动教程.md#43-日常发布更新与故障定位)更新。
