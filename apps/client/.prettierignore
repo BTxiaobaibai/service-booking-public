@@ -1,0 +1,6 @@
+# 只格式化手写客户端文件，依赖、配置私密值和构建产物由各自工具维护。
+node_modules/
+dist/
+unpackage/
+package-lock.json
+.env*

@@ -1,0 +1,11 @@
+# Conda 环境清单：指定 Python 与 pip，项目库另由 requirements.txt 安装。
+# 创建后的环境名称，供conda activate选择；不是数据库名称。
+name: service-booking-dev
+# 下载Python和pip的软件渠道；nodefaults避免自动加入其他默认渠道。
+channels:
+  - conda-forge
+  - nodefaults
+# 这里只管理解释器和安装工具，不重复维护requirements.txt中的应用库。
+dependencies:
+  - python=3.13.16
+  - pip

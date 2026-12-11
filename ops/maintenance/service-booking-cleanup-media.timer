@@ -1,0 +1,11 @@
+# 测试环境的失效图片清理，每天北京时间 03:30 执行。
+[Unit]
+Description=Clean expired Service Booking test media
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 Asia/Shanghai
+Unit=service-booking-maintenance@cleanup-media.service
+Persistent=false
+
+[Install]
+WantedBy=timers.target

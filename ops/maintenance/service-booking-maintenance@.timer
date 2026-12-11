@@ -1,0 +1,10 @@
+# 测试环境每日维护排程，服务器下线错过时间后补跑一次。
+[Unit]
+Description=Run Service Booking test maintenance daily (%i)
+
+[Timer]
+OnCalendar=*-*-* 02:00:00 Asia/Shanghai
+Persistent=true
+
+[Install]
+WantedBy=timers.target

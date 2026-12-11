@@ -1,0 +1,42 @@
+// 后台主题：集中维护品牌色、文字层级和常用间距。
+:root {
+  --font-family: 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+  --font-caption: 0.8125rem;
+  --font-body: 0.875rem;
+  --font-emphasis: 1rem;
+  --font-section: 1.125rem;
+  --font-page-compact: 1.25rem;
+  --font-page: 1.5rem;
+  --font-brand-compact: 1.75rem;
+  --font-brand: 2rem;
+
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 24px;
+
+  --brand-primary: #14505d;
+  --brand-deep: #092f3b;
+  --brand-bg: #f7f5ef;
+  --brand-paper: #faf8f2;
+  --brand-card: #fffefa;
+  --brand-text: #243c43;
+  --brand-muted: #556b6e;
+  --brand-soft: #eaf1f1;
+  --brand-line: #e4e9e5;
+
+  --el-color-primary: #14505d;
+  --el-color-primary-light-3: #587d84;
+  --el-color-primary-light-5: #87a2a6;
+  --el-color-primary-light-7: #b4c7c9;
+  --el-color-primary-light-8: #ccd9db;
+  --el-color-primary-light-9: #eaf1f1;
+  --el-color-primary-dark-2: #092f3b;
+  --el-text-color-primary: var(--brand-text);
+  --el-font-family: var(--font-family);
+  --el-font-size-extra-small: var(--font-caption);
+  --el-font-size-small: var(--font-caption);
+  --el-font-size-base: var(--font-body);
+  --el-font-size-medium: var(--font-emphasis);
+  --el-font-size-large: var(--font-section);
+  --el-font-size-extra-large: var(--font-page-compact);
+}

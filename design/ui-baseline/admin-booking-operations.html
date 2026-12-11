@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<!-- PC 预约详情交互留档，使用可重置的预约样例演示签到与完成。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · PC 预约详情</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { padding: 16px; }</style>
+</head>
+<body>
+<div id="ruoyao-booking-operations">
+  <div class="demo-tools" aria-label="演示控制">
+    <label for="ry-operation-scenario">演示场景</label>
+    <select id="ry-operation-scenario" data-scenario>
+      <option value="ready">已预约 · 可签到</option>
+      <option value="early">提前到店</option>
+      <option value="serving">已签到 · 服务中</option>
+      <option value="missed">漏签到 · 待结单</option>
+      <option value="completed">已完成</option>
+    </select>
+    <button class="action" type="button" data-reset>重置演示</button>
+  </div>
+
+  <div class="stage">
+    <div class="product" data-product>
+      <aside class="sidebar" aria-label="后台导航">
+        <div class="brand">
+          <img class="brand-mark" src="brand-logo.webp" alt="">
+          <div><strong>若瑶安康堂</strong><small>管理后台</small></div>
+        </div>
+        <div class="nav-item"><i data-lucide="layout-dashboard" aria-hidden="true"></i>工作台</div>
+        <button class="nav-item selected" type="button" data-page="list"><i data-lucide="calendar-days" aria-hidden="true"></i>预约管理</button>
+        <div class="nav-item"><i data-lucide="shield" aria-hidden="true"></i>账号安全</div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <nav class="crumbs" aria-label="当前位置">
+            <span>工作台</span><span aria-hidden="true">/</span>
+            <button type="button" class="text-action" data-page="list">预约管理</button><span aria-hidden="true">/</span>
+            <span data-crumb aria-current="page">预约详情</span>
+          </nav>
+          <span class="account"><span class="avatar" aria-hidden="true">运</span><span>演示运营</span></span>
+        </header>
+        <nav class="tabs" aria-label="已打开页面">
+          <span class="tab">工作台</span>
+          <button class="tab" type="button" data-tab="list" data-page="list">预约列表</button>
+          <span class="tab tab-detail" data-tab="detail" aria-current="page">
+            <button type="button" data-page="detail">预约详情</button>
+            <button type="button" class="close-tab" data-close-tab aria-label="关闭预约详情">×</button>
+          </span>
+        </nav>
+
+        <section class="body" data-detail aria-labelledby="ry-operation-heading">
+          <div class="heading">
+            <h1 id="ry-operation-heading">预约详情</h1>
+            <button class="action" type="button" data-page="list">返回列表</button>
+          </div>
+          <div class="summary">
+            <div>
+              <p class="muted">预约 #1042</p>
+              <div class="service-title">
+                <h2>肩颈舒缓</h2><span class="status" data-status aria-live="polite">已预约</span>
+              </div>
+            </div>
+            <div class="operation">
+              <div class="operation-buttons">
+                <button type="button" class="action" data-action="note">补记完成</button>
+                <button type="button" class="action primary" data-action="check-in">到店签到</button>
+                <button type="button" class="action primary" data-action="complete" hidden>完成服务</button>
+              </div>
+              <p class="muted" data-action-hint hidden></p>
+            </div>
+          </div>
+          <div class="details">
+            <section class="information" aria-labelledby="ry-operation-information">
+              <h3 id="ry-operation-information">预约资料</h3>
+              <dl class="fields">
+                <div><dt>预约时段</dt><dd><time datetime="2026-12-04T14:30:00+08:00">2026-12-04</time> <span class="numbers">14:30–15:00</span></dd></div>
+                <div><dt>预约联系电话</dt><dd><span class="numbers" data-phone>138 **** 0000</span><button class="text-action" type="button" data-phone-toggle>查看号码</button></dd></div>
+                <div><dt>到店备注</dt><dd>第一次到店，希望安排靠窗的位置。</dd></div>
+                <div data-completion-field hidden><dt>完成备注</dt><dd data-completion-note></dd></div>
+              </dl>
+            </section>
+            <section class="activity" aria-labelledby="ry-operation-history">
+              <h3 id="ry-operation-history">操作记录</h3>
+              <ol class="history" data-history aria-live="polite">
+                <li><strong>提交预约</strong><time class="muted numbers">2026-12-04 09:06</time></li>
+              </ol>
+            </section>
+          </div>
+        </section>
+
+        <section class="body" data-list hidden aria-labelledby="ry-operation-list-heading">
+          <div class="heading"><h1 id="ry-operation-list-heading">预约列表</h1></div>
+          <div class="list-header"><span>预约时段</span><span>服务项目</span><span>状态</span><span>操作</span></div>
+          <div class="list-row"><span class="numbers">2026-12-04<br>14:30–15:00</span><span>肩颈舒缓</span><span><span class="status" data-list-status>已预约</span></span><button class="text-action" type="button" data-page="detail">详情</button></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="layer" data-layer hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="ry-operation-dialog-title">
+        <div class="dialog-heading">
+          <h2 id="ry-operation-dialog-title" data-dialog-title>到店签到</h2>
+          <button type="button" class="text-action close-dialog" data-close-dialog aria-label="关闭弹框">×</button>
+        </div>
+        <div class="dialog-order"><span>肩颈舒缓 · #1042</span><span class="muted numbers">14:30–15:00</span></div>
+        <form data-operation-form novalidate>
+          <div class="dialog-field" data-code-field>
+            <label for="ry-operation-code">六位签到码</label>
+            <input id="ry-operation-code" name="check_in_code" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="输入顾客出示的签到码" aria-describedby="ry-operation-error">
+            <p class="muted">由顾客出示，演示码 <kbd class="numbers">048206</kbd>。</p>
+          </div>
+          <p data-confirm-copy hidden>请确认服务已经结束，完成后会更新本单状态。</p>
+          <div class="dialog-field" data-note-field hidden>
+            <label for="ry-operation-note">完成备注 <span class="muted">必填</span></label>
+            <textarea id="ry-operation-note" name="completion_note" rows="3" maxlength="500" placeholder="填写实际完成情况" aria-describedby="ry-operation-error"></textarea>
+            <p class="muted">备注仅门店工作人员可见。</p>
+          </div>
+          <p id="ry-operation-error" class="error" role="alert" data-error hidden></p>
+          <div class="dialog-actions">
+            <button class="action" type="button" data-close-dialog>取消</button>
+            <button class="action primary" type="button" data-confirm>确认签到</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="toast" data-toast role="status" hidden></div>
+  </div>
+</div>
+
+<style>
+  #ruoyao-booking-operations {
+    --ry-paper: #f7f5ef;
+    --ry-panel: #fffefa;
+    --ry-deep: #092f3b;
+    --ry-primary: #14505d;
+    --ry-on-primary: #fffefa;
+    --ry-side-text: #e9f1f1;
+    --ry-side-active: #235d68;
+    --ry-line: #dbe4e0;
+    --ry-soft: #e8efef;
+    --ry-ink: #243c43;
+    --ry-muted: #52696c;
+    --ry-error: #9e352d;
+    --ry-green: #286044;
+    --ry-green-soft: #e8f2ea;
+    color: var(--ry-ink);
+    font: 400 .875rem/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  #ruoyao-booking-operations *, #ruoyao-booking-operations *::before { box-sizing: border-box; }
+  #ruoyao-booking-operations [hidden] { display: none !important; }
+  #ruoyao-booking-operations h1, #ruoyao-booking-operations h2, #ruoyao-booking-operations h3,
+  #ruoyao-booking-operations p, #ruoyao-booking-operations dl, #ruoyao-booking-operations dd { margin: 0; }
+  #ruoyao-booking-operations h1 { font-size: 1.5rem; line-height: 1.25; color: var(--ry-deep); }
+  #ruoyao-booking-operations h2 { font-size: 1.25rem; color: var(--ry-deep); }
+  #ruoyao-booking-operations h3 { font-size: 1rem; color: var(--ry-deep); }
+  #ruoyao-booking-operations button, #ruoyao-booking-operations input, #ruoyao-booking-operations select,
+  #ruoyao-booking-operations textarea { font: inherit; }
+  #ruoyao-booking-operations button:not(:disabled), #ruoyao-booking-operations select { cursor: var(--cursor-interaction, pointer); }
+  #ruoyao-booking-operations button:disabled { opacity: .52; }
+  #ruoyao-booking-operations .muted { color: var(--ry-muted); font-size: .8125rem; }
+  #ruoyao-booking-operations .numbers { font-variant-numeric: tabular-nums; }
+  #ruoyao-booking-operations .demo-tools {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 100px 10px 0;
+    color: var(--foreground, var(--ry-ink));
+  }
+  #ruoyao-booking-operations .demo-tools select, #ruoyao-booking-operations .action {
+    min-height: 34px; padding: 5px 11px; border: 1px solid #bdcecc;
+    border-radius: 5px; background: var(--ry-panel); color: var(--ry-ink);
+  }
+  #ruoyao-booking-operations .demo-tools button { margin-left: 4px; }
+  #ruoyao-booking-operations .action:hover:not(:disabled) { border-color: var(--ry-primary); color: var(--ry-primary); }
+  #ruoyao-booking-operations .action.primary { background: var(--ry-primary); border-color: var(--ry-primary); color: var(--ry-on-primary); }
+  #ruoyao-booking-operations .action.primary:hover:not(:disabled) { background: var(--ry-deep); color: var(--ry-on-primary); }
+  #ruoyao-booking-operations .stage { position: relative; }
+  #ruoyao-booking-operations .product { display: flex; min-height: 514px; background: var(--ry-paper); }
+  #ruoyao-booking-operations .sidebar { flex: 0 0 172px; background: var(--ry-deep); color: var(--ry-side-text); }
+  #ruoyao-booking-operations .brand { display: flex; align-items: center; gap: 8px; padding: 13px 12px; border-bottom: 1px solid #35535c; }
+  #ruoyao-booking-operations .brand-mark {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 37px; height: 37px; border: 1px solid #aa9869; color: #e2cc94; border-radius: 50%; font-size: .68rem;
+  }
+  #ruoyao-booking-operations .brand small { display: block; color: #c9d8d7; }
+  #ruoyao-booking-operations .nav-item { display: flex; align-items: center; gap: 8px; margin: 5px 8px; padding: 9px 10px; min-height: 38px; }
+  #ruoyao-booking-operations button.nav-item { width: calc(100% - 16px); border: 0; border-radius: 6px; background: var(--ry-side-active); color: inherit; }
+  #ruoyao-booking-operations .workspace { flex: 1; min-width: 0; }
+  #ruoyao-booking-operations .topbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    min-height: 49px; padding: 6px 16px; background: var(--ry-panel); border-bottom: 1px solid var(--ry-line);
+  }
+  #ruoyao-booking-operations .crumbs, #ruoyao-booking-operations .account { display: flex; align-items: center; gap: 6px; }
+  #ruoyao-booking-operations .crumbs { flex-wrap: wrap; color: var(--ry-muted); font-size: .8125rem; }
+  #ruoyao-booking-operations .crumbs [aria-current] { color: var(--ry-ink); font-weight: 600; }
+  #ruoyao-booking-operations .avatar { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ry-soft); color: var(--ry-primary); }
+  #ruoyao-booking-operations .tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px 16px; background: var(--ry-panel); border-bottom: 1px solid var(--ry-line); }
+  #ruoyao-booking-operations .tab {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 1px 8px;
+    color: var(--ry-ink); background: var(--ry-panel); border: 1px solid #c9d8d5; border-radius: 4px;
+  }
+  #ruoyao-booking-operations .tab[aria-current] { background: var(--ry-primary); color: var(--ry-on-primary); border-color: var(--ry-primary); }
+  #ruoyao-booking-operations .tab-detail button { padding: 0; border: 0; color: inherit; background: transparent; }
+  #ruoyao-booking-operations .close-tab { min-width: 16px; }
+  #ruoyao-booking-operations .body { padding: 22px; }
+  #ruoyao-booking-operations .heading, #ruoyao-booking-operations .summary {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  #ruoyao-booking-operations .heading { margin-bottom: 15px; }
+  #ruoyao-booking-operations .summary { padding: 14px 0 18px; border-bottom: 1px solid var(--ry-line); }
+  #ruoyao-booking-operations .service-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  #ruoyao-booking-operations .status { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--ry-soft); color: var(--ry-primary); font-size: .8125rem; white-space: nowrap; }
+  #ruoyao-booking-operations .status[data-state="completed"] { background: var(--ry-green-soft); color: var(--ry-green); }
+  #ruoyao-booking-operations .operation { margin-left: auto; text-align: right; }
+  #ruoyao-booking-operations .operation-buttons, #ruoyao-booking-operations .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  #ruoyao-booking-operations .operation p { margin-top: 5px; }
+  #ruoyao-booking-operations .details { display: flex; gap: 22px; margin-top: 22px; }
+  #ruoyao-booking-operations .information { flex: 1; min-width: 0; }
+  #ruoyao-booking-operations .activity { flex: 0 0 35%; min-width: 0; padding-left: 22px; border-left: 1px solid var(--ry-line); }
+  #ruoyao-booking-operations .fields { margin-top: 8px; }
+  #ruoyao-booking-operations .fields > div { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--ry-line); }
+  #ruoyao-booking-operations .fields dt { flex: 0 0 95px; color: var(--ry-muted); }
+  #ruoyao-booking-operations .fields dd { min-width: 0; overflow-wrap: anywhere; }
+  #ruoyao-booking-operations .text-action { padding: 0; border: 0; color: var(--ry-primary); background: transparent; }
+  #ruoyao-booking-operations .text-action:hover { text-decoration: underline; }
+  #ruoyao-booking-operations .fields button { margin-left: 8px; }
+  #ruoyao-booking-operations .history { margin: 13px 0 0; padding: 0; list-style: none; }
+  #ruoyao-booking-operations .history li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 0 0 14px 16px; border-left: 1px solid var(--ry-line); }
+  #ruoyao-booking-operations .history li:last-child { padding-bottom: 0; border-color: transparent; }
+  #ruoyao-booking-operations .history li::before { content: ""; position: absolute; left: -4px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--ry-primary); }
+  #ruoyao-booking-operations .history strong { font-weight: 500; }
+  #ruoyao-booking-operations .layer { position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center; padding: 12px; background: rgb(9 32 39 / 42%); }
+  #ruoyao-booking-operations .dialog { width: min(100%, 438px); padding: 18px; border-radius: 8px; background: var(--ry-panel); box-shadow: 0 10px 28px rgb(9 47 59 / 18%); }
+  #ruoyao-booking-operations .dialog-heading, #ruoyao-booking-operations .dialog-order { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  #ruoyao-booking-operations .close-dialog { width: 26px; height: 26px; font-size: 1.125rem; }
+  #ruoyao-booking-operations .dialog-order { margin: 11px 0 13px; padding: 8px 10px; background: var(--ry-soft); border-radius: 5px; }
+  #ruoyao-booking-operations .dialog-field { display: flex; flex-direction: column; gap: 5px; }
+  #ruoyao-booking-operations .dialog-field :is(input,textarea) { width: 100%; min-height: 37px; padding: 7px 9px; border: 1px solid #becdcb; border-radius: 4px; background: var(--ry-panel); color: var(--ry-ink); }
+  #ruoyao-booking-operations .dialog-field textarea { resize: vertical; min-height: 78px; }
+  #ruoyao-booking-operations .dialog-actions { margin-top: 15px; }
+  #ruoyao-booking-operations .error { margin-top: 7px; color: var(--ry-error); }
+  #ruoyao-booking-operations .toast { position: absolute; z-index: 3; top: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 7px 12px; border: 1px solid #c6dccd; border-radius: 5px; background: var(--ry-green-soft); color: var(--ry-green); }
+  #ruoyao-booking-operations .list-header, #ruoyao-booking-operations .list-row { display: grid; grid-template-columns: minmax(86px, 1.3fr) minmax(57px, 1fr) minmax(49px, .8fr) minmax(38px, .5fr); align-items: center; gap: 5px; padding: 8px; border-bottom: 1px solid var(--ry-line); }
+  #ruoyao-booking-operations .list-header { background: var(--ry-soft); }
+  #ruoyao-booking-operations .list-row { background: var(--ry-panel); }
+  #ruoyao-booking-operations .list-header > :last-child, #ruoyao-booking-operations .list-row > :last-child { justify-self: end; }
+  @media (max-width: 700px) {
+    #ruoyao-booking-operations .product { flex-direction: column; }
+    #ruoyao-booking-operations .sidebar { flex: none; display: flex; align-items: center; flex-wrap: wrap; }
+    #ruoyao-booking-operations .brand { border: 0; padding: 8px; }
+    #ruoyao-booking-operations .brand small { display: none; }
+    #ruoyao-booking-operations .nav-item:not(.selected) { display: none; }
+    #ruoyao-booking-operations button.nav-item { width: auto; margin-left: auto; }
+  }
+  @media (max-width: 510px) {
+    #ruoyao-booking-operations .demo-tools { padding-right: 0; }
+    #ruoyao-booking-operations .body { padding: 14px; }
+    #ruoyao-booking-operations .account > :last-child { display: none; }
+    #ruoyao-booking-operations .details { flex-direction: column; gap: 16px; margin-top: 14px; }
+    #ruoyao-booking-operations .activity { flex: auto; border-left: 0; padding-left: 0; }
+    #ruoyao-booking-operations .fields dt { flex-basis: 88px; }
+  }
+  @media (pointer: coarse) {
+    #ruoyao-booking-operations .demo-tools select, #ruoyao-booking-operations .action { min-height: 44px; }
+    #ruoyao-booking-operations .dialog-field :is(input,textarea) { font-size: 1rem; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('ruoyao-booking-operations');
+  const get = (selector) => root.querySelector(selector);
+  const scenarioControl = get('[data-scenario]');
+  const product = get('[data-product]');
+  const layer = get('[data-layer]');
+  const form = get('[data-operation-form]');
+  const code = form.elements.check_in_code;
+  const note = form.elements.completion_note;
+  const confirm = get('[data-confirm]');
+  const error = get('[data-error]');
+  const toast = get('[data-toast]');
+  const day = '2026-12-04';
+  const start = 14 * 60 + 30;
+  const end = 15 * 60;
+  const presets = {
+    ready: { now: 14 * 60 + 34 },
+    early: { now: 14 * 60 + 23 },
+    serving: { now: 14 * 60 + 48, checkedInAt: 14 * 60 + 25 },
+    missed: { now: 15 * 60 + 12 },
+    completed: { now: 15 * 60 + 12, checkedInAt: 14 * 60 + 25, completedAt: 14 * 60 + 56 },
+  };
+  const dialogs = {
+    'check-in': { title: '到店签到', confirm: '确认签到' },
+    complete: { title: '完成服务', confirm: '确认完成' },
+    note: { title: '补记完成', confirm: '确认补记' },
+  };
+  let state;
+  let currentAction;
+  let dialogTrigger;
+  let toastTimer;
+
+  function makeState(scenario = 'ready') {
+    return {
+      scenario, now: presets[scenario].now, checkedInAt: null, completedAt: null,
+      completionNote: '', showPhone: false, view: 'detail', detailTab: true,
+      ...presets[scenario],
+    };
+  }
+
+  function status() {
+    if (state.completedAt !== null) return 'completed';
+    return state.checkedInAt !== null ? 'serving' : 'confirmed';
+  }
+
+  function timeText(minutes) {
+    const hour = String(Math.floor(minutes / 60)).padStart(2, '0');
+    const minute = String(minutes % 60).padStart(2, '0');
+    return day + ' ' + hour + ':' + minute;
+  }
+
+  function historyItem(label, minutes) {
+    const row = document.createElement('li');
+    const title = document.createElement('strong');
+    const time = document.createElement('time');
+    title.textContent = label;
+    time.className = 'muted numbers';
+    time.textContent = timeText(minutes);
+    time.dateTime = time.textContent.replace(' ', 'T') + ':00+08:00';
+    row.append(title, time);
+    return row;
+  }
+
+  function render() {
+    const current = status();
+    const statusText = { confirmed: '已预约', serving: '服务中', completed: '已完成' };
+    for (const badge of [get('[data-status]'), get('[data-list-status]')]) {
+      badge.textContent = statusText[current];
+      badge.dataset.state = current;
+    }
+    scenarioControl.value = state.scenario;
+
+    get('[data-detail]').hidden = state.view !== 'detail';
+    get('[data-list]').hidden = state.view !== 'list';
+    get('[data-tab="detail"]').hidden = !state.detailTab;
+    get('[data-crumb]').textContent = state.view === 'detail' ? '预约详情' : '预约列表';
+    for (const tab of root.querySelectorAll('[data-tab]')) {
+      if (tab.dataset.tab === state.view) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+
+    const checkIn = get('[data-action="check-in"]');
+    const complete = get('[data-action="complete"]');
+    const supplement = get('[data-action="note"]');
+    checkIn.hidden = current !== 'confirmed' || state.now >= end;
+    complete.hidden = current !== 'serving';
+    complete.disabled = state.now < start;
+    supplement.hidden = current !== 'confirmed' || state.now < start;
+    supplement.classList.toggle('primary', checkIn.hidden);
+
+    let hint = '';
+    if (current === 'serving' && state.now < start) hint = '14:30 起可完成服务';
+    if (current === 'confirmed' && state.now >= end) hint = '预约时段已结束';
+    get('[data-action-hint]').textContent = hint;
+    get('[data-action-hint]').hidden = !hint;
+
+    get('[data-phone]').textContent = state.showPhone ? '138 0000 0000' : '138 **** 0000';
+    get('[data-phone-toggle]').textContent = state.showPhone ? '隐藏号码' : '查看号码';
+    get('[data-completion-field]').hidden = !state.completionNote;
+    get('[data-completion-note]').textContent = state.completionNote;
+
+    const timeline = [historyItem('提交预约', 9 * 60 + 6)];
+    if (state.checkedInAt !== null) timeline.push(historyItem('到店签到', state.checkedInAt));
+    if (state.completedAt !== null) {
+      timeline.push(historyItem(state.completionNote ? '补记完成' : '完成服务', state.completedAt));
+    }
+    get('[data-history]').replaceChildren(...timeline);
+  }
+
+  function showError(message) {
+    error.textContent = message;
+    error.hidden = !message;
+  }
+
+  function closeDialog(restoreFocus = true) {
+    layer.hidden = true;
+    product.inert = false;
+    currentAction = null;
+    if (restoreFocus && dialogTrigger && !dialogTrigger.hidden && !dialogTrigger.disabled) {
+      dialogTrigger.focus();
+    }
+    dialogTrigger = null;
+  }
+
+  function openDialog(action, trigger) {
+    currentAction = action;
+    dialogTrigger = trigger;
+    form.reset();
+    showError('');
+    const heading = dialogs[action];
+    get('[data-dialog-title]').textContent = heading.title;
+    confirm.textContent = heading.confirm;
+    get('[data-code-field]').hidden = action !== 'check-in';
+    get('[data-note-field]').hidden = action !== 'note';
+    get('[data-confirm-copy]').hidden = action !== 'complete';
+    layer.hidden = false;
+    product.inert = true;
+    if (action === 'check-in') code.focus();
+    else if (action === 'note') note.focus();
+    else confirm.focus();
+  }
+
+  function showToast(message) {
+    window.clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.hidden = false;
+    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2400);
+  }
+
+  function selectScenario(scenario) {
+    closeDialog(false);
+    window.clearTimeout(toastTimer);
+    toast.hidden = true;
+    state = makeState(scenario);
+    render();
+  }
+
+  function go(page) {
+    closeDialog(false);
+    state.showPhone = false;
+    state.view = page;
+    if (page === 'detail') state.detailTab = true;
+    render();
+  }
+
+  root.addEventListener('click', (event) => {
+    if (event.target === layer) closeDialog();
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.hasAttribute('data-reset')) selectScenario('ready');
+    else if (button.hasAttribute('data-close-dialog')) closeDialog();
+    else if (button.hasAttribute('data-phone-toggle')) {
+      state.showPhone = !state.showPhone;
+      render();
+    } else if (button.hasAttribute('data-close-tab')) {
+      state.detailTab = false;
+      go('list');
+    } else if (button.dataset.page) go(button.dataset.page);
+    else if (button.dataset.action) openDialog(button.dataset.action, button);
+  });
+  root.addEventListener('keydown', (event) => {
+    if (!currentAction || event.key !== 'Escape') return;
+    event.preventDefault();
+    closeDialog();
+  });
+  scenarioControl.addEventListener('change', () => selectScenario(scenarioControl.value));
+  form.addEventListener('input', () => showError(''));
+  function confirmOperation() {
+    if (!currentAction) return;
+    let message;
+    if (currentAction === 'check-in') {
+      if (!/^[0-9]{6}$/.test(code.value)) return showError('请输入六位数字签到码。');
+      if (code.value !== '048206') return showError('签到码不正确，请核对后重试。');
+      state.checkedInAt = state.now;
+      message = '签到成功';
+    } else {
+      if (currentAction === 'note') {
+        const reason = note.value.trim();
+        if (!reason) return showError('请填写完成备注。');
+        state.completionNote = reason;
+      }
+      state.completedAt = state.now;
+      message = currentAction === 'note' ? '已补记完成' : '服务已完成';
+    }
+    closeDialog(false);
+    render();
+    const focusTarget = get('[data-action="complete"]');
+    if (!focusTarget.hidden && !focusTarget.disabled) focusTarget.focus();
+    else get('[data-detail] .heading button').focus();
+    showToast(message);
+  }
+  confirm.addEventListener('click', confirmOperation);
+  code.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    confirmOperation();
+  });
+
+  state = makeState();
+  render();
+})();
+</script>
+</body>
+</html>

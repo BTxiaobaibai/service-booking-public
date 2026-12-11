@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的 · 已确认视觉留档</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>
+    * { box-sizing: border-box; }
+    .review-phone { display: flex; flex-direction: column; width: min(100%, 344px); min-height: 560px; margin: 0 auto; overflow: hidden; border: 6px solid #243c43; border-radius: 30px; background: #f7f5ef; color: #243c43; }
+    .review-native { display: flex; justify-content: space-between; padding: 9px 16px 0; font-size: 12px; }
+    .review-nav { margin: 0; padding: 12px; text-align: center; font-size: 16px; font-weight: 600; }
+    .review-content { flex: 1; padding: 12px 14px; }
+    .review-identity { display: flex; min-height: 68px; align-items: center; gap: 12px; padding: 4px 6px; color: #092f3b; text-decoration: none; }
+    .review-avatar { display: grid; width: 55px; height: 55px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #eaf1f1; color: #14505d; font-size: 18px; }
+    .review-copy { min-width: 0; flex: 1; }
+    .review-copy strong, .review-copy small { display: block; }
+    .review-copy strong { font-size: 18px; }
+    .review-copy small { margin-top: 4px; color: #64777a; font-size: 13px; }
+    .review-arrow { color: #64777a; }
+    .review-login { display: block; margin: 8px 6px 0; padding: 11px; border-radius: 8px; background: #14505d; color: #fff; text-align: center; font-size: 14px; }
+    .review-card { margin-top: 14px; overflow: hidden; border: 1px solid #e4e9e5; border-radius: 12px; background: #fff; }
+    .review-card h4 { margin: 0; padding: 12px 14px 0; color: #092f3b; font-size: 14px; }
+    .review-row { position: relative; display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; color: #243c43; text-decoration: none; font-size: 14px; }
+    a.review-row:active { background: #eaf1f1; }
+    .review-row + .review-row::before { position: absolute; inset: 0 14px auto; border-top: 1px solid #e4e9e5; content: ''; }
+    .review-row > span:last-child { color: #64777a; }
+    .review-service { color: #14505d; }
+    .review-logout { display: block; margin-top: 22px; color: #64777a; text-align: center; font-size: 14px; }
+    .review-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 13px 14px 16px; }
+    .review-grid span { text-align: center; font-size: 12px; }
+    .review-grid b { display: grid; width: 30px; height: 30px; margin: 0 auto 5px; place-items: center; border-radius: 8px; background: #eaf1f1; color: #14505d; }
+    .review-tabs { display: grid; grid-template-columns: repeat(3, 1fr); min-height: 60px; border-top: 1px solid #e4e9e5; background: #fff; }
+    .review-tabs > * { display: grid; justify-items: center; align-content: center; gap: 4px; color: #64777a; text-decoration: none; font-size: 12px; }
+    .review-tabs img { width: 21px; height: 21px; }
+    .review-tabs [aria-current="page"] { color: #14505d; font-weight: 700; }
+    .review-caption { max-width: 344px; margin: 12px auto 0; color: #64777a; text-align: center; font-size: 13px; }
+    .review-placeholder { padding: 16px; color: #64777a; font-size: 14px; }
+    .review-placeholder strong { display: block; margin-bottom: 8px; color: #092f3b; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header class="brand-baseline-record">
+    <strong>已确认视觉留档 · 2026-11-27</strong>
+    <h1>我的</h1>
+    <p>横排身份栏、我的服务和公开入口。账号资料使用模拟数据。</p>
+  </header>
+  <main class="brand-screen-grid">
+    <section class="brand-screen-case" data-screen="1">
+      <div class="review-phone">
+        <div class="review-native"><span>9:41</span><span>● ◒</span></div><h3 class="review-nav">我的</h3>
+        <div class="review-content">
+          <div class="review-identity">
+            <span class="review-avatar">人</span>
+            <span class="review-copy"><strong>尚未登录</strong><small>登录后可以管理个人资料。</small></span>
+          </div>
+          <span class="review-login">微信一键登录</span>
+          <div class="review-card"><h4>我的服务</h4>
+            <a class="review-row" href="#appointments"><span class="review-service">▣　我的预约</span><span>›</span></a>
+          </div>
+          <div class="review-card">
+            <a class="review-row" href="02-store-detail.html">门店详情 <span>›</span></a>
+            <a class="review-row" href="10-profile-settings.html#privacy-case">账号与隐私 <span>›</span></a>
+          </div>
+        </div>
+        <nav class="review-tabs" aria-label="底部导航">
+          <a href="01-home-trust-first.html"><img src="../../apps/client/src/static/tabbar/home.png" alt="">首页</a>
+          <a href="04-service-tabs.html"><img src="../../apps/client/src/static/tabbar/services.png" alt="">服务项目</a>
+          <span aria-current="page"><img src="../../apps/client/src/static/tabbar/profile-active.png" alt="">我的</span>
+        </nav>
+      </div>
+      <p class="review-caption">游客 · 公开入口可用</p>
+    </section>
+    <section class="brand-screen-case" data-screen="2">
+      <div class="review-phone">
+        <div class="review-native"><span>9:41</span><span>● ◒</span></div><h3 class="review-nav">我的</h3>
+        <div class="review-content">
+          <a class="review-identity" href="10-profile-settings.html#profile-case">
+            <span class="review-avatar">李</span>
+            <span class="review-copy"><strong>李小健</strong><small>预约联系电话 139****2208</small></span>
+            <span class="review-arrow">›</span>
+          </a>
+          <div class="review-card"><h4>我的服务</h4>
+            <a class="review-row" href="#appointments"><span class="review-service">▣　我的预约</span><span>›</span></a>
+          </div>
+          <div class="review-card">
+            <a class="review-row" href="02-store-detail.html">门店详情 <span>›</span></a>
+            <a class="review-row" href="10-profile-settings.html#privacy-case">账号与隐私 <span>›</span></a>
+          </div>
+          <span class="review-logout">退出登录</span>
+        </div>
+        <nav class="review-tabs" aria-label="底部导航">
+          <a href="01-home-trust-first.html"><img src="../../apps/client/src/static/tabbar/home.png" alt="">首页</a>
+          <a href="04-service-tabs.html"><img src="../../apps/client/src/static/tabbar/services.png" alt="">服务项目</a>
+          <span aria-current="page"><img src="../../apps/client/src/static/tabbar/profile-active.png" alt="">我的</span>
+        </nav>
+      </div>
+      <p class="review-caption">已登录 · 点击身份栏进入个人资料</p>
+    </section>
+    <section class="brand-screen-case" data-screen="3">
+      <div class="review-phone">
+        <div class="review-native"><span>9:41</span><span>● ◒</span></div><h3 class="review-nav">我的</h3>
+        <div class="review-content">
+          <a class="review-identity" href="10-profile-settings.html#profile-case">
+            <span class="review-avatar">李</span>
+            <span class="review-copy"><strong>李小健</strong><small>预约联系电话 139****2208</small></span>
+            <span class="review-arrow">›</span>
+          </a>
+          <div class="review-card"><h4>我的服务</h4>
+            <div class="review-grid">
+              <span><b>▣</b>我的预约</span><span><b>♡</b>项目收藏</span>
+              <span><b>◇</b>科普收藏</span><span><b>···</b>更多</span>
+            </div>
+          </div>
+          <div class="review-card">
+            <a class="review-row" href="02-store-detail.html">门店详情 <span>›</span></a>
+            <a class="review-row" href="10-profile-settings.html#privacy-case">账号与隐私 <span>›</span></a>
+          </div>
+          <span class="review-logout">退出登录</span>
+        </div>
+        <nav class="review-tabs" aria-label="底部导航">
+          <a href="01-home-trust-first.html"><img src="../../apps/client/src/static/tabbar/home.png" alt="">首页</a>
+          <a href="04-service-tabs.html"><img src="../../apps/client/src/static/tabbar/services.png" alt="">服务项目</a>
+          <span aria-current="page"><img src="../../apps/client/src/static/tabbar/profile-active.png" alt="">我的</span>
+        </nav>
+      </div>
+      <p class="review-caption">后续迭代 · 快捷宫格</p>
+    </section>
+    <section class="brand-screen-case" data-screen="4" id="appointments">
+      <div class="review-phone">
+        <div class="review-native"><span>9:41</span><span>● ◒</span></div>
+        <h3 class="review-nav">我的预约</h3>
+        <div class="review-placeholder">
+          <strong>预约记录功能准备中</strong>
+          开放后，可在这里查看本人和代家人提交的预约。
+        </div>
+      </div>
+      <p class="review-caption">我的预约 · 静态占位</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "service-booking-startup-smoke",
+  "version": "0.1.1",
+  "private": true,
+  "scripts": { "test": "node verify-startup.cjs online" },
+  "devDependencies": { "playwright": "1.62.1" }
+}

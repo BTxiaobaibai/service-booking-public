@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<!-- PC 提前解除预约限制及侧栏展开动效的已确认交互留档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · PC 提前解除预约限制</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { margin: 0; padding: 12px; } .rd-mark { object-fit: cover; }</style>
+</head>
+<body>
+<div id="ry-restriction-demo">
+  <div class="rd-demo"><button type="button" data-reset>重置演示</button></div>
+  <div class="rd-app">
+    <aside class="rd-side" aria-label="后台导航">
+      <div class="rd-brand"><img class="rd-mark" src="brand-logo.webp" alt=""><span><strong>若瑶安康堂</strong><small>管理后台</small></span></div>
+      <span class="rd-nav-item">工作台</span>
+      <button type="button" class="rd-nav-item rd-nav-group" data-menu aria-expanded="true" aria-controls="rd-booking-menu">
+        <span>预约管理</span>
+        <span class="rd-chevron" aria-hidden="true"></span>
+      </button>
+      <div class="rd-submenu-slide" id="rd-booking-menu">
+        <div class="rd-submenu">
+          <button type="button" class="rd-nav-item" data-view="bookings">预约列表</button>
+          <button type="button" class="rd-nav-item" data-view="restrictions" aria-current="page">预约限制</button>
+        </div>
+      </div>
+      <span class="rd-nav-item">账号安全</span>
+    </aside>
+
+    <div class="rd-desk">
+      <header class="rd-top">
+        <nav class="rd-line rd-crumb" aria-label="当前位置">
+          <span>工作台</span><span aria-hidden="true">/</span><span>预约管理</span><span aria-hidden="true">/</span><strong data-title>预约限制</strong>
+        </nav>
+        <span class="rd-line rd-account"><span class="rd-avatar" aria-hidden="true">运</span>值班运营</span>
+      </header>
+      <nav class="rd-line rd-tabs" aria-label="已打开页面">
+        <span class="rd-tab rd-context-tab">工作台</span>
+        <button type="button" class="rd-tab" data-view="bookings">预约列表</button>
+        <button type="button" class="rd-tab" data-view="restrictions" aria-current="page">预约限制</button>
+      </nav>
+
+      <main class="rd-main">
+        <section data-booking-list aria-labelledby="rd-bookings-heading" hidden>
+          <h1 id="rd-bookings-heading">预约列表</h1>
+          <table class="rd-table rd-sample-table">
+            <thead><tr><th scope="col">预约时段</th><th scope="col">服务项目</th><th scope="col">预约状态</th></tr></thead>
+            <tbody><tr><td data-label="预约时段">12月07日 14:30–15:00</td><td data-label="服务项目">肩背舒缓</td><td data-label="预约状态">已爽约</td></tr></tbody>
+          </table>
+        </section>
+        <section data-restrictions aria-labelledby="rd-list-heading">
+          <h1 id="rd-list-heading">预约限制</h1>
+          <form class="rd-line rd-search" role="search" aria-label="搜索有效限制">
+            <label for="rd-keyword">顾客</label>
+            <input type="search" id="rd-keyword" placeholder="输入昵称或顾客编号" maxlength="50" autocomplete="off">
+            <button type="button" class="rd-primary" data-search>搜索</button>
+            <button type="button" data-clear>清空</button>
+          </form>
+          <div class="rd-line rd-listbar">
+            <h2>当前生效</h2>
+            <button type="button" data-refresh>刷新</button>
+          </div>
+          <table class="rd-table" aria-label="当前有效的预约限制">
+            <thead>
+              <tr><th scope="col">顾客昵称</th><th scope="col">顾客编号</th><th scope="col">联系电话</th><th scope="col">限制来源</th><th scope="col">到期时间</th><th scope="col">操作</th></tr>
+            </thead>
+            <tbody data-rows></tbody>
+          </table>
+          <p class="rd-empty" data-empty hidden></p>
+          <nav class="rd-line rd-pages" aria-label="列表分页">
+            <span data-total aria-live="polite">共 21 条</span><span>20 条/页</span>
+            <div class="rd-line rd-page-buttons">
+              <button type="button" data-step="-1" aria-label="上一页">‹</button>
+              <span class="rd-line rd-page-buttons" data-pages></span>
+              <button type="button" data-step="1" aria-label="下一页">›</button>
+            </div>
+            <label class="rd-line rd-jump">前往 <input type="number" min="1" max="2" data-jump aria-label="前往页码"> 页</label>
+          </nav>
+        </section>
+      </main>
+    </div>
+    <div class="rd-toast" role="status" aria-live="polite" data-toast hidden></div>
+
+    <div class="rd-overlay" data-overlay hidden>
+      <section class="rd-modal" role="dialog" aria-modal="true" aria-labelledby="rd-dialog-title" aria-describedby="rd-release-effect">
+        <header class="rd-line rd-modal-head"><h2 id="rd-dialog-title">提前解除预约限制</h2><button type="button" class="rd-flat rd-close" data-close aria-label="关闭">×</button></header>
+        <div class="rd-modal-summary">
+          <div class="rd-line"><strong data-customer></strong><span class="rd-muted" data-customer-id></span></div>
+          <dl>
+            <div><dt>联系电话</dt><dd data-phone></dd></div>
+            <div><dt>限制来源</dt><dd data-source></dd></div>
+            <div><dt>到期时间</dt><dd data-expiry></dd></div>
+          </dl>
+        </div>
+        <p class="rd-effect" id="rd-release-effect"><span>解除后，顾客可重新预约，原违规次数保留。</span></p>
+        <label class="rd-label" for="rd-reason">解除原因 <span>必填</span></label>
+        <textarea id="rd-reason" data-reason rows="3" maxlength="500" placeholder="填写解除依据，仅门店可见" aria-describedby="rd-reason-count"></textarea>
+        <div class="rd-counter" id="rd-reason-count" data-counter>0 / 500</div>
+        <footer class="rd-line rd-modal-footer">
+          <button type="button" data-close>返回</button>
+          <button type="button" class="rd-primary" data-confirm disabled>确认解除</button>
+        </footer>
+      </section>
+    </div>
+  </div>
+</div>
+<style>
+  #ry-restriction-demo {
+    color-scheme: light dark;
+    --rd-ink: light-dark(#183039, #e7efef);
+    --rd-muted: light-dark(#526b70, #a8bdbf);
+    --rd-paper: light-dark(#f7f5ef, #172528);
+    --rd-panel: light-dark(#fffefa, #213135);
+    --rd-soft: light-dark(#e9f1f1, #2b4246);
+    --rd-head: light-dark(#eef2ef, #293d40);
+    --rd-line: light-dark(#d9e2dc, #3a5253);
+    --rd-brand: light-dark(#14505d, #93cdd1);
+    --rd-on-brand: light-dark(#fffefa, #112b30);
+    --rd-side: light-dark(#0c2e39, #10272f);
+    --rd-side-current: light-dark(#245963, #2a545e);
+    --rd-side-text: light-dark(#d5e6e7, #d5e6e7);
+    --rd-gold: light-dark(#efd9a6, #efd9a6);
+    --rd-warn-bg: light-dark(#f7eedc, #3a3325);
+    --rd-warn: light-dark(#77501d, #f0d097);
+    --rd-ok-bg: light-dark(#e8f3eb, #26443a);
+    --rd-ok: light-dark(#235d43, #ade3bd);
+    --rd-mask: light-dark(rgb(12 46 57 / .38), rgb(5 15 18 / .66));
+    --rd-shadow: light-dark(rgb(10 37 43 / .19), rgb(0 0 0 / .36));
+    font: 14px/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: var(--rd-ink);
+  }
+  #ry-restriction-demo *, #ry-restriction-demo *::before, #ry-restriction-demo *::after { box-sizing: border-box; }
+  #ry-restriction-demo [hidden] { display: none !important; }
+  #ry-restriction-demo h1, #ry-restriction-demo h2, #ry-restriction-demo p, #ry-restriction-demo dl, #ry-restriction-demo dd { margin: 0; }
+  #ry-restriction-demo h1 { font-size: 23px; line-height: 1.3; }
+  #ry-restriction-demo h2 { font-size: 16px; }
+  #ry-restriction-demo button, #ry-restriction-demo input, #ry-restriction-demo textarea {
+    font: inherit; color: inherit; background: var(--rd-panel); border: 1px solid var(--rd-line); border-radius: 5px;
+  }
+  #ry-restriction-demo button { min-height: 32px; padding: 4px 11px; }
+  #ry-restriction-demo button:hover:not(:disabled) { background: var(--rd-soft); border-color: var(--rd-brand); }
+  #ry-restriction-demo button:disabled { opacity: .48; }
+  #ry-restriction-demo input { min-width: 0; padding: 5px 9px; }
+  #ry-restriction-demo textarea { display: block; width: 100%; padding: 8px 10px; resize: vertical; max-height: 130px; }
+  #ry-restriction-demo :is(input, textarea)::placeholder { color: var(--rd-muted); opacity: 1; }
+  #ry-restriction-demo button.rd-primary, #ry-restriction-demo button.rd-primary:hover:not(:disabled),
+  #ry-restriction-demo .rd-tab[aria-current="page"], #ry-restriction-demo .rd-page-buttons [aria-current="page"] {
+    background: var(--rd-brand); border-color: var(--rd-brand); color: var(--rd-on-brand);
+  }
+  #ry-restriction-demo .rd-demo { margin-bottom: 10px; }
+  #ry-restriction-demo .rd-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #ry-restriction-demo .rd-app { display: flex; position: relative; min-height: 525px; background: var(--rd-paper); border: 1px solid var(--rd-line); border-radius: 8px; overflow: clip; }
+  #ry-restriction-demo .rd-side { flex: 0 0 166px; display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; background: var(--rd-side); color: var(--rd-side-text); }
+  #ry-restriction-demo .rd-brand { display: flex; align-items: center; gap: 8px; margin: 0 4px 12px; white-space: nowrap; }
+  #ry-restriction-demo .rd-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--rd-gold); color: var(--rd-gold); }
+  #ry-restriction-demo .rd-brand small { display: block; font-size: 12px; }
+  #ry-restriction-demo .rd-nav-item { display: flex; width: 100%; min-height: 38px; align-items: center; gap: 8px; padding: 5px 10px; background: transparent; color: inherit; border: 1px solid transparent; text-align: start; }
+  #ry-restriction-demo .rd-nav-item:is([aria-current="page"], :hover):not(span) { background: var(--rd-side-current); border-color: transparent; }
+  #ry-restriction-demo .rd-nav-group { justify-content: space-between; }
+  #ry-restriction-demo .rd-nav-group > span:first-child { display: flex; align-items: center; gap: 8px; }
+  #ry-restriction-demo .rd-chevron { position: relative; display: grid; flex: 0 0 16px; width: 16px; height: 16px; place-items: center; color: var(--rd-side-text); opacity: .76; transition: transform 300ms ease-in-out, opacity 300ms ease-in-out; }
+  #ry-restriction-demo .rd-chevron svg { width: 16px; height: 16px; stroke-width: 1.75; }
+  #ry-restriction-demo .rd-chevron:not(:has(svg))::before { width: 6px; height: 6px; margin-top: -2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); content: ""; }
+  #ry-restriction-demo .rd-nav-group[aria-expanded="true"] .rd-chevron { transform: rotate(180deg); opacity: 1; }
+  #ry-restriction-demo .rd-submenu-slide { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 300ms ease-in-out; }
+  #ry-restriction-demo .rd-nav-group[aria-expanded="false"] + .rd-submenu-slide { grid-template-rows: 0fr; }
+  #ry-restriction-demo .rd-submenu { display: flex; min-height: 0; flex-direction: column; gap: 3px; padding-left: 12px; overflow: hidden; }
+  #ry-restriction-demo .rd-desk { flex: 1; min-width: 0; }
+  #ry-restriction-demo .rd-top { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 42px; padding: 5px 13px; background: var(--rd-panel); border-bottom: 1px solid var(--rd-line); }
+  #ry-restriction-demo .rd-crumb, #ry-restriction-demo .rd-account { font-size: 13px; color: var(--rd-muted); }
+  #ry-restriction-demo .rd-crumb strong { color: var(--rd-ink); }
+  #ry-restriction-demo .rd-avatar { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--rd-soft); color: var(--rd-brand); }
+  #ry-restriction-demo .rd-tabs { padding: 5px 12px; background: var(--rd-panel); border-bottom: 1px solid var(--rd-line); }
+  #ry-restriction-demo .rd-tab { display: inline-flex; align-items: center; gap: 4px; min-height: 27px; padding: 3px 8px; border: 1px solid var(--rd-line); border-radius: 4px; font-size: 13px; }
+  #ry-restriction-demo .rd-tab[aria-current="page"]::before { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+  #ry-restriction-demo .rd-main { padding: 17px 19px 18px; }
+  #ry-restriction-demo .rd-search { margin-top: 12px; }
+  #ry-restriction-demo .rd-search input { width: min(236px, 100%); height: 32px; }
+  #ry-restriction-demo .rd-listbar { justify-content: space-between; margin: 12px 0 5px; }
+  #ry-restriction-demo .rd-table { width: 100%; border-collapse: collapse; text-align: start; background: var(--rd-panel); }
+  #ry-restriction-demo .rd-sample-table { margin-top: 12px; }
+  #ry-restriction-demo .rd-table :is(th, td) { padding: 4px 9px; border-bottom: 1px solid var(--rd-line); text-align: start; vertical-align: middle; }
+  #ry-restriction-demo .rd-table th { height: 33px; background: var(--rd-head); font-weight: 600; white-space: nowrap; }
+  #ry-restriction-demo .rd-table td { height: 33px; }
+  #ry-restriction-demo .rd-table :is(th, td):last-child { text-align: end; }
+  #ry-restriction-demo .rd-table td:not(:first-child), #ry-restriction-demo .rd-modal-summary dd { font-variant-numeric: tabular-nums; }
+  #ry-restriction-demo .rd-tag { display: inline-block; padding: 0 5px; border-radius: 4px; background: var(--rd-soft); color: var(--rd-brand); font-size: 12px; white-space: nowrap; }
+  #ry-restriction-demo .rd-tag[data-source-kind="late"] { background: var(--rd-warn-bg); color: var(--rd-warn); }
+  #ry-restriction-demo .rd-flat { background: transparent; color: var(--rd-brand); border-color: transparent; }
+  #ry-restriction-demo .rd-table .rd-flat { min-height: 24px; padding: 1px 4px; white-space: nowrap; }
+  #ry-restriction-demo .rd-muted { color: var(--rd-muted); }
+  #ry-restriction-demo .rd-pages { justify-content: flex-end; margin-top: 13px; color: var(--rd-muted); }
+  #ry-restriction-demo .rd-page-buttons { gap: 4px; }
+  #ry-restriction-demo .rd-page-buttons button { min-width: 30px; min-height: 28px; padding: 2px 7px; }
+  #ry-restriction-demo .rd-jump input { width: 55px; height: 29px; }
+  #ry-restriction-demo .rd-empty { padding: 35px 12px; color: var(--rd-muted); text-align: center; }
+  #ry-restriction-demo .rd-overlay { position: absolute; z-index: 3; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding: var(--rd-dialog-top, 50px) 12px 12px; background: var(--rd-mask); }
+  #ry-restriction-demo .rd-modal { width: min(100%, 455px); padding: 16px; border: 1px solid var(--rd-line); border-radius: 8px; background: var(--rd-panel); box-shadow: 0 12px 36px var(--rd-shadow); }
+  #ry-restriction-demo .rd-modal-head { justify-content: space-between; margin-bottom: 9px; }
+  #ry-restriction-demo .rd-modal-head h2 { font-size: 18px; }
+  #ry-restriction-demo .rd-close { min-width: 32px; font-size: 18px; }
+  #ry-restriction-demo .rd-modal-summary { padding: 8px 10px; background: var(--rd-soft); border-radius: 5px; }
+  #ry-restriction-demo .rd-modal-summary dl { display: grid; grid-template-columns: 1fr .8fr 1.45fr; gap: 6px; margin-top: 6px; }
+  #ry-restriction-demo .rd-modal-summary dt { color: var(--rd-muted); font-size: 12px; }
+  #ry-restriction-demo .rd-effect { display: flex; gap: 7px; align-items: center; margin: 11px 0; padding: 7px 9px; border-radius: 5px; background: var(--rd-warn-bg); color: var(--rd-warn); }
+  #ry-restriction-demo .rd-label { display: block; margin-bottom: 5px; }
+  #ry-restriction-demo .rd-label span, #ry-restriction-demo .rd-counter { color: var(--rd-muted); font-size: 12px; }
+  #ry-restriction-demo .rd-counter { text-align: end; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  #ry-restriction-demo .rd-modal-footer { justify-content: flex-end; margin-top: 9px; }
+  #ry-restriction-demo .rd-toast { position: absolute; z-index: 2; inset: var(--rd-toast-top, 12px) auto auto 50%; transform: translateX(-50%); padding: 7px 13px; border: 1px solid var(--rd-line); border-radius: 5px; background: var(--rd-ok-bg); color: var(--rd-ok); white-space: nowrap; pointer-events: none; }
+  @media (max-width: 780px) {
+    #ry-restriction-demo .rd-side { flex-basis: 142px; }
+    #ry-restriction-demo .rd-main { padding-inline: 13px; }
+    #ry-restriction-demo .rd-table :is(th, td) { padding-inline: 6px; }
+  }
+  @media (max-width: 640px) {
+    #ry-restriction-demo .rd-app { flex-direction: column; }
+    #ry-restriction-demo .rd-side { flex: 0 0 auto; flex-direction: row; align-items: center; flex-wrap: wrap; }
+    #ry-restriction-demo .rd-brand { margin: 0 7px 0 0; }
+    #ry-restriction-demo .rd-nav-item { width: auto; }
+    #ry-restriction-demo .rd-side > span.rd-nav-item { display: none; }
+    #ry-restriction-demo .rd-submenu-slide { flex-basis: 100%; }
+    #ry-restriction-demo .rd-submenu { padding-left: 0; flex-direction: row; }
+    #ry-restriction-demo .rd-desk { flex: 1 0 auto; }
+    #ry-restriction-demo .rd-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #ry-restriction-demo .rd-table tr { display: flex; gap: 3px 8px; flex-wrap: wrap; align-items: center; padding: 6px; border-bottom: 1px solid var(--rd-line); }
+    #ry-restriction-demo .rd-table td { min-height: 0; height: auto; padding: 0; border: 0; }
+    #ry-restriction-demo td[data-label="顾客编号"]::before { content: "#"; }
+    #ry-restriction-demo td[data-label="到期时间"]::after { content: " 到期"; }
+  }
+  @media (max-width: 400px) {
+    #ry-restriction-demo .rd-account { display: none; }
+    #ry-restriction-demo .rd-search label { width: 100%; }
+    #ry-restriction-demo .rd-search input { flex: 1; width: 100px; }
+    #ry-restriction-demo .rd-modal-summary dl { grid-template-columns: 1fr 1fr; }
+    #ry-restriction-demo .rd-modal-summary dl div:last-child { grid-column: 1 / -1; }
+    #ry-restriction-demo .rd-modal { min-width: 0; padding: 12px; }
+  }
+  @media (pointer: coarse) {
+    #ry-restriction-demo button, #ry-restriction-demo .rd-table .rd-flat, #ry-restriction-demo input { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ry-restriction-demo .rd-submenu-slide, #ry-restriction-demo .rd-chevron { transition: none; }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ry-restriction-demo');
+  const get = (selector) => root.querySelector(selector);
+  const customers = [
+    '小林', '阿宁', '陈先生', '夏禾', '小周', '张女士', '阿澄',
+    '黄先生', '晨曦', '小雨', '李女士', '阿黎', '戴女士', '小北',
+    '周先生', '木棉', '梁女士', '阿杰', '王先生', '小郑', '小林同学',
+  ];
+  const pageSize = 20;
+  const entries = customers.map((name, index) => ({
+    id: index + 81,
+    customerId: index + 1001,
+    name,
+    phone: '138****' + String(index).padStart(4, '0'),
+    source: index % 3 === 1 ? '临期取消' : '爽约',
+    date: '2026-12-' + (8 + Math.floor(index / 4) + (index === 20 ? 1 : 0)),
+    time: ['09:30', '11:00', '14:20', '18:00'][index % 4],
+  }));
+  const initial = () => ({ view: 'restrictions', query: '', page: 1, released: [] });
+  let state = initial();
+  let selected = null;
+  let trigger = null;
+  let toastTimer;
+  const app = get('.rd-app');
+  const desk = get('.rd-desk');
+  const side = get('.rd-side');
+  const overlay = get('[data-overlay]');
+  const modal = get('.rd-modal');
+  const queryInput = get('#rd-keyword');
+  const reason = get('[data-reason]');
+  const confirm = get('[data-confirm]');
+  const toast = get('[data-toast]');
+  const menuButton = get('[data-menu]');
+  const submenu = get('#rd-booking-menu');
+
+  function filteredEntries() {
+    const text = state.query.toLowerCase();
+    return entries.filter((row) =>
+      !state.released.includes(row.id) &&
+      (row.name.toLowerCase().includes(text) || String(row.customerId) === text)
+    );
+  }
+
+  function rowMarkup(row) {
+    const tone = row.source === '临期取消' ? 'late' : 'missed';
+    return '<tr data-row="' + row.id + '">' +
+      '<td data-label="顾客昵称"><strong>' + row.name + '</strong></td>' +
+      '<td class="rd-muted" data-label="顾客编号">' + row.customerId + '</td>' +
+      '<td class="rd-muted" data-label="联系电话">' + row.phone + '</td>' +
+      '<td data-label="限制来源"><span class="rd-tag" data-source-kind="' + tone + '">' + row.source + '</span></td>' +
+      '<td data-label="到期时间">' + row.date + ' ' + row.time + '</td>' +
+      '<td data-label="操作"><button type="button" class="rd-flat" data-release="' + row.id +
+      '" aria-label="提前解除 ' + row.name + ' ' + row.customerId + ' 的预约限制">提前解除</button></td></tr>';
+  }
+
+  function render() {
+    const showingRestrictions = state.view === 'restrictions';
+    get('[data-restrictions]').hidden = !showingRestrictions;
+    get('[data-booking-list]').hidden = showingRestrictions;
+    get('[data-title]').textContent = showingRestrictions ? '预约限制' : '预约列表';
+    for (const control of root.querySelectorAll('[data-view]')) {
+      if (control.dataset.view === state.view) control.setAttribute('aria-current', 'page');
+      else control.removeAttribute('aria-current');
+    }
+    const results = filteredEntries();
+    const pages = Math.max(1, Math.ceil(results.length / pageSize));
+    state.page = Math.min(Math.max(1, state.page), pages);
+    const offset = (state.page - 1) * pageSize;
+    get('[data-rows]').innerHTML = results.slice(offset, offset + pageSize).map(rowMarkup).join('');
+    get('[data-empty]').hidden = results.length > 0;
+    get('[data-empty]').textContent = state.query ? '未找到符合条件的有效限制' : '当前没有生效的预约限制';
+    get('[data-total]').textContent = '共 ' + results.length + ' 条';
+    get('[data-step="-1"]').disabled = state.page === 1;
+    get('[data-step="1"]').disabled = state.page === pages;
+    const jump = get('[data-jump]');
+    jump.value = String(state.page);
+    jump.max = String(pages);
+    jump.disabled = pages === 1;
+    get('[data-pages]').innerHTML = '';
+    for (let page = 1; page <= pages; page += 1) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.page = String(page);
+      button.textContent = String(page);
+      button.setAttribute('aria-label', '第 ' + page + ' 页');
+      if (page === state.page) button.setAttribute('aria-current', 'page');
+      get('[data-pages]').append(button);
+    }
+  }
+
+  function setMenuExpanded(expanded) {
+    menuButton.setAttribute('aria-expanded', String(expanded));
+    submenu.inert = !expanded;
+  }
+
+  function showToast(message, anchor) {
+    window.clearTimeout(toastTimer);
+    const max = app.clientHeight - 50;
+    const top = anchor > 400 && max > 600 ? Math.min(max, anchor + 10) : 12;
+    app.style.setProperty('--rd-toast-top', top + 'px');
+    toast.textContent = message;
+    toast.hidden = false;
+    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2600);
+  }
+
+  function onSearch() {
+    state.query = queryInput.value.trim();
+    queryInput.value = state.query;
+    state.page = 1;
+    toast.hidden = true;
+    render();
+  }
+
+  function goToPage(page) {
+    if (!Number.isSafeInteger(page)) return;
+    state.page = page;
+    render();
+  }
+
+  function applyPageInput(input) {
+    const value = input.valueAsNumber;
+    if (!Number.isSafeInteger(value)) {
+      input.value = String(state.page);
+    } else if (value !== state.page) {
+      goToPage(value);
+    }
+  }
+
+  function updateReason() {
+    get('[data-counter]').textContent = reason.value.length + ' / 500';
+    confirm.disabled = !reason.value.trim();
+  }
+
+  function positionDialog() {
+    if (!trigger) return;
+    const anchor = trigger.getBoundingClientRect().top - app.getBoundingClientRect().top;
+    const max = app.clientHeight - modal.offsetHeight - 10;
+    app.style.setProperty('--rd-dialog-top', Math.max(6, Math.min(max, Math.max(46, anchor - 110))) + 'px');
+  }
+
+  function openRelease(button) {
+    if (selected) return;
+    selected = filteredEntries().find((row) => String(row.id) === button.dataset.release);
+    if (!selected) return;
+    trigger = button;
+    get('[data-customer]').textContent = selected.name;
+    get('[data-customer-id]').textContent = '顾客 #' + selected.customerId;
+    get('[data-phone]').textContent = selected.phone;
+    get('[data-source]').textContent = selected.source;
+    get('[data-expiry]').textContent = selected.date + ' ' + selected.time;
+    reason.value = '';
+    updateReason();
+    toast.hidden = true;
+    overlay.hidden = false;
+    desk.inert = true;
+    side.inert = true;
+    positionDialog();
+    get('.rd-close').focus({ preventScroll: true });
+  }
+
+  function closeRelease(restoreFocus) {
+    if (!selected) return;
+    overlay.hidden = true;
+    desk.inert = false;
+    side.inert = false;
+    selected = null;
+    if (restoreFocus) trigger?.focus({ preventScroll: true });
+    trigger = null;
+  }
+
+  function resetDemo() {
+    closeRelease(false);
+    window.clearTimeout(toastTimer);
+    toast.hidden = true;
+    state = initial();
+    queryInput.value = '';
+    setMenuExpanded(true);
+    render();
+  }
+
+  get('.rd-search').addEventListener('submit', (event) => {
+    event.preventDefault();
+    onSearch();
+  });
+  queryInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    onSearch();
+  });
+  reason.addEventListener('input', updateReason);
+  get('[data-jump]').addEventListener('change', (event) => applyPageInput(event.target));
+  get('[data-jump]').addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    applyPageInput(event.target);
+  });
+  window.addEventListener('resize', positionDialog);
+  root.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled) return;
+    if (button.matches('[data-reset]')) resetDemo();
+    if (button === menuButton) {
+      setMenuExpanded(menuButton.getAttribute('aria-expanded') !== 'true');
+    }
+    if (button.matches('[data-view]')) {
+      state.view = button.dataset.view;
+      toast.hidden = true;
+      render();
+    }
+    if (button.matches('[data-search]')) onSearch();
+    if (button.matches('[data-clear]')) {
+      queryInput.value = '';
+      onSearch();
+      queryInput.focus();
+    }
+    if (button.matches('[data-refresh]')) {
+      render();
+      showToast('列表已刷新', 90);
+    }
+    if (button.matches('[data-page]')) {
+      goToPage(Number(button.dataset.page));
+      get('[data-page="' + state.page + '"]').focus({ preventScroll: true });
+    }
+    if (button.matches('[data-step]')) goToPage(state.page + Number(button.dataset.step));
+    if (button.matches('[data-release]')) openRelease(button);
+    if (button.matches('[data-close]')) closeRelease(true);
+    if (button.matches('[data-confirm]') && selected && reason.value.trim()) {
+      const toastTop = modal.getBoundingClientRect().top - app.getBoundingClientRect().top;
+      state.released.push(selected.id);
+      closeRelease(false);
+      render();
+      showToast('限制已解除', toastTop);
+      get('[data-refresh]').focus({ preventScroll: true });
+    }
+  });
+  root.addEventListener('keydown', (event) => {
+    if (!selected) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeRelease(true);
+    }
+    if (event.key !== 'Tab' || !modal.contains(document.activeElement)) return;
+    const controls = [...modal.querySelectorAll('button:not(:disabled), textarea')];
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

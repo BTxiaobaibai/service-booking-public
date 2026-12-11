@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>养生科普 · 列表与文章 · 已确认视觉留档</title>
+  
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eaf1f1; color: #243c43; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    main { max-width: 1180px; margin: 0 auto; padding: 34px 24px 56px; }
+    h2 { margin: 0 0 8px; font-size:25px; }
+    .subtitle { margin: 0; color: #64777a; font-size:14px; line-height: 1.7; }
+    .record-banner { margin: 0 0 24px; padding: 14px 16px; border: 1px solid #eaf1f1; border-radius: 12px; background: #f7f5ef; color: #243c43; font-size:12px; line-height: 1.7; }
+    .record-banner strong { color: #243c43; }
+    .record-meta { display: block; margin-top: 4px; color: #64777a; word-break: break-all; }
+  </style><style>
+  .science-intro { max-width:900px; margin:0 0 22px; color:#64777a; font-size:13px; line-height:1.75; }
+  .science-flow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:16px 0 25px; color:#64777a; font-size:12px; }
+  .science-flow span { padding:7px 10px; border:1px solid #eaf1f1; border-radius:999px; background:#fff; }
+  .science-flow i { color:#64777a; font-style:normal; }
+  .science-phones { display:grid; grid-template-columns:repeat(3,minmax(260px,1fr)); gap:27px; align-items:start; }
+  .science-case { min-width:0; }
+  .science-phone { position:relative; width:280px; height:650px; margin:0 auto; overflow:hidden; border:8px solid #243c43; border-radius:32px; background:#f7f5ef; box-shadow:0 15px 34px rgba(24,34,27,.17); }
+  .science-status { height:22px; padding:7px 12px 0; display:flex; justify-content:space-between; background:#fff; color:#243c43; font-size:11px; }
+  .science-appbar { height:42px; padding:0 12px; display:grid; grid-template-columns:28px 1fr 28px; align-items:center; background:#fff; color:#243c43; font-size:12px; }
+  .science-appbar strong { text-align:center; font-size:13px; }
+  .science-appbar .share { width:23px; height:23px; display:flex; align-items:center; justify-content:center; border:1px solid #eaf1f1; border-radius:50%; color:#243c43; font-size:11px; }
+  .science-scroll { height:528px; padding:11px 11px 70px; overflow:hidden; }
+  .science-list-scroll { padding-top:8px; }
+  .science-chips { display:flex; gap:6px; margin:10px 0; overflow:hidden; white-space:nowrap; }
+  .science-chip { padding:6px 9px; border:1px solid #eaf1f1; border-radius:999px; background:#fff; color:#64777a; font-size:11px; }
+  .science-chip.on { border-color:#ccdedd; background:#eaf1f1; color:#243c43; font-weight:700; }
+  .science-feature { position:relative; height:145px; overflow:hidden; border-radius:14px; background:linear-gradient(140deg,#64777a 0%,#ccdedd 48%,#eaf1f1 100%); }
+  .science-feature::before { content:""; position:absolute; width:105px; height:155px; right:-17px; top:-30px; border-radius:52% 0 52% 48%; background:rgba(255,255,255,.22); transform:rotate(24deg); }
+  .science-feature::after { content:"☘"; position:absolute; right:21px; top:18px; color:rgba(255,255,255,.58); font-size:58px; transform:rotate(-12deg); }
+  .science-feature-copy { position:absolute; left:13px; right:13px; bottom:12px; z-index:1; color:#fff; text-shadow:0 1px 5px rgba(48,64,53,.22); }
+  .science-feature-copy small { display:inline-block; margin-bottom:6px; padding:3px 6px; border-radius:999px; background:rgba(255,255,255,.2); font-size:11px; }
+  .science-feature-copy strong { display:block; width:82%; font-size:13px; line-height:1.45; }
+  .science-feature-copy span { display:block; margin-top:5px; color:rgba(255,255,255,.88); font-size:11px; }
+  .science-section-title { display:flex; align-items:center; justify-content:space-between; margin:13px 1px 8px; }
+  .science-section-title strong { color:#243c43; font-size:11px; }
+  .science-section-title span { color:#64777a; font-size:11px; }
+  .science-article { display:flex; gap:9px; margin-bottom:8px; padding:9px; border:1px solid #eaf1f1; border-radius:11px; background:#fff; }
+  .science-thumb { position:relative; width:68px; height:60px; flex:0 0 auto; overflow:hidden; border-radius:9px; background:linear-gradient(145deg,#ccdedd,#64777a); }
+  .science-thumb.warm { background:linear-gradient(145deg,#e9d7bc,#bda786); }
+  .science-thumb.blue { background:linear-gradient(145deg,#eaf1f1,#64777a); }
+  .science-thumb::after { content:""; position:absolute; width:43px; height:43px; right:-8px; bottom:-10px; border:9px solid rgba(255,255,255,.3); border-radius:50%; }
+  .science-article-copy { min-width:0; flex:1; }
+  .science-article-copy strong { display:block; color:#243c43; font-size:11px; line-height:1.45; }
+  .science-article-copy p { height:22px; overflow:hidden; margin:4px 0 5px; color:#64777a; font-size:11px; line-height:1.5; }
+  .science-meta { display:flex; justify-content:space-between; color:#64777a; font-size:11px; }
+  .science-tabbar { position:absolute; left:0; right:0; bottom:0; height:60px; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid #eaf1f1; background:#fff; color:#64777a; font-size:11px; }
+  .science-tabbar div { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+  .science-tabbar b { display:block; font-size:15px; line-height:1; font-weight:400; }
+  .science-tabbar .on { color:#64777a; font-weight:700; }
+  .science-hero { height:154px; margin:-11px -11px 0; position:relative; overflow:hidden; background:linear-gradient(140deg,#64777a,#ccdedd 58%,#eaf1f1); }
+  .science-hero::before { content:""; position:absolute; width:160px; height:220px; right:-40px; top:-45px; border-radius:52% 0 54% 46%; background:rgba(255,255,255,.25); transform:rotate(28deg); }
+  .science-hero::after { content:"☘"; position:absolute; right:36px; top:33px; color:rgba(255,255,255,.6); font-size:70px; }
+  .science-headline { margin:0 -2px; padding:14px 10px 12px; border-bottom:1px solid #eaf1f1; background:#fff; }
+  .science-headline .tag { display:inline-flex; padding:3px 7px; border-radius:999px; background:#eaf1f1; color:#243c43; font-size:11px; }
+  .science-headline h3 { margin:8px 0 8px; color:#243c43; font-size:16px; line-height:1.45; }
+  .science-headline-info { display:flex; align-items:center; justify-content:space-between; color:#64777a; font-size:11px; }
+  .science-source { display:flex; align-items:center; gap:5px; }
+  .science-logo { width:20px; height:20px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#ccdedd; color:#fff; font-size:11px; }
+  .science-audit { margin-top:9px; padding:7px 9px; border-radius:8px; background:#f7f5ef; color:#64777a; font-size:11px; line-height:1.55; }
+  .science-body { margin:9px -2px 0; padding:12px 11px 18px; background:#fff; color:#243c43; font-size:11px; line-height:1.85; }
+  .science-body p { margin:0 0 10px; }
+  .science-body h4 { margin:13px 0 6px; color:#243c43; font-size:11px; }
+  .science-quote { margin:10px 0; padding:9px 10px; border-left:3px solid #64777a; border-radius:0 8px 8px 0; background:#f7f5ef; color:#243c43; }
+  .science-figure { height:108px; margin:9px 0 5px; display:flex; align-items:flex-end; padding:11px; border-radius:10px; background:linear-gradient(135deg,#eaf1f1,#64777a); color:#fff; font-size:11px; }
+  .science-tip { margin:0 0 10px; padding:10px; border:1px solid #e7ddc5; border-radius:9px; background:#faf6ec; color:#756b51; font-size:11px; line-height:1.65; }
+  .science-tip strong { display:block; margin-bottom:3px; color:#675e48; font-size:11px; }
+  .science-related { margin-top:10px; padding:10px; border:1px solid #eaf1f1; border-radius:11px; background:#fff; }
+  .science-related-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; color:#243c43; font-size:11px; font-weight:700; }
+  .science-related-title span { color:#64777a; font-size:11px; font-weight:400; }
+  .science-service { display:flex; align-items:center; gap:8px; padding:8px; border-radius:9px; background:#f7f5ef; }
+  .science-service-icon { width:39px; height:39px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; border-radius:9px; background:#ccdedd; color:#fff; font-size:17px; }
+  .science-service-copy { min-width:0; flex:1; }
+  .science-service-copy strong { display:block; color:#243c43; font-size:11px; }
+  .science-service-copy span { display:block; margin-top:3px; color:#64777a; font-size:11px; line-height:1.4; }
+  .science-arrow { color:#64777a; font-size:13px; }
+  .science-disclaimer { margin-top:10px; padding:10px; border-radius:9px; background:#f7f2e7; color:#766c55; font-size:11px; line-height:1.65; }
+  .science-contact { margin-top:9px; display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  .science-contact span { padding:8px 4px; border:1px solid #ccdedd; border-radius:8px; color:#243c43; text-align:center; font-size:11px; }
+  .science-caption { margin:12px 2px 0; text-align:center; }
+  .science-caption strong { display:block; color:#243c43; font-size:12px; }
+  .science-caption span { display:block; margin-top:4px; color:#64777a; font-size:11px; line-height:1.5; }
+  .science-notes { margin-top:26px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .science-note { padding:14px; border:1px solid #eaf1f1; border-radius:12px; background:#fff; color:#64777a; font-size:11px; line-height:1.7; }
+  .science-note strong { display:block; margin-bottom:4px; color:#243c43; }
+  @media(max-width:960px){ .science-phones{grid-template-columns:repeat(2,1fr)} .science-notes{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:650px){ .science-phones,.science-notes{grid-template-columns:1fr} }
+</style><link rel="stylesheet" href="brand-theme.css"></head>
+<body>
+<header class="brand-baseline-record"><strong>已确认视觉留档 · 2026-10-10</strong><h1>养生科普 · 列表与文章</h1><p>原生微信分享：列表、文章阅读与相关内容承接。</p><p>仅为HTML视觉原型；图片占位，账号与预约是模拟数据，非业务实现。</p></header><main><div class="brand-screen-grid"><section class="brand-screen-case" data-screen="1"><div class="science-phone">
+      <div class="science-status"><span>9:41</span><span>● ◒</span></div>
+      <div class="science-appbar"><span></span><strong>养生科普</strong><span></span></div>
+      <div class="science-scroll science-list-scroll">
+        <div class="science-chips"><span class="science-chip on">全部</span><span class="science-chip">日常养护</span><span class="science-chip">节气生活</span><span class="science-chip">身体放松</span></div>
+        <div class="science-feature">
+          <div class="science-feature-copy"><small>本周推荐</small><strong>秋季肩颈容易紧绷？试试这4个日常放松习惯</strong><span>若瑶安康堂 · 8月31日 · 阅读 126</span></div>
+        </div>
+        <div class="science-section-title"><strong>最新科普</strong><span>每周持续更新</span></div>
+        <div class="science-article">
+          <div class="science-thumb warm"></div>
+          <div class="science-article-copy"><strong>久坐之后，腰背放松可以从这些小动作开始</strong><p>不需要器械，在家也能完成的温和活动建议。</p><div class="science-meta"><span>身体放松 · 8月28日</span><span>阅读 98</span></div></div>
+        </div>
+        <div class="science-article">
+          <div class="science-thumb blue"></div>
+          <div class="science-article-copy"><strong>天气转凉，日常热敷要注意哪些细节？</strong><p>温度、时长与不适合热敷的情况一次说清。</p><div class="science-meta"><span>日常养护 · 8月24日</span><span>阅读 83</span></div></div>
+        </div>
+        <div class="science-article">
+          <div class="science-thumb"></div>
+          <div class="science-article-copy"><strong>晚饭后散步，怎样安排更舒服？</strong><p>从步速、时长到身体感受，找到适合自己的节奏。</p><div class="science-meta"><span>节气生活 · 8月19日</span><span>阅读 77</span></div></div>
+        </div>
+      </div>
+      <div class="science-tabbar"><div><b>⌂</b>首页</div><div><b>▦</b>服务项目</div><div class="on"><b>▤</b>养生科普</div><div><b>♙</b>我的</div></div>
+    </div><div class="science-caption"><strong>1. 科普列表</strong><span>推荐文章建立入口，分类筛选帮助后续内容增长</span></div></section><section class="brand-screen-case" data-screen="2"><div class="science-phone">
+      <div class="science-status"><span>9:41</span><span>● ◒</span></div>
+      <div class="science-appbar"><span>‹</span><strong>文章详情</strong><span class="share">↗</span></div>
+      <div class="science-scroll" style="padding-bottom:10px">
+        <div class="science-hero"></div>
+        <div class="science-headline">
+          <span class="tag">身体放松</span>
+          <h3>秋季肩颈容易紧绷？试试这4个日常放松习惯</h3>
+          <div class="science-headline-info"><span class="science-source"><i class="science-logo"><img src="brand-logo.webp" alt="若瑶安康堂"></i>若瑶安康堂</span><span>2026-08-31 · 阅读126</span></div>
+          <div class="science-audit">内容由门店编写 · 发布前已完成内容审核</div>
+        </div>
+        <div class="science-body">
+          <p>久坐、低头或长时间保持同一姿势后，肩颈出现紧绷和疲劳感很常见。下面这些方法适合日常轻度放松，可以根据自己的感受慢慢进行。</p>
+          <div class="science-quote">动作以舒适、缓慢为原则。如果出现明显疼痛、麻木、头晕或持续不适，应停止活动并及时就医。</div>
+          <h4>一、每隔一段时间改变姿势</h4>
+          <p>不必追求复杂动作，起身走一走、缓慢转动肩膀，往往比长时间维持同一个姿势更容易坚持。</p>
+          <div class="science-figure">正文配图 · 后台可上传与排序</div>
+          <h4>二、给肩颈留出温和活动时间</h4>
+          <p>活动范围以没有明显不适为准，不猛拉、不追求幅度，也不要让他人强行扳动。</p>
+        </div>
+      </div>
+    </div><div class="science-caption"><strong>2. 文章详情上半页</strong><span>来源、审核和风险提示前置，正文保持舒展易读</span></div></section><section class="brand-screen-case" data-screen="3"><div class="science-phone">
+      <div class="science-status"><span>9:41</span><span>● ◒</span></div>
+      <div class="science-appbar"><span>‹</span><strong>文章详情</strong><span class="share">↗</span></div>
+      <div class="science-scroll" style="padding-bottom:10px">
+        <div class="science-body" style="margin-top:0;border-radius:11px">
+          <h4 style="margin-top:0">三、热敷前先确认身体情况</h4>
+          <p>热敷只作为日常舒适护理。温度不宜过高，皮肤感觉异常、局部存在破损或原因不明的肿痛时不要自行热敷。</p>
+          <h4>四、把放松变成容易坚持的小习惯</h4>
+          <p>每天选择固定时间做几分钟轻松活动，比偶尔一次强度很大的拉伸更容易形成稳定习惯。</p>
+        </div>
+        <div class="science-tip"><strong>需要留意</strong>如果不适反复出现、逐渐加重，或伴随肢体麻木无力、活动受限等情况，请及时到正规医疗机构检查。</div>
+        <div class="science-related">
+          <div class="science-related-title">相关养生服务<span>仅作日常放松参考</span></div>
+          <div class="science-service"><div class="science-service-icon">♨</div><div class="science-service-copy"><strong>肩背舒缓</strong><span>通过非医疗养生手法帮助放松肩背疲劳，不替代诊断和治疗</span></div><div class="science-arrow">›</div></div>
+        </div>
+        <div class="science-related">
+          <div class="science-related-title">相关阅读<span>查看更多</span></div>
+          <div class="science-article" style="padding:0;border:0;margin-bottom:0"><div class="science-thumb warm"></div><div class="science-article-copy"><strong>久坐之后，腰背放松可以从这些小动作开始</strong><p>适合日常轻度活动的简单建议。</p><div class="science-meta"><span>身体放松</span><span>阅读 98</span></div></div></div>
+        </div>
+        <div class="science-disclaimer">本文用于日常养生科普，不作为疾病诊断、治疗或用药依据，也不能替代专业医疗建议。身体不适请及时就医。</div>
+        <div class="science-contact"><span>联系门店</span><span>查看门店信息</span></div>
+      </div>
+    </div><div class="science-caption"><strong>3. 正文结尾与承接</strong><span>先提示就医边界，再展示相关服务、相关阅读和门店联系</span></div></section></div></main>
+
+
+</body></html>

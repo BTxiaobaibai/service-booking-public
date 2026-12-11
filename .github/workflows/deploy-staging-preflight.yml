@@ -1,0 +1,257 @@
+# 在测试环境核对本次发布，确认后由 ECS 更新后端或两套 PC 静态产物。
+name: 测试环境发布预检
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 可选 Git 标签，留空使用本次运行触发时的 main
+        type: string
+      publish_backend:
+        description: 核对通过后发布后端
+        type: boolean
+        default: false
+      publish_admin:
+        description: 核对通过后发布 PC 后台和游客版
+        type: boolean
+        default: false
+
+concurrency:
+  group: service-booking-staging-release
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: 核对发布范围和 CI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 46
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      STAGING_ALIYUN_REGION: ${{ vars.STAGING_ALIYUN_REGION }}
+      STAGING_ECS_INSTANCE_ID: ${{ vars.STAGING_ECS_INSTANCE_ID }}
+      STAGING_ECS_COMMAND_ID: ${{ vars.STAGING_ECS_COMMAND_ID }}
+      STAGING_ECS_RELEASE_COMMAND_ID: ${{ vars.STAGING_ECS_RELEASE_COMMAND_ID }}
+    steps:
+      - name: 核对工作流分支
+        run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 锁定目标提交
+        id: target
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          release_sha="$GITHUB_SHA"
+          if [[ -n "$RELEASE_TAG" ]]; then
+            tag_ref="refs/tags/$RELEASE_TAG"
+            if ! git check-ref-format "$tag_ref" || ! release_sha=$(git rev-parse --verify --end-of-options "$tag_ref^{commit}"); then
+              echo 'error=Git 标签无效或不存在。' >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+          fi
+          if ! git merge-base --is-ancestor "$release_sha" refs/remotes/origin/main; then
+            echo 'error=目标提交不在 origin/main 上。' >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          printf 'sha=%s\n' "$release_sha" >> "$GITHUB_OUTPUT"
+      - name: 核对测试环境配置
+        id: config
+        env:
+          STAGING_ALIYUN_OIDC_PROVIDER_ARN: ${{ vars.STAGING_ALIYUN_OIDC_PROVIDER_ARN }}
+          STAGING_ALIYUN_ROLE_ARN: ${{ vars.STAGING_ALIYUN_ROLE_ARN }}
+          PUBLISH_BACKEND: ${{ inputs.publish_backend }}
+          PUBLISH_ADMIN: ${{ inputs.publish_admin }}
+        run: |
+          if [[ "$PUBLISH_BACKEND" == true && "$PUBLISH_ADMIN" == true ]]; then
+            echo 'error=本次请选择后端或 PC 后台其中一项发布。' >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          required=(STAGING_ALIYUN_REGION STAGING_ECS_INSTANCE_ID STAGING_ALIYUN_OIDC_PROVIDER_ARN STAGING_ALIYUN_ROLE_ARN)
+          if [[ "$PUBLISH_ADMIN" == true ]]; then
+            required+=(STAGING_ECS_RELEASE_COMMAND_ID)
+          else
+            required+=(STAGING_ECS_COMMAND_ID)
+          fi
+          for input in "${required[@]}"; do
+            if [[ -z "${!input}" ]]; then
+              printf 'error=缺少测试环境配置 %s，请按启动教程设置仓库变量。\n' "$input" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+          done
+      - name: 安装阿里云 CLI
+        uses: aliyun/setup-aliyun-cli-action@09a5f86915bb556e27bf050e9a5e339aeb073df5 # v1
+        with:
+          version: '3.3.9'
+      - name: 取得阿里云临时凭据
+        uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6 # v1
+        with:
+          oidc-provider-arn: ${{ vars.STAGING_ALIYUN_OIDC_PROVIDER_ARN }}
+          role-to-assume: ${{ vars.STAGING_ALIYUN_ROLE_ARN }}
+          role-session-name: booking-preflight-${{ github.run_id }}
+          role-session-expiration: ${{ (inputs.publish_backend || inputs.publish_admin) && 3600 || 900 }}
+      - name: 读取测试 ECS 状态
+        if: ${{ !inputs.publish_admin }}
+        id: ecs
+        run: python3 -B .github/scripts/ecs_preflight.py
+      - name: 比较累计改动
+        if: ${{ !inputs.publish_admin }}
+        id: compare
+        env:
+          CURRENT_SHA: ${{ steps.ecs.outputs.current_sha }}
+          RELEASE_SHA: ${{ steps.target.outputs.sha }}
+        run: python3 -B .github/scripts/deploy_preflight.py --current-sha "$CURRENT_SHA" --release-sha "$RELEASE_SHA"
+      - name: 读取测试 PC 已发布版本
+        if: inputs.publish_admin
+        id: admin_state
+        env:
+          RELEASE_SHA: ${{ steps.target.outputs.sha }}
+        run: python3 -B .github/scripts/ecs_release.py --scope admin-state
+      - name: 比较 PC 累计改动
+        if: inputs.publish_admin
+        id: admin_compare
+        env:
+          CURRENT_SHA: ${{ steps.admin_state.outputs.current_sha }}
+          RELEASE_SHA: ${{ steps.target.outputs.sha }}
+        run: python3 -B .github/scripts/deploy_preflight.py --scope admin --current-sha "$CURRENT_SHA" --release-sha "$RELEASE_SHA"
+      - name: 确认目标提交的 CI 已通过
+        id: ci
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ steps.target.outputs.sha }}
+          BACKEND_CHANGES: ${{ steps.compare.outputs.backend_changes }}
+          MYSQL_CHECKS: ${{ steps.compare.outputs.mysql_checks }}
+          ADMIN_CHANGES: ${{ steps.admin_compare.outputs.admin_changes }}
+        run: |
+          runs=$(gh api --paginate --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f branch=main -f head_sha="$RELEASE_SHA" -f status=success -F per_page=100 \
+            --jq '.workflow_runs[].id')
+          for run in $runs; do
+            if [[ "$BACKEND_CHANGES" == true || "$MYSQL_CHECKS" == true || "$ADMIN_CHANGES" == true ]]; then
+              jobs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" \
+                --jq '.jobs[] | select(.conclusion == "success") | .name')
+              if [[ "$BACKEND_CHANGES" == true ]] && ! grep -Fxq '后端 SQLite 快速回归' <<< "$jobs"; then
+                continue
+              fi
+              if [[ "$MYSQL_CHECKS" == true ]] && ! grep -Fxq '后端独立 MySQL 专项' <<< "$jobs"; then
+                continue
+              fi
+              if [[ "$ADMIN_CHANGES" == true ]] && ! grep -Fxq 'PC 后台检查、测试和构建' <<< "$jobs"; then
+                continue
+              fi
+            fi
+            printf 'url=%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$run" >> "$GITHUB_OUTPUT"
+            exit 0
+          done
+          echo 'error=目标提交缺少所需的通过记录，请先对同一提交补跑 CI。' >> "$GITHUB_OUTPUT"
+          exit 1
+      - name: 确认测试 ECS 工作区
+        if: ${{ !inputs.publish_admin }}
+        id: worktree
+        env:
+          ECS_MAIN: ${{ steps.ecs.outputs.main_branch }}
+          ECS_CLEAN: ${{ steps.ecs.outputs.clean }}
+        run: |
+          if [[ "$ECS_MAIN" != true ]]; then
+            echo 'error=测试 ECS 工作区当前不在 main 分支。' >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          if [[ "$ECS_CLEAN" != true ]]; then
+            echo 'error=测试 ECS 工作区有待检查的变更，请在服务器执行 git status 核对。' >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+      - name: 发布测试后端
+        if: inputs.publish_backend && steps.compare.outputs.backend_changes == 'true'
+        id: publish
+        env:
+          CURRENT_SHA: ${{ steps.ecs.outputs.current_sha }}
+          RELEASE_SHA: ${{ steps.target.outputs.sha }}
+        run: python3 -B .github/scripts/ecs_release.py
+      - name: 发布测试 PC 后台和游客版
+        if: inputs.publish_admin && steps.admin_compare.outputs.admin_changes == 'true'
+        id: admin_publish
+        env:
+          CURRENT_SHA: ${{ steps.admin_state.outputs.current_sha }}
+          RELEASE_SHA: ${{ steps.target.outputs.sha }}
+        run: python3 -B .github/scripts/ecs_release.py --scope admin
+      - name: 写入运行摘要
+        if: always()
+        env:
+          CURRENT_SHA: ${{ steps.ecs.outputs.current_sha }}
+          RELEASE_SHA: ${{ steps.target.outputs.sha }}
+          CHANGED_COUNT: ${{ steps.compare.outputs.changed_count }}
+          BACKEND_CHANGES: ${{ steps.compare.outputs.backend_changes }}
+          DEPENDENCY_CHANGES: ${{ steps.compare.outputs.dependency_changes }}
+          SQL_CHANGES: ${{ steps.compare.outputs.sql_changes }}
+          CI_URL: ${{ steps.ci.outputs.url }}
+          PUBLISH_BACKEND: ${{ inputs.publish_backend }}
+          PUBLISH_ADMIN: ${{ inputs.publish_admin }}
+          ADMIN_CURRENT: ${{ steps.admin_state.outputs.current_sha }}
+          ADMIN_CHANGES: ${{ steps.admin_compare.outputs.admin_changes }}
+          ADMIN_RESULT: ${{ steps.admin_publish.outputs.result }}
+          ADMIN_ERROR: ${{ steps.admin_publish.outputs.error }}
+          ADMIN_INVOCATION_ID: ${{ steps.admin_publish.outputs.invocation_id }}
+          PUBLISH_RESULT: ${{ steps.publish.outputs.result }}
+          PUBLISH_ERROR: ${{ steps.publish.outputs.error }}
+          INVOCATION_ID: ${{ steps.publish.outputs.invocation_id }}
+          WORKTREE_RESULT: ${{ steps.worktree.outcome }}
+          PREFLIGHT_ERROR: ${{ steps.target.outputs.error || steps.config.outputs.error || steps.ecs.outputs.error || steps.compare.outputs.error || steps.admin_state.outputs.error || steps.admin_compare.outputs.error || steps.worktree.outputs.error || steps.ci.outputs.error }}
+        run: |
+          {
+            echo '## 测试环境发布预检'
+            if [[ "$PUBLISH_ADMIN" == true ]]; then
+              if [[ "$ADMIN_CURRENT" == none ]]; then ADMIN_CURRENT=首次发布; fi
+              printf '\n- PC 当前静态版本：%s\n' "${ADMIN_CURRENT:-未取得}"
+            else
+              printf '\n- ECS 当前代码提交：%s\n' "${CURRENT_SHA:-未取得}"
+            fi
+            printf -- '- 目标提交：%s\n' "${RELEASE_SHA:-未锁定}"
+            if [[ -n "$RELEASE_SHA" ]]; then
+              subject=$(git show -s --format=%s "$RELEASE_SHA" -- | python3 -c 'import html, sys; print(html.escape(sys.stdin.read().strip()))')
+              printf -- '- 目标提交备注：<code>%s</code>\n' "$subject"
+            fi
+            if [[ "$PUBLISH_ADMIN" != true ]]; then
+              printf -- '- 累计改动文件数：%s\n' "${CHANGED_COUNT:-未比较}"
+            fi
+            if [[ "$BACKEND_CHANGES" == true ]]; then echo '- 后端：实际发布时需要重启'; fi
+            if [[ "$BACKEND_CHANGES" == false ]]; then echo '- 后端：无需重启'; fi
+            if [[ "$DEPENDENCY_CHANGES" == true ]]; then echo '- 依赖有变更，发布前先处理运行环境'; fi
+            if [[ "$SQL_CHANGES" == true ]]; then echo '- 涉及数据库 SQL，发布前走协调更新'; fi
+            if [[ -n "$CI_URL" ]]; then printf -- '- [目标提交的 CI 通过记录](%s)\n' "$CI_URL"; fi
+            if [[ "$PUBLISH_ADMIN" == true ]]; then
+              if [[ -n "$PREFLIGHT_ERROR" ]]; then
+                printf -- '- 结论：PC 发布预检停止。%s\n' "$PREFLIGHT_ERROR"
+              elif [[ "$ADMIN_CHANGES" == false && -n "$CI_URL" ]]; then
+                echo '- 结论：累计改动无需发布 PC 后台和游客版。'
+              elif [[ "$ADMIN_RESULT" == released ]]; then
+                printf -- '- 结论：测试 PC 后台和游客版已发布，探针通过。云助手执行 ID %s。\n' "$ADMIN_INVOCATION_ID"
+              elif [[ -n "$ADMIN_ERROR" ]]; then
+                printf -- '- 结论：%s\n' "$ADMIN_ERROR"
+              else
+                echo '- 结论：PC 发布未完成，请展开失败步骤核对。'
+              fi
+            elif [[ "$WORKTREE_RESULT" == success ]]; then
+              if [[ "$PUBLISH_BACKEND" != true ]]; then
+                echo '- 结论：版本、CI 和工作区核对通过。本次执行的是只读预检。'
+              elif [[ "$BACKEND_CHANGES" == false ]]; then
+                echo '- 结论：累计改动无需发布后端，ECS 版本保持原样。'
+              elif [[ "$PUBLISH_RESULT" == released ]]; then
+                printf -- '- 结论：测试后端已发布，探针通过。云助手执行 ID %s。\n' "$INVOCATION_ID"
+              elif [[ -n "$PUBLISH_ERROR" ]]; then
+                printf -- '- 结论：%s\n' "$PUBLISH_ERROR"
+              else
+                echo '- 结论：测试后端未完成发布，请展开发布步骤核对。'
+              fi
+            elif [[ -n "$PREFLIGHT_ERROR" ]]; then
+              printf -- '- 结论：预检停止。%s\n' "$PREFLIGHT_ERROR"
+            else
+              echo '- 结论：预检停止。请展开失败步骤检查分支、Runner、云端认证或 CI 查询。'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

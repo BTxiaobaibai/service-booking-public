@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 PC 后台基础留档</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>
+    body { margin: 0; padding: 12px; color: #243c43; background: #f7f5ef; font: 14px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+    #ruoyao-admin-foundation .preview-bar button, #ruoyao-admin-foundation .preview-bar select { font: inherit; color: #243c43; background: #fffefa; border: 1px solid #ccd7d2; border-radius: 6px; min-height: 34px; padding: 5px 9px; }
+    #ruoyao-admin-foundation .preview-bar [aria-pressed="true"] { color: #14505d; background: #eaf1f1; border-color: #adc4c3; }
+  </style>
+</head>
+<body>
+<div id="ruoyao-admin-foundation">
+  <div class="preview-bar">
+    <div class="preview-pages" role="group" aria-label="预览页面">
+      <button class="btn" type="button" data-preview="home" aria-pressed="true">后台工作台</button>
+      <button class="btn" type="button" data-preview="login" aria-pressed="false">登录页</button>
+      <button class="btn" type="button" data-preview="first-password" aria-pressed="false">首次改密</button>
+      <button class="btn" type="button" data-preview="forbidden" aria-pressed="false">无权限页</button>
+    </div>
+    <div class="preview-tools">
+      <label class="preview-role">角色
+        <select class="form-select" aria-label="预览角色">
+          <option value="admin">管理员</option>
+          <option value="operator">运营</option>
+        </select>
+      </label>
+      <button class="btn" type="button" data-reset>重置演示</button>
+    </div>
+  </div>
+
+  <section class="product stage" aria-label="若瑶安康堂管理后台">
+    <section class="auth-screen" data-screen="login" hidden>
+      <div class="auth-card">
+        <header class="auth-heading">
+          <img class="auth-logo" src="../../apps/admin/src/assets/brand-logo.png" alt="" />
+          <h2>若瑶安康堂</h2>
+          <p>管理后台</p>
+        </header>
+        <form class="auth-form" id="ry-admin-login" novalidate>
+          <label class="field">登录账号
+            <input name="username" value="admin_demo" autocomplete="off" placeholder="请输入账号" />
+          </label>
+          <label class="field">密码
+            <span class="password-control">
+              <input name="password" type="password" value="demo-password-2026" autocomplete="off" placeholder="请输入密码" />
+              <button class="icon-button password-toggle cursor-interaction" type="button" aria-label="显示密码" aria-pressed="false"><i data-lucide="eye" aria-hidden="true"></i></button>
+            </span>
+          </label>
+          <p class="form-error" role="alert" hidden></p>
+          <p class="form-feedback" role="status" hidden></p>
+          <button class="action primary cursor-interaction" type="button" data-form-submit>登录</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="auth-screen" data-screen="password" hidden>
+      <div class="auth-card">
+        <header class="auth-heading">
+          <img class="auth-logo" src="../../apps/admin/src/assets/brand-logo.png" alt="" />
+          <h2 data-password-heading>修改初始密码</h2>
+          <p data-password-description>设置新密码后，请重新登录。</p>
+        </header>
+        <form class="auth-form" id="ry-admin-password" novalidate>
+          <label class="field"><span data-old-password-label>初始密码</span>
+            <input name="oldPassword" type="password" autocomplete="off" placeholder="请输入当前密码" />
+          </label>
+          <label class="field">新密码
+            <input name="newPassword" type="password" autocomplete="off" placeholder="请输入 15 至 128 位密码" />
+          </label>
+          <label class="field">确认新密码
+            <input name="confirmPassword" type="password" autocomplete="off" placeholder="请再次输入新密码" />
+          </label>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="action primary cursor-interaction" type="button" data-form-submit>修改密码</button>
+          <button class="action quiet cursor-interaction" type="button" data-auth-back>返回登录</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="desktop" data-screen="desktop">
+      <aside class="sidebar" id="ry-admin-sidebar" aria-label="后台导航">
+        <div class="side-brand">
+          <img src="../../apps/admin/src/assets/brand-logo.png" alt="" />
+          <div class="nav-copy"><strong>若瑶安康堂</strong><small>管理后台</small></div>
+        </div>
+        <nav class="side-nav">
+          <button class="nav-item cursor-interaction" type="button" data-page="home" aria-label="工作台" aria-current="page">
+            <i data-lucide="layout-dashboard" aria-hidden="true"></i><span class="nav-copy">工作台</span>
+          </button>
+          <button class="nav-item cursor-interaction" type="button" data-page="security" aria-label="账号安全">
+            <i data-lucide="shield" aria-hidden="true"></i><span class="nav-copy">账号安全</span>
+          </button>
+        </nav>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-location">
+            <button class="icon-button cursor-interaction" type="button" data-sidebar-toggle aria-label="折叠侧栏" aria-expanded="true" aria-controls="ry-admin-sidebar"><i data-lucide="panel-left" aria-hidden="true"></i></button>
+            <button class="crumb-root" type="button" data-page="home" disabled>工作台</button><span class="crumb-divider" data-crumb-divider aria-hidden="true" hidden>/</span><span data-breadcrumb aria-current="page" hidden></span>
+          </div>
+          <div class="account-area">
+            <button class="account cursor-interaction" type="button" data-account-toggle aria-expanded="false" aria-controls="ry-admin-account-menu">
+              <span class="avatar" data-account-initial>管</span><span data-account-label>演示管理员</span><i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="account-menu" id="ry-admin-account-menu" hidden>
+              <p data-menu-role>管理员</p>
+              <button class="account-option cursor-interaction" type="button" data-password-open><i data-lucide="key-round" aria-hidden="true"></i>修改密码</button>
+              <button class="account-option cursor-interaction" type="button" data-logout><i data-lucide="log-out" aria-hidden="true"></i>退出登录</button>
+            </div>
+          </div>
+        </header>
+        <nav class="page-tabs" aria-label="已打开页面">
+          <button class="page-tab cursor-interaction" type="button" data-page="home" aria-current="page">工作台</button>
+          <div class="tab-group" data-security-tab hidden>
+            <button class="page-tab cursor-interaction" type="button" data-page="security">账号安全</button>
+            <button class="icon-button close-tab cursor-interaction" type="button" data-close-tab aria-label="关闭账号安全"><i data-lucide="x" aria-hidden="true"></i></button>
+          </div>
+        </nav>
+
+        <main class="content">
+          <section class="content-page" data-content="home">
+            <h2>工作台</h2>
+            <section class="workspace-welcome" aria-label="当前登录信息">
+              <div class="welcome-copy">
+                <h3>你好，<span data-welcome-name>演示管理员</span></h3>
+                <p>当前账号</p>
+                <strong data-account-name>admin_demo</strong>
+              </div>
+              <span class="account-role" data-role-label>管理员</span>
+            </section>
+            <section class="workspace-section">
+              <h3>账号安全</h3>
+              <div class="settings-row">
+                <span><i data-lucide="key-round" aria-hidden="true"></i>登录密码</span>
+                <button class="action cursor-interaction" type="button" data-password-open>修改密码</button>
+              </div>
+            </section>
+          </section>
+
+          <section class="content-page access-page" data-content="forbidden" hidden>
+            <p>403</p>
+            <h2>当前账号没有访问权限</h2>
+            <p>如需开通此功能，请联系门店管理员。</p>
+            <button class="action primary cursor-interaction" type="button" data-page="home">返回工作台</button>
+          </section>
+
+          <section class="content-page" data-content="security" hidden>
+            <h2>账号安全</h2>
+            <div class="settings-row"><span>登录账号</span><strong data-account-name>admin_demo</strong></div>
+            <div class="settings-row"><span>账号角色</span><span data-menu-role>管理员</span></div>
+            <div class="settings-row"><span>登录密码</span><button class="action" type="button" data-password-open>修改密码</button></div>
+          </section>
+        </main>
+      </div>
+    </section>
+
+  </section>
+</div>
+
+<style>
+  #ruoyao-admin-foundation { width: 100%; }
+  #ruoyao-admin-foundation [hidden] { display: none !important; }
+  #ruoyao-admin-foundation .preview-bar,
+  #ruoyao-admin-foundation .preview-pages,
+  #ruoyao-admin-foundation .preview-tools,
+  #ruoyao-admin-foundation .preview-role {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #ruoyao-admin-foundation .preview-bar { justify-content: space-between; flex-wrap: wrap; padding-bottom: 12px; }
+  #ruoyao-admin-foundation .preview-pages,
+  #ruoyao-admin-foundation .preview-tools { flex-wrap: wrap; }
+  #ruoyao-admin-foundation .preview-role { font-size: 13px; color: var(--muted-foreground); white-space: nowrap; }
+  #ruoyao-admin-foundation .product {
+    --admin-deep: #092f3b;
+    --admin-primary: #14505d;
+    --admin-paper: #faf8f2;
+    --admin-bg: #f7f5ef;
+    --admin-soft: #eaf1f1;
+    --admin-line: #e4e9e5;
+    --admin-text: #243c43;
+    --admin-muted: #556b6e;
+    --admin-card: #fffefa;
+    color-scheme: light;
+    color: var(--admin-text);
+    font: 14px/1.5 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  #ruoyao-admin-foundation .product * { box-sizing: border-box; }
+  #ruoyao-admin-foundation .product button,
+  #ruoyao-admin-foundation .product input,
+  #ruoyao-admin-foundation .product select { font: inherit; }
+  #ruoyao-admin-foundation .product :is(h2, h3, p) { margin: 0; }
+  #ruoyao-admin-foundation .product i[data-lucide] { display: inline-flex; justify-content: center; width: 16px; flex: none; font-style: normal; }
+  #ruoyao-admin-foundation i[data-lucide="layout-dashboard"]::before { content: "▦"; }
+  #ruoyao-admin-foundation i[data-lucide="calendar-days"]::before { content: "▤"; }
+  #ruoyao-admin-foundation i[data-lucide="shield"]::before { content: "◇"; }
+  #ruoyao-admin-foundation i[data-lucide="panel-left"]::before { content: "☰"; }
+  #ruoyao-admin-foundation i[data-lucide="chevron-down"]::before { content: "⌄"; }
+  #ruoyao-admin-foundation i[data-lucide="key-round"]::before { content: "⚿"; }
+  #ruoyao-admin-foundation i[data-lucide="log-out"]::before { content: "↪"; }
+  #ruoyao-admin-foundation i[data-lucide="x"]::before { content: "×"; }
+  #ruoyao-admin-foundation i[data-lucide="eye"]::before { content: "◉"; }
+  #ruoyao-admin-foundation i[data-lucide="search"]::before { content: "⌕"; }
+  #ruoyao-admin-foundation .stage { position: relative; width: 100%; background: var(--admin-paper); border: 1px solid #d5dfdb; }
+  #ruoyao-admin-foundation .desktop { display: flex; min-height: 565px; }
+  #ruoyao-admin-foundation .sidebar { flex: 0 0 202px; background: var(--admin-deep); color: #e3eeee; }
+  #ruoyao-admin-foundation .side-brand { display: flex; align-items: center; gap: 8px; padding: 8px 16px; min-height: 75px; border-bottom: 1px solid #2b4d57; }
+  #ruoyao-admin-foundation .side-brand img { width: 48px; height: 48px; object-fit: contain; flex: none; }
+  #ruoyao-admin-foundation .side-brand strong { display: block; font-size: 18px; white-space: nowrap; color: #f8f5ec; }
+  #ruoyao-admin-foundation .side-brand small { display: block; color: #b1c6c8; margin-top: 1px; font-size: 13px; }
+  #ruoyao-admin-foundation .side-nav { display: flex; flex-direction: column; gap: 5px; padding: 13px 10px; }
+  #ruoyao-admin-foundation .nav-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; border: 0; border-radius: 7px; padding: 0 12px; background: transparent; color: #e3eeee; text-align: left; }
+  #ruoyao-admin-foundation .nav-item:hover { background: #1a424e; }
+  #ruoyao-admin-foundation .nav-item[aria-current="page"] { color: #f9faf5; background: #23606a; }
+  #ruoyao-admin-foundation .main-column { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  #ruoyao-admin-foundation .desktop.is-collapsed .sidebar { flex-basis: 62px; }
+  #ruoyao-admin-foundation .desktop.is-collapsed .nav-copy { display: none; }
+  #ruoyao-admin-foundation .desktop.is-collapsed .side-brand { justify-content: center; padding-inline: 8px; }
+  #ruoyao-admin-foundation .desktop.is-collapsed .side-brand img { width: 44px; height: 44px; }
+  #ruoyao-admin-foundation .desktop.is-collapsed .nav-item { justify-content: center; padding-inline: 0; }
+  #ruoyao-admin-foundation .topbar { min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 18px; background: var(--admin-card); border-bottom: 1px solid var(--admin-line); }
+  #ruoyao-admin-foundation .topbar-location { display: flex; align-items: center; gap: 9px; min-width: 0; white-space: nowrap; }
+  #ruoyao-admin-foundation .crumb-root { padding: 0; border: 0; background: transparent; color: var(--admin-primary); font: inherit; }
+  #ruoyao-admin-foundation .crumb-root:disabled { color: var(--admin-text); }
+  #ruoyao-admin-foundation .crumb-divider { color: var(--admin-muted); }
+  #ruoyao-admin-foundation .icon-button,
+  #ruoyao-admin-foundation .text-button { display: inline-flex; justify-content: center; align-items: center; border: 0; background: transparent; color: var(--admin-primary); padding: 0; }
+  #ruoyao-admin-foundation .icon-button { width: 34px; height: 34px; flex: none; border-radius: 6px; }
+  #ruoyao-admin-foundation .icon-button:hover { background: var(--admin-soft); }
+  #ruoyao-admin-foundation .account-area { position: relative; flex: none; }
+  #ruoyao-admin-foundation .account { display: flex; align-items: center; gap: 7px; background: transparent; border: 0; border-radius: 7px; min-height: 42px; padding: 0 6px; color: var(--admin-text); }
+  #ruoyao-admin-foundation .account:hover { background: var(--admin-soft); }
+  #ruoyao-admin-foundation .avatar { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--admin-soft); color: var(--admin-primary); font-size: 12px; }
+  #ruoyao-admin-foundation .account-menu { position: absolute; right: 0; top: 45px; width: 142px; z-index: 3; padding: 5px; border: 1px solid var(--admin-line); border-radius: 8px; background: var(--admin-card); box-shadow: 0 8px 22px #092f3b16; }
+  #ruoyao-admin-foundation .account-menu p { padding: 5px 9px 7px; color: var(--admin-muted); font-size: 12px; border-bottom: 1px solid var(--admin-line); }
+  #ruoyao-admin-foundation .account-option { width: 100%; display: flex; gap: 8px; align-items: center; border: 0; border-radius: 5px; min-height: 34px; padding: 0 8px; text-align: left; color: var(--admin-text); background: transparent; }
+  #ruoyao-admin-foundation .account-option:hover { background: var(--admin-soft); }
+  #ruoyao-admin-foundation .page-tabs { display: flex; align-items: center; gap: 5px; min-height: 36px; padding: 4px 19px; background: var(--admin-card); border-bottom: 1px solid var(--admin-line); }
+  #ruoyao-admin-foundation .page-tab, #ruoyao-admin-foundation .tab-group { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 9px; border: 1px solid #ccd9db; border-radius: 4px; color: var(--admin-text); background: var(--admin-card); white-space: nowrap; }
+  #ruoyao-admin-foundation .page-tab[aria-current="page"], #ruoyao-admin-foundation .tab-group:has([aria-current="page"]) { border-color: var(--admin-primary); background: var(--admin-primary); color: var(--admin-card); }
+  #ruoyao-admin-foundation .page-tab[aria-current="page"]::before { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ''; }
+  #ruoyao-admin-foundation .tab-group .page-tab, #ruoyao-admin-foundation .tab-group .close-tab { min-height: 0; padding: 0; border: 0; background: transparent; color: inherit; }
+  #ruoyao-admin-foundation .close-tab { width: 15px; height: 15px; }
+  #ruoyao-admin-foundation .content { flex: 1; min-width: 0; padding: 25px 28px 34px; background: var(--admin-paper); }
+  #ruoyao-admin-foundation .content-page h2 { color: var(--admin-deep); font-size: 25px; line-height: 1.25; font-weight: 650; margin-bottom: 19px; }
+  #ruoyao-admin-foundation .workspace-welcome { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 23px 24px; background: var(--admin-soft); border-radius: 10px; }
+  #ruoyao-admin-foundation .welcome-copy h3 { color: var(--admin-deep); font-size: 18px; font-weight: 650; margin-bottom: 12px; }
+  #ruoyao-admin-foundation .welcome-copy p { font-size: 13px; color: var(--admin-muted); margin-bottom: 3px; }
+  #ruoyao-admin-foundation .welcome-copy strong { font-weight: 500; }
+  #ruoyao-admin-foundation .account-role { color: var(--admin-primary); padding: 4px 9px; border-radius: 5px; border: 1px solid #adc4c3; white-space: nowrap; }
+  #ruoyao-admin-foundation .workspace-section { margin-top: 27px; }
+  #ruoyao-admin-foundation .workspace-section h3 { color: var(--admin-deep); font-size: 16px; margin-bottom: 3px; }
+  #ruoyao-admin-foundation .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--admin-line); }
+  #ruoyao-admin-foundation .settings-row span { display: flex; align-items: center; gap: 8px; }
+  #ruoyao-admin-foundation .action { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 34px; padding: 0 12px; border: 1px solid #bdcbc5; border-radius: 6px; background: var(--admin-card); color: var(--admin-primary); white-space: nowrap; }
+  #ruoyao-admin-foundation .action:hover { background: var(--admin-soft); }
+  #ruoyao-admin-foundation .action.primary { background: var(--admin-primary); color: #fffefa; border-color: var(--admin-primary); }
+  #ruoyao-admin-foundation .action.primary:hover { background: var(--admin-deep); border-color: var(--admin-deep); }
+  #ruoyao-admin-foundation .action.quiet { background: transparent; border-color: transparent; }
+  #ruoyao-admin-foundation .product input,
+  #ruoyao-admin-foundation .product select { min-height: 34px; min-width: 0; padding: 4px 8px; border: 1px solid #bdcbc5; border-radius: 6px; color: var(--admin-text); background: #ffffff; }
+  #ruoyao-admin-foundation .auth-screen { display: flex; align-items: center; justify-content: center; min-height: 565px; padding: 28px 16px; background: var(--admin-bg); }
+  #ruoyao-admin-foundation .auth-card { width: 100%; max-width: 375px; border: 1px solid var(--admin-line); border-radius: 14px; padding: 26px 32px; background: var(--admin-card); box-shadow: 0 10px 30px #092f3b0a; }
+  #ruoyao-admin-foundation .auth-heading { text-align: center; margin-bottom: 18px; }
+  #ruoyao-admin-foundation .auth-logo { display: block; width: 80px; height: 80px; object-fit: contain; margin: 0 auto 10px; }
+  #ruoyao-admin-foundation .auth-heading h2 { color: var(--admin-deep); font-size: 24px; font-weight: 680; }
+  #ruoyao-admin-foundation [data-screen="login"] .auth-heading h2 { font-size: 32px; white-space: nowrap; }
+  #ruoyao-admin-foundation .auth-heading p { color: var(--admin-muted); margin-top: 2px; }
+  #ruoyao-admin-foundation .auth-form { display: flex; flex-direction: column; gap: 13px; }
+  #ruoyao-admin-foundation .field { display: flex; flex-direction: column; gap: 4px; font-weight: 550; }
+  #ruoyao-admin-foundation .field input { min-height: 40px; padding: 6px 10px; font-weight: 400; }
+  #ruoyao-admin-foundation .password-control { position: relative; display: flex; }
+  #ruoyao-admin-foundation .password-control input { width: 100%; padding-right: 40px; }
+  #ruoyao-admin-foundation .password-toggle { position: absolute; right: 3px; top: 3px; }
+  #ruoyao-admin-foundation .auth-form .action { min-height: 40px; }
+  #ruoyao-admin-foundation .auth-form .quiet { min-height: 26px; }
+  #ruoyao-admin-foundation .form-error { color: #9c3d34; font-size: 13px; }
+  #ruoyao-admin-foundation .form-feedback { color: var(--admin-primary); font-size: 13px; }
+  #ruoyao-admin-foundation .access-page { padding-top: 35px; max-width: 430px; }
+  #ruoyao-admin-foundation .access-page h2 { margin: 4px 0 8px; }
+  #ruoyao-admin-foundation .access-page p { color: var(--admin-muted); }
+  #ruoyao-admin-foundation .access-page .action { margin-top: 15px; }
+  @media (max-width: 850px) {
+    #ruoyao-admin-foundation .sidebar { flex-basis: 180px; }
+    #ruoyao-admin-foundation .side-brand { padding-inline: 10px; gap: 6px; }
+    #ruoyao-admin-foundation .content { padding: 20px 16px 25px; }
+  }
+  @media (max-width: 640px) {
+    #ruoyao-admin-foundation .desktop { flex-direction: column; min-height: 510px; }
+    #ruoyao-admin-foundation .desktop.is-collapsed .sidebar,
+    #ruoyao-admin-foundation .sidebar { flex: none; }
+    #ruoyao-admin-foundation .sidebar { display: flex; flex-wrap: wrap; align-items: center; }
+    #ruoyao-admin-foundation .side-brand { padding: 6px 9px; min-height: 48px; border: 0; }
+    #ruoyao-admin-foundation .side-brand img,
+    #ruoyao-admin-foundation .desktop.is-collapsed .side-brand img { width: 36px; height: 36px; }
+    #ruoyao-admin-foundation .side-brand .nav-copy { display: none; }
+    #ruoyao-admin-foundation .side-nav { flex: 1; min-width: 0; flex-direction: row; flex-wrap: wrap; gap: 2px; padding: 5px 5px 5px 0; }
+    #ruoyao-admin-foundation .nav-item { width: auto; min-height: 36px; gap: 4px; padding: 0 6px; font-size: 12px; }
+    #ruoyao-admin-foundation .desktop.is-collapsed .side-nav { display: none; }
+    #ruoyao-admin-foundation .topbar,
+    #ruoyao-admin-foundation .page-tabs { padding-inline: 7px; }
+    #ruoyao-admin-foundation .topbar-location { gap: 5px; }
+    #ruoyao-admin-foundation .content { padding-inline: 11px; }
+    #ruoyao-admin-foundation .workspace-welcome { padding: 15px 12px; }
+    #ruoyao-admin-foundation .welcome-copy h3 { font-size: 18px; }
+    #ruoyao-admin-foundation .auth-screen { min-height: 522px; }
+    #ruoyao-admin-foundation .auth-card { padding-inline: 20px; }
+  }
+  @media (max-width: 420px) {
+    #ruoyao-admin-foundation .auth-logo { width: 72px; height: 72px; }
+    #ruoyao-admin-foundation [data-screen="login"] .auth-heading h2 { font-size: 28px; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('ruoyao-admin-foundation');
+  const desktop = root.querySelector('.desktop');
+  const screens = root.querySelectorAll('[data-screen]');
+  const contentPages = root.querySelectorAll('[data-content]');
+  const previewButtons = root.querySelectorAll('[data-preview]');
+  const pageButtons = root.querySelectorAll('[data-page]');
+  const rolePicker = root.querySelector('.preview-role select');
+  const securityTab = root.querySelector('[data-security-tab]');
+  const sidebarButton = root.querySelector('[data-sidebar-toggle]');
+  const accountButton = root.querySelector('[data-account-toggle]');
+  const accountMenu = root.querySelector('.account-menu');
+  const loginForm = root.querySelector('#ry-admin-login');
+  const passwordForm = root.querySelector('#ry-admin-password');
+  const passwordToggle = root.querySelector('.password-toggle');
+  const accounts = {
+    admin: { label: '管理员', displayName: '演示管理员', username: 'admin_demo', initial: '管' },
+    operator: { label: '运营人员', displayName: '演示运营', username: 'operator_demo', initial: '运' },
+  };
+  const demoPassword = 'demo-password-2026';
+  const demoPasswords = { admin: demoPassword, operator: demoPassword };
+  let preview = 'home';
+  let openedSecurity = false;
+  let firstPassword = true;
+  let operatorNeedsPassword = true;
+
+  function showError(form, message) {
+    const error = form.querySelector('.form-error');
+    error.textContent = message;
+    error.hidden = !message;
+  }
+
+  function showLoginFeedback(message) {
+    const feedback = loginForm.querySelector('.form-feedback');
+    feedback.textContent = message;
+    feedback.hidden = !message;
+  }
+
+  // 预览环境不提交网页表单，按钮和键盘共用本地处理。
+  function bindFormAction(form, action) {
+    form.querySelector('[data-form-submit]').addEventListener('click', action);
+    form.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || !event.target.matches('input')) return;
+      event.preventDefault();
+      action();
+    });
+  }
+
+  function showAccountMenu(open) {
+    accountMenu.hidden = !open;
+    accountButton.setAttribute('aria-expanded', String(open));
+  }
+
+  function collapseSidebar(collapsed) {
+    desktop.classList.toggle('is-collapsed', collapsed);
+    sidebarButton.setAttribute('aria-expanded', String(!collapsed));
+    sidebarButton.setAttribute('aria-label', collapsed ? '展开侧栏' : '折叠侧栏');
+  }
+
+  function showPage(target) {
+    preview = target;
+    const screen = ['home', 'security', 'forbidden'].includes(target) ? 'desktop' : target;
+    for (const item of screens) {
+      item.hidden = item.dataset.screen !== screen;
+    }
+    if (target === 'security') openedSecurity = true;
+    securityTab.hidden = !openedSecurity;
+    for (const page of contentPages) {
+      page.hidden = page.dataset.content !== target;
+    }
+    for (const button of pageButtons) {
+      if (button.dataset.page === target) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+    for (const button of previewButtons) {
+      const selected = button.dataset.preview === target ||
+        (target === 'password' && firstPassword && button.dataset.preview === 'first-password');
+      button.setAttribute('aria-pressed', String(selected));
+    }
+    const breadcrumbs = { security: '账号安全', forbidden: '无权限' };
+    const breadcrumb = root.querySelector('[data-breadcrumb]');
+    const title = breadcrumbs[target];
+    root.querySelector('.crumb-root').disabled = !title;
+    root.querySelector('[data-crumb-divider]').hidden = !title;
+    breadcrumb.hidden = !title;
+    breadcrumb.textContent = title || '';
+    showAccountMenu(false);
+  }
+
+  function showPassword(temporary) {
+    firstPassword = temporary;
+    passwordForm.reset();
+    showError(passwordForm, '');
+    root.querySelector('[data-password-heading]').textContent = temporary ? '修改初始密码' : '修改密码';
+    root.querySelector('[data-password-description]').textContent = '设置新密码后，请重新登录。';
+    root.querySelector('[data-old-password-label]').textContent = temporary ? '初始密码' : '当前密码';
+    root.querySelector('[data-auth-back]').textContent = temporary ? '返回登录' : '返回账号安全';
+    showPage('password');
+  }
+
+  function showRole(fillLogin) {
+    const account = accounts[rolePicker.value];
+    root.querySelector('[data-account-label]').textContent = account.displayName;
+    root.querySelector('[data-welcome-name]').textContent = account.displayName;
+    root.querySelector('[data-account-initial]').textContent = account.initial;
+    root.querySelector('[data-role-label]').textContent = account.label;
+    for (const label of root.querySelectorAll('[data-menu-role]')) label.textContent = account.label;
+    for (const name of root.querySelectorAll('[data-account-name]')) name.textContent = account.username;
+    if (fillLogin) loginForm.elements.username.value = account.username;
+  }
+
+  function resetDemo() {
+    openedSecurity = false;
+    firstPassword = true;
+    operatorNeedsPassword = true;
+    rolePicker.value = 'admin';
+    demoPasswords.admin = demoPassword;
+    demoPasswords.operator = demoPassword;
+    loginForm.reset();
+    passwordForm.reset();
+    showError(loginForm, '');
+    showError(passwordForm, '');
+    showLoginFeedback('');
+    loginForm.elements.password.type = 'password';
+    passwordToggle.setAttribute('aria-label', '显示密码');
+    passwordToggle.setAttribute('aria-pressed', 'false');
+    showRole(true);
+    collapseSidebar(false);
+    showPage('home');
+  }
+
+  for (const button of previewButtons) {
+    button.addEventListener('click', () => {
+      if (button.dataset.preview === 'first-password') showPassword(true);
+      else showPage(button.dataset.preview);
+
+    });
+  }
+  for (const button of pageButtons) {
+    button.addEventListener('click', () => {
+      showPage(button.dataset.page);
+
+    });
+  }
+  for (const button of root.querySelectorAll('[data-password-open]')) {
+    button.addEventListener('click', () => {
+      showPassword(false);
+
+    });
+  }
+  rolePicker.addEventListener('change', () => {
+    showRole(true);
+
+  });
+  root.querySelector('[data-reset]').addEventListener('click', () => {
+    resetDemo();
+
+  });
+  sidebarButton.addEventListener('click', () => {
+    collapseSidebar(!desktop.classList.contains('is-collapsed'));
+
+  });
+  root.querySelector('[data-close-tab]').addEventListener('click', () => {
+    openedSecurity = false;
+    showPage('home');
+
+  });
+  accountButton.addEventListener('click', () => showAccountMenu(accountMenu.hidden));
+  root.querySelector('[data-logout]').addEventListener('click', () => {
+    openedSecurity = false;
+    showError(loginForm, '');
+    showLoginFeedback('');
+    loginForm.elements.password.value = '';
+    showPage('login');
+
+  });
+  root.addEventListener('click', (event) => {
+    if (!event.target.closest('.account-area')) showAccountMenu(false);
+  });
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') showAccountMenu(false);
+  });
+
+  passwordToggle.addEventListener('click', () => {
+    const input = loginForm.elements.password;
+    const showPasswordText = input.type === 'password';
+    input.type = showPasswordText ? 'text' : 'password';
+    passwordToggle.setAttribute('aria-pressed', String(showPasswordText));
+    passwordToggle.setAttribute('aria-label', showPasswordText ? '隐藏密码' : '显示密码');
+  });
+  bindFormAction(loginForm, () => {
+    const username = loginForm.elements.username.value.trim();
+    showLoginFeedback('');
+    if (username !== accounts[rolePicker.value].username || loginForm.elements.password.value !== demoPasswords[rolePicker.value]) {
+      showError(loginForm, '账号或密码不正确，请重新输入。');
+      return;
+    }
+    showError(loginForm, '');
+    if (rolePicker.value === 'operator' && operatorNeedsPassword) showPassword(true);
+    else showPage('home');
+
+  });
+  bindFormAction(passwordForm, () => {
+    const oldPassword = passwordForm.elements.oldPassword.value;
+    const newPassword = passwordForm.elements.newPassword.value;
+    const confirmPassword = passwordForm.elements.confirmPassword.value;
+    if (!oldPassword || newPassword.length < 15 || newPassword.length > 128) {
+      showError(passwordForm, '请填写当前密码，并设置 15 至 128 位新密码。');
+      return;
+    }
+    if (oldPassword !== demoPasswords[rolePicker.value]) {
+      showError(passwordForm, '当前密码不正确，请重新输入。');
+      return;
+    }
+    if (oldPassword === newPassword) {
+      showError(passwordForm, '请设置与当前密码不同的新密码。');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      showError(passwordForm, '两次输入的新密码不一致。');
+      return;
+    }
+    demoPasswords[rolePicker.value] = newPassword;
+    if (rolePicker.value === 'operator') operatorNeedsPassword = false;
+    passwordForm.reset();
+    loginForm.elements.password.value = '';
+    showError(loginForm, '');
+    showLoginFeedback('密码已修改，请使用新密码登录。');
+    showPage('login');
+
+  });
+  root.querySelector('[data-auth-back]').addEventListener('click', () => {
+    showPage(firstPassword ? 'login' : 'security');
+
+  });
+  resetDemo();
+})();
+</script
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "服务预约",
+  "appid": "",
+  "description": "单门店服务预约小程序",
+  "versionName": "0.1.1",
+  "versionCode": "11",
+  "vueVersion": "3",
+  "uniStatistics": {
+    "enable": false
+  },
+  "h5": {
+    "title": "服务预约",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": true
+    }
+  }
+}

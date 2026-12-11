@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<!-- PC 管理后台预约取消与补记告知的已确认交互留档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · PC 取消与告知</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { padding: 12px; }</style>
+</head>
+<body>
+<div id="ry-admin-cancel-demo">
+  <div class="demo-tools">
+    <button type="button" data-reset>重置演示</button>
+  </div>
+  <div class="product">
+    <aside class="rail" aria-label="后台导航">
+      <div class="brand"><img class="seal" src="brand-logo.webp" alt=""><span>若瑶安康堂<small>管理后台</small></span></div>
+      <span class="rail-item"><i data-lucide="layout-dashboard" aria-hidden="true"></i>工作台</span>
+      <button class="rail-item rail-active" type="button" data-list><i data-lucide="calendar-days" aria-hidden="true"></i>预约管理</button>
+      <span class="rail-item"><i data-lucide="shield" aria-hidden="true"></i>账号安全</span>
+    </aside>
+    <div class="desk">
+      <header class="top">
+        <nav class="crumbs" aria-label="当前位置"><span>工作台</span><span aria-hidden="true">/</span><button type="button" class="link" data-list>预约管理</button><span aria-hidden="true">/</span><span data-crumb></span></nav>
+        <span class="account"><span class="avatar">运</span>值班运营</span>
+      </header>
+      <nav class="tabs" aria-label="后台页签"><span class="tab">工作台</span><button type="button" class="tab" data-list data-list-tab>预约列表</button><button type="button" class="tab current" data-detail data-detail-tab>● 预约详情</button></nav>
+      <main class="content">
+        <section data-detail-view aria-labelledby="ry-cancel-detail-title">
+          <div class="head"><h1 id="ry-cancel-detail-title">预约详情</h1><button type="button" data-list>返回列表</button></div>
+          <div class="summary">
+            <div><p class="muted tabular">预约 #1042</p><div class="name"><h2>肩背舒缓</h2><span class="badge" data-status>已预约</span></div></div>
+            <div class="actions" data-booked-actions>
+              <button type="button" class="danger-outline" data-cancel>取消预约</button>
+              <button type="button" class="primary" data-tooltip="本次演示展示取消与告知" disabled>到店签到</button>
+            </div>
+            <button type="button" class="primary" data-mark hidden>标记已通知</button>
+          </div>
+          <div class="pending-note" data-pending-note hidden><i data-lucide="circle-alert" aria-hidden="true"></i><span><strong>待告知顾客</strong><br><small>联系到顾客并确认对方知悉后，再标记已通知。</small></span></div>
+          <div class="columns">
+            <div>
+              <h3>预约资料</h3>
+              <dl class="facts">
+                <div><dt>预约时段</dt><dd>12月04日 14:30–15:00</dd></div>
+                <div><dt>预约联系电话</dt><dd class="row"><span class="tabular" data-phone>138****0000</span><button type="button" class="link" data-phone-toggle>查看号码</button><button type="button" class="link" data-copy hidden>复制号码</button></dd></div>
+                <div><dt>到店备注</dt><dd>到店前请联系</dd></div>
+                <div data-reason-row hidden><dt>取消原因</dt><dd data-reason-detail></dd></div>
+                <div data-result-row hidden><dt>告知结果</dt><dd><span class="badge" data-result></span></dd></div>
+              </dl>
+            </div>
+            <div class="history">
+              <h3>操作记录</h3>
+              <ol>
+                <li>提交预约<small>12月04日 09:06</small></li>
+                <li data-cancelled-line hidden>门店取消<small>12月04日 10:20</small></li>
+                <li data-notified-line hidden>已通知顾客<small data-notified-time>12月04日 10:35</small></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+        <section data-list-view aria-labelledby="ry-cancel-list-title" hidden>
+          <div class="head"><h1 id="ry-cancel-list-title">预约列表</h1></div>
+          <div class="list-filters">
+            <label class="field">预约日期<select data-date><option value="">全部日期</option><option value="today">12月04日</option></select></label>
+            <label class="field" data-status-filter>预约状态<select data-list-status><option value="">全部状态</option><option value="confirmed">已预约</option><option value="cancelled">已取消</option></select></label>
+            <label class="field" data-pending-filter hidden>处理事项<select data-pending-select><option value="all">全部待处理</option><option value="service">待结单</option><option value="notices">待告知</option></select></label>
+            <button type="button" class="primary" data-query>查询</button>
+          </div>
+          <div class="list-tools">
+            <div class="actions"><button type="button" data-view-all>全部预约</button><button type="button" data-view-pending>待处理 <span class="count" data-pending-count>0</span></button></div>
+            <button type="button" data-refresh>刷新</button>
+          </div>
+          <div class="table">
+            <div class="thead" aria-hidden="true"><span>预约时段</span><span>服务项目</span><span>编号</span><span>状态</span><span>处理提示</span><span>操作</span></div>
+            <div class="record" data-record>
+              <span class="muted tabular">12月04日 14:30–15:00</span><strong>肩背舒缓</strong><span class="rid">#1042</span><span class="badge" data-list-badge></span><span class="badge" data-list-result></span><button type="button" class="link" data-detail>详情</button>
+            </div>
+          </div>
+          <div class="empty muted" data-empty hidden>当前筛选下没有预约。</div>
+          <div class="pagination muted"><span data-total>共 1 条</span><span>1 / 1</span></div>
+        </section>
+        <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+    <div class="overlay" data-overlay hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="ry-cancel-dialog-title">
+        <header class="head"><h2 id="ry-cancel-dialog-title" data-dialog-title></h2><button type="button" class="link" aria-label="关闭" data-close><i data-lucide="x" aria-hidden="true"></i><span aria-hidden="true">×</span></button></header>
+        <div class="appointment"><strong>肩背舒缓 · #1042</strong><span class="muted tabular">12月04日 14:30–15:00</span></div>
+        <form data-cancel-form novalidate>
+          <div class="contact">
+            <div><p class="muted">请先尝试联系顾客</p><p class="tabular">138 0000 0000</p></div>
+            <button type="button" data-copy>复制号码</button>
+          </div>
+          <label class="field">取消原因 <span class="must">必填</span>
+            <textarea rows="2" maxlength="500" data-reason placeholder="填写取消原因，顾客可在预约详情中看到"></textarea>
+          </label>
+          <p class="counter muted" data-count>0 / 500</p>
+          <fieldset>
+            <legend>告知结果 <span class="must">必选</span></legend>
+            <label class="option"><input type="radio" name="ry-cancel-result" value="notified"><span>已通知<small>顾客已知悉本次取消</small></span></label>
+            <label class="option"><input type="radio" name="ry-cancel-result" value="pending"><span>待告知<small>已尝试联系，顾客尚未知悉</small></span></label>
+          </fieldset>
+          <p class="capacity-note muted">取消后将释放该笔预约占用的名额。</p>
+          <div class="dialog-actions"><button type="button" data-close>返回</button><button type="button" class="danger" data-confirm-cancel disabled>确认取消</button></div>
+        </form>
+        <div data-notification hidden>
+          <p class="notice-prompt">请确认顾客已经知道本次预约已取消。</p>
+          <div class="dialog-actions"><button type="button" data-close>返回</button><button type="button" class="primary" data-confirm-mark>确认已通知</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<style>
+  #ry-admin-cancel-demo {
+    color-scheme: light dark;
+    --ry-paper: light-dark(#f7f5ef, #1b2628);
+    --ry-card: light-dark(#fffefa, #222f32);
+    --ry-ink: light-dark(#23383d, #edf1ee);
+    --ry-muted: light-dark(#566c6f, #b4c3c1);
+    --ry-line: light-dark(#dfe7e2, #415454);
+    --ry-soft: light-dark(#e8f1ef, #304743);
+    --ry-teal: light-dark(#14505d, #a9d7d2);
+    --ry-on-teal: light-dark(#fffdfa, #163232);
+    --ry-rail: light-dark(#0c303b, #102d35);
+    --ry-rail-text: #f5efdd;
+    --ry-warn-bg: light-dark(#f8efdf, #3c3122);
+    --ry-warn: light-dark(#73501d, #f5d2a1);
+    --ry-danger: light-dark(#a33933, #f0a49e);
+    --ry-danger-ink: light-dark(#fffefa, #2b1715);
+    --ry-mask: light-dark(#18363f65, #070e11a8);
+    color: var(--ry-ink);
+    font: 14px/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  #ry-admin-cancel-demo * { box-sizing: border-box; }
+  #ry-admin-cancel-demo [hidden] { display: none !important; }
+  #ry-admin-cancel-demo :is(h1,h2,h3,p,dl,dd,ol,fieldset) { margin: 0; }
+  #ry-admin-cancel-demo h1 { font-size: 23px; }
+  #ry-admin-cancel-demo h2 { font-size: 18px; }
+  #ry-admin-cancel-demo h3 { font-size: 15px; }
+  #ry-admin-cancel-demo small { font-size: 12px; display: block; }
+  #ry-admin-cancel-demo .muted { color: var(--ry-muted); }
+  #ry-admin-cancel-demo .tabular { font-variant-numeric: tabular-nums; }
+  #ry-admin-cancel-demo :is(button,select,textarea) { color: inherit; font: inherit; }
+  #ry-admin-cancel-demo button { padding: 5px 12px; border: 1px solid var(--ry-line); border-radius: 5px; background: var(--ry-card); cursor: inherit; }
+  #ry-admin-cancel-demo button:disabled { opacity: .54; cursor: not-allowed; }
+  #ry-admin-cancel-demo button:focus-visible { outline: 2px solid var(--ry-teal); outline-offset: 2px; }
+  #ry-admin-cancel-demo .link { border: 0; background: transparent; color: var(--ry-teal); padding-inline: 0; }
+  #ry-admin-cancel-demo .primary, #ry-admin-cancel-demo .current { background: var(--ry-teal); color: var(--ry-on-teal); border-color: var(--ry-teal); }
+  #ry-admin-cancel-demo .danger { background: var(--ry-danger); border-color: var(--ry-danger); color: var(--ry-danger-ink); }
+  #ry-admin-cancel-demo .danger-outline { color: var(--ry-danger); border-color: color-mix(in srgb,var(--ry-danger) 42%,var(--ry-line)); }
+  #ry-admin-cancel-demo .demo-tools { display: flex; justify-content: flex-start; margin-bottom: 10px; }
+  #ry-admin-cancel-demo .product { display: flex; min-height: 566px; position: relative; background: var(--ry-paper); overflow: hidden; border: 1px solid var(--ry-line); border-radius: 10px; }
+  #ry-admin-cancel-demo .rail { flex: 0 0 158px; background: var(--ry-rail); color: var(--ry-rail-text); padding: 8px; }
+  #ry-admin-cancel-demo .brand { display: flex; align-items: center; gap: 8px; padding: 8px 3px 19px; font-weight: 600; white-space: nowrap; }
+  #ry-admin-cancel-demo .brand small { opacity: .83; font-weight: 400; }
+  #ry-admin-cancel-demo .seal { border: 1px solid #c7a66a; color: #efd5a3; border-radius: 50%; width: 31px; height: 31px; display: grid; place-items: center; }
+  #ry-admin-cancel-demo .rail-item { display: flex; align-items: center; gap: 7px; padding: 9px 7px; width: 100%; margin-bottom: 4px; }
+  #ry-admin-cancel-demo .rail-active { background: #245661; border-color: #245661; color: #f6f0e4; }
+  #ry-admin-cancel-demo :is(.rail,.pending-note,.dialog) svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  #ry-admin-cancel-demo .desk { flex: 1; min-width: 0; }
+  #ry-admin-cancel-demo :is(.top,.tabs) { background: var(--ry-card); display: flex; align-items: center; gap: 6px; padding: 6px 13px; border-bottom: 1px solid var(--ry-line); }
+  #ry-admin-cancel-demo .top { justify-content: space-between; }
+  #ry-admin-cancel-demo :is(.crumbs,.account,.head,.actions,.name,.row,.list-filters,.list-tools,.contact,.dialog-actions) { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  #ry-admin-cancel-demo .crumbs { color: var(--ry-muted); }
+  #ry-admin-cancel-demo .avatar { background: var(--ry-soft); color: var(--ry-teal); border-radius: 50%; padding: 3px 6px; }
+  #ry-admin-cancel-demo .tab { padding: 3px 8px; border-radius: 4px; border: 1px solid var(--ry-line); white-space: nowrap; }
+  #ry-admin-cancel-demo .content { position: relative; padding: 20px; }
+  #ry-admin-cancel-demo :is(.head,.summary,.list-tools,.contact) { justify-content: space-between; }
+  #ry-admin-cancel-demo .summary { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; background: var(--ry-card); border: 1px solid var(--ry-line); border-radius: 7px; margin-top: 14px; }
+  #ry-admin-cancel-demo .name { margin-top: 3px; }
+  #ry-admin-cancel-demo .badge { display: inline-block; justify-self: start; align-self: center; padding: 1px 7px; border-radius: 4px; background: var(--ry-soft); color: var(--ry-teal); white-space: nowrap; font-size: 12px; }
+  #ry-admin-cancel-demo .badge[data-tone="quiet"] { color: var(--ry-muted); background: transparent; }
+  #ry-admin-cancel-demo .badge[data-tone="warn"], #ry-admin-cancel-demo .pending-note { color: var(--ry-warn); background: var(--ry-warn-bg); }
+  #ry-admin-cancel-demo .pending-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 13px; padding: 8px 12px; border-radius: 5px; }
+  #ry-admin-cancel-demo .pending-note svg { margin-top: 3px; }
+  #ry-admin-cancel-demo .columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; margin-top: 19px; }
+  #ry-admin-cancel-demo .history { border-left: 1px solid var(--ry-line); padding-left: 16px; }
+  #ry-admin-cancel-demo .history ol { list-style: none; border-left: 1px solid var(--ry-line); padding: 0; margin: 12px 0 0 6px; }
+  #ry-admin-cancel-demo .history li { position: relative; padding: 0 0 12px 15px; }
+  #ry-admin-cancel-demo .history li::before { content: ""; position: absolute; top: 6px; left: -4px; border-radius: 50%; width: 7px; height: 7px; background: var(--ry-teal); }
+  #ry-admin-cancel-demo .history small { margin-top: 2px; color: var(--ry-muted); }
+  #ry-admin-cancel-demo .facts { margin-top: 5px; }
+  #ry-admin-cancel-demo .facts > div { display: grid; grid-template-columns: minmax(82px,auto) minmax(0,1fr); gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ry-line); overflow-wrap: anywhere; }
+  #ry-admin-cancel-demo dt { color: var(--ry-muted); font-size: 13px; }
+  #ry-admin-cancel-demo .facts .link { padding-block: 0; }
+  #ry-admin-cancel-demo .list-filters { margin: 14px 0; align-items: end; }
+  #ry-admin-cancel-demo :is(select,textarea) { background: var(--ry-card); border: 1px solid var(--ry-line); border-radius: 5px; padding: 6px 9px; }
+  #ry-admin-cancel-demo .field { display: block; }
+  #ry-admin-cancel-demo .field select { display: block; margin-top: 4px; min-width: 115px; }
+  #ry-admin-cancel-demo .list-tools { margin-bottom: 8px; }
+  #ry-admin-cancel-demo .count { margin-left: 3px; font-variant-numeric: tabular-nums; }
+  #ry-admin-cancel-demo :is(.thead,.record) { display: grid; grid-template-columns: minmax(96px,1.5fr) minmax(57px,1fr) 48px 55px 61px 36px; gap: 6px; align-items: center; padding: 9px; border-bottom: 1px solid var(--ry-line); }
+  #ry-admin-cancel-demo .thead { background: var(--ry-soft); font-weight: 600; font-size: 12px; }
+  #ry-admin-cancel-demo .record { background: var(--ry-card); }
+  #ry-admin-cancel-demo .pagination { display: flex; justify-content: flex-end; gap: 18px; padding-top: 12px; }
+  #ry-admin-cancel-demo .empty { text-align: center; padding: 22px 8px; border-bottom: 1px solid var(--ry-line); }
+  #ry-admin-cancel-demo .toast { position: absolute; z-index: 1; top: 3px; left: 50%; transform: translateX(-50%); background: var(--ry-soft); color: var(--ry-teal); border: 1px solid var(--ry-line); border-radius: 5px; padding: 5px 10px; white-space: nowrap; }
+  #ry-admin-cancel-demo .overlay { position: absolute; z-index: 2; display: flex; justify-content: center; align-items: flex-start; inset: 0; padding: 45px 12px 12px; background: var(--ry-mask); }
+  #ry-admin-cancel-demo .dialog { width: min(100%, 452px); background: var(--ry-card); border-radius: 9px; padding: 16px; box-shadow: 0 11px 38px #102c3950; }
+  #ry-admin-cancel-demo .dialog .head .link { font-size: 21px; line-height: 1; padding: 0 5px; }
+  #ry-admin-cancel-demo .dialog .head i, #ry-admin-cancel-demo .dialog .head svg { display: none; }
+  #ry-admin-cancel-demo .appointment { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; background: var(--ry-soft); padding: 8px 10px; border-radius: 5px; margin-top: 10px; }
+  #ry-admin-cancel-demo .contact { padding: 9px 0; margin-bottom: 9px; border-bottom: 1px solid var(--ry-line); }
+  #ry-admin-cancel-demo .contact .muted { font-size: 12px; }
+  #ry-admin-cancel-demo textarea { display: block; width: 100%; resize: vertical; max-height: 92px; min-height: 60px; margin-top: 4px; }
+  #ry-admin-cancel-demo .must { font-size: 12px; color: var(--ry-muted); }
+  #ry-admin-cancel-demo .counter { display: flex; justify-content: flex-end; font-size: 12px; margin-bottom: 3px; }
+  #ry-admin-cancel-demo fieldset { padding: 0; border: 0; min-width: 0; }
+  #ry-admin-cancel-demo legend { padding: 0 0 3px; }
+  #ry-admin-cancel-demo .option { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  #ry-admin-cancel-demo .option input { accent-color: var(--ry-teal); }
+  #ry-admin-cancel-demo .option small { color: var(--ry-muted); }
+  #ry-admin-cancel-demo .capacity-note { margin-top: 6px; font-size: 12px; }
+  #ry-admin-cancel-demo .dialog-actions { justify-content: flex-end; margin-top: 10px; }
+  #ry-admin-cancel-demo .notice-prompt { margin-top: 13px; }
+  #ry-admin-cancel-demo .copy-status { margin: 0 0 6px; color: var(--ry-teal); }
+  @media (max-width: 610px) {
+    #ry-admin-cancel-demo .product { display: block; min-height: 600px; }
+    #ry-admin-cancel-demo .rail { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    #ry-admin-cancel-demo .rail-item { width: auto; margin-bottom: 0; }
+    #ry-admin-cancel-demo .brand { padding: 0 5px; }
+    #ry-admin-cancel-demo .brand small, #ry-admin-cancel-demo .rail-item svg, #ry-admin-cancel-demo .account { display: none; }
+    #ry-admin-cancel-demo .content { padding: 13px; }
+    #ry-admin-cancel-demo .columns { grid-template-columns: minmax(0,1fr); }
+    #ry-admin-cancel-demo .history { border-left: 0; border-top: 1px solid var(--ry-line); padding: 10px 0 0; }
+    #ry-admin-cancel-demo .thead { display: none; }
+    #ry-admin-cancel-demo .record { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #ry-admin-cancel-demo .record .rid { grid-column: 1; }
+    #ry-admin-cancel-demo .overlay { padding-top: 27px; }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ry-admin-cancel-demo');
+  if (!root) return;
+  const get = (selector) => root.querySelector(selector);
+  const detailView = get('[data-detail-view]');
+  const listView = get('[data-list-view]');
+  const overlay = get('[data-overlay]');
+  const dialog = get('.dialog');
+  const cancelForm = get('[data-cancel-form]');
+  const reason = get('[data-reason]');
+  const toast = get('[data-toast]');
+  const sampleReason = '门店临时无法安排接待。';
+  let page = 'detail';
+  let stage = 'confirmed';
+  let mode = 'all';
+  let filter = 'all';
+  let statusFilter = '';
+  let dates = { all: 'today', pending: '' };
+  let cancellationReason = '';
+  let notifiedOnCancel = false;
+  let phoneVisible = false;
+  let toastTimer;
+  let copyNote;
+  let dialogTrigger;
+
+  function render() {
+    const cancelled = stage !== 'confirmed';
+    const pending = stage === 'pending';
+    const notified = stage === 'notified';
+    const pendingMode = mode === 'pending';
+    detailView.hidden = page !== 'detail';
+    listView.hidden = page !== 'list';
+    get('[data-crumb]').textContent = page === 'detail' ? '预约详情' : '预约列表';
+    get('[data-detail-tab]').classList.toggle('current', page === 'detail');
+    get('[data-list-tab]').classList.toggle('current', page === 'list');
+    get('[data-status]').textContent = cancelled ? '已取消' : '已预约';
+    get('[data-status]').dataset.tone = cancelled ? 'quiet' : '';
+    get('[data-booked-actions]').hidden = cancelled;
+    get('[data-pending-note]').hidden = !pending;
+    get('[data-mark]').hidden = !pending;
+    get('[data-reason-row]').hidden = !cancelled;
+    get('[data-reason-detail]').textContent = cancellationReason;
+    get('[data-result-row]').hidden = !cancelled;
+    get('[data-result]').textContent = pending ? '待告知' : '已通知';
+    get('[data-result]').dataset.tone = pending ? 'warn' : '';
+    get('[data-cancelled-line]').hidden = !cancelled;
+    get('[data-notified-line]').hidden = !notified;
+    get('[data-notified-time]').textContent = notifiedOnCancel ? '12月04日 10:20' : '12月04日 10:35';
+    get('[data-phone]').textContent = phoneVisible ? '138 0000 0000' : '138****0000';
+    get('[data-phone-toggle]').textContent = phoneVisible ? '隐藏号码' : '查看号码';
+    get('.facts [data-copy]').hidden = !phoneVisible;
+    get('[data-pending-count]').textContent = pending ? '1' : '0';
+    get('[data-view-all]').classList.toggle('current', !pendingMode);
+    get('[data-view-pending]').classList.toggle('current', pendingMode);
+    get('[data-view-all]').setAttribute('aria-pressed', String(!pendingMode));
+    get('[data-view-pending]').setAttribute('aria-pressed', String(pendingMode));
+    get('[data-status-filter]').hidden = pendingMode;
+    get('[data-pending-filter]').hidden = !pendingMode;
+    get('[data-pending-select]').value = filter;
+    get('[data-list-status]').value = statusFilter;
+    get('[data-date]').value = dates[mode];
+    const showRow = pendingMode ? pending && filter !== 'service' : !statusFilter || (cancelled ? 'cancelled' : 'confirmed') === statusFilter;
+    get('[data-record]').hidden = !showRow;
+    get('[data-empty]').hidden = showRow;
+    get('[data-empty]').textContent = pendingMode && filter === 'notices' ? '暂无待告知预约。' : '当前筛选下没有预约。';
+    get('[data-total]').textContent = '共 ' + Number(showRow) + ' 条';
+    get('[data-list-badge]').textContent = cancelled ? '已取消' : '已预约';
+    get('[data-list-badge]').dataset.tone = cancelled ? 'quiet' : '';
+    get('[data-list-result]').textContent = pending ? '待告知' : notified ? '已通知' : '—';
+    get('[data-list-result]').dataset.tone = pending ? 'warn' : 'quiet';
+  }
+
+  function feedback(text) {
+    clearTimeout(toastTimer);
+    toast.textContent = text;
+    toast.hidden = false;
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+  }
+
+  function formState() {
+    get('[data-count]').textContent = reason.value.length + ' / 500';
+    get('[data-confirm-cancel]').disabled = !reason.value.trim() || !cancelForm.querySelector('input:checked');
+  }
+
+  function open(type, trigger) {
+    dialogTrigger = trigger;
+    const cancelling = type === 'cancel';
+    get('[data-dialog-title]').textContent = cancelling ? '取消预约' : '标记为已通知？';
+    cancelForm.hidden = !cancelling;
+    get('[data-notification]').hidden = cancelling;
+    cancelForm.reset();
+    formState();
+    overlay.hidden = false;
+    get('.rail').inert = true;
+    get('.desk').inert = true;
+    get('.demo-tools').inert = false;
+    dialog.querySelector('button').focus();
+  }
+
+  function close(restoreFocus = true) {
+    overlay.hidden = true;
+    get('.rail').inert = false;
+    get('.desk').inert = false;
+    copyNote?.remove();
+    copyNote = null;
+    if (restoreFocus) dialogTrigger?.focus();
+    dialogTrigger = null;
+  }
+
+  function navigate(next) {
+    page = next;
+    phoneVisible = false;
+    render();
+  }
+
+  function confirmCancellation() {
+    const choice = cancelForm.querySelector('input:checked');
+    if (stage !== 'confirmed' || !choice || !reason.value.trim()) return;
+    cancellationReason = reason.value.trim();
+    stage = choice.value;
+    notifiedOnCancel = stage === 'notified';
+    close(false);
+    render();
+    feedback('预约已取消');
+    if (stage === 'pending') get('[data-mark]').focus();
+    else detailView.querySelector('[data-list]').focus();
+  }
+  cancelForm.addEventListener('input', formState);
+  cancelForm.addEventListener('change', formState);
+  cancelForm.addEventListener('submit', (event) => event.preventDefault());
+  root.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled) return;
+    if (button.matches('[data-cancel]')) open('cancel', button);
+    if (button.matches('[data-mark]')) open('mark', button);
+    if (button.matches('[data-close]')) close();
+    if (button.matches('[data-confirm-cancel]')) confirmCancellation();
+    if (button.matches('[data-confirm-mark]') && stage === 'pending') {
+      stage = 'notified';
+      close(false);
+      render();
+      feedback('已记录通知结果');
+      detailView.querySelector('[data-list]').focus();
+    }
+    if (button.matches('[data-phone-toggle]')) { phoneVisible = !phoneVisible; render(); }
+    if (button.matches('[data-copy]')) {
+      if (overlay.hidden) feedback('示例号码 138 0000 0000');
+      else {
+        if (!copyNote) {
+          copyNote = document.createElement('p');
+          copyNote.className = 'copy-status';
+          copyNote.setAttribute('role', 'status');
+          get('.contact').after(copyNote);
+        }
+        copyNote.textContent = '示例号码 138 0000 0000';
+      }
+    }
+    if (button.matches('[data-list]')) navigate('list');
+    if (button.matches('[data-detail]')) navigate('detail');
+    if (button.matches('[data-view-all]')) { mode = 'all'; render(); }
+    if (button.matches('[data-view-pending]')) { mode = 'pending'; render(); }
+    if (button.matches('[data-query]')) {
+      dates[mode] = get('[data-date]').value;
+      if (mode === 'pending') filter = get('[data-pending-select]').value;
+      else statusFilter = get('[data-list-status]').value;
+      render();
+    }
+    if (button.matches('[data-refresh]')) { render(); feedback('列表已刷新'); }
+    if (button.matches('[data-reset]')) {
+      close(false);
+      clearTimeout(toastTimer);
+      toast.hidden = true;
+      page = 'detail';
+      stage = 'confirmed';
+      mode = 'all';
+      filter = 'all';
+      statusFilter = '';
+      dates = { all: 'today', pending: '' };
+      phoneVisible = false;
+      notifiedOnCancel = false;
+      cancellationReason = '';
+      render();
+    }
+  });
+  root.addEventListener('keydown', (event) => {
+    if (overlay.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); close(); }
+    if (event.key !== 'Tab' || !dialog.contains(document.activeElement)) return;
+    const nodes = [...dialog.querySelectorAll('button:not(:disabled), textarea, input')].filter((node) => !node.closest('[hidden]'));
+    if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1).focus(); }
+    if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0].focus(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

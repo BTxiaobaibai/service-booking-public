@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系与导航 · 意见反馈 · 已确认视觉留档</title>
+  
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eaf1f1; color: #243c43; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    [hidden] { display: none !important; }
+    main { max-width: 880px; margin: auto; padding: 30px 24px 42px; }
+    .kicker { color: #64777a; font-size:12px; }
+    h1 { margin: 12px 0 9px; font-size:25px; font-weight: 600; }
+    .intro { margin: 0 0 25px; color: #64777a; font-size:13px; line-height: 1.8; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+    .case h2 { max-width: 360px; margin: 0 auto 14px; font-size:15px; font-weight: 600; }
+    .phone { position: relative; width: 100%; max-width: 360px; height: 775px; margin: auto; display: flex; flex-direction: column; overflow: hidden; border: 7px solid #243c43; border-radius: 32px; background: #f7f5ef; box-shadow: 0 16px 28px #243c2b16; }
+    .status { height: 28px; flex-shrink: 0; display: flex; justify-content: space-between; padding: 9px 15px 0; background: #fff; font-size:11px; }
+    .appbar { display: grid; grid-template-columns: 50px 1fr 50px; align-items: center; height: 49px; flex-shrink: 0; border-bottom: 1px solid #eaf1f1; background: #fff; }
+    .appbar strong { font-size:16px; font-weight: 600; text-align: center; }
+    .back { display: grid; place-items: center; width: 44px; height: 44px; color: #243c43; text-decoration: none; font-size:29px; }
+    .menu { margin-right: 13px; justify-self: end; color: #64777a; letter-spacing: 2px; }
+    .screen { flex: 1; min-height: 0; padding: 18px 16px; overflow-y: auto; }
+    .panel { padding: 16px; margin-bottom: 13px; border: 1px solid #eaf1f1; border-radius: 15px; background: #fff; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 17px; padding: 17px 16px; background: linear-gradient(135deg, #eaf1f1, #fff); }
+    .brandmark { display: grid; place-items: center; width: 43px; height: 43px; flex-shrink: 0; border-radius: 13px; background: #64777a; color: #fff; font-size:20px; }
+    .brand strong { display: block; font-size:16px; font-weight: 600; }
+    .brand small { display: block; margin-top: 6px; color: #64777a; font-size:11px; }
+    .label { margin: 0 0 10px; color: #64777a; font-size:12px; }
+    .phone-number { font-size:20px; letter-spacing: 1px; color: #243c43; }
+    .inline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .inline strong { min-width: 0; overflow-wrap: anywhere; font-size:14px; font-weight: 500; }
+    .small-button { flex-shrink: 0; min-height: 36px; padding: 8px 11px; border: 1px solid #eaf1f1; border-radius: 8px; background: #f7f5ef; color: #243c43; font-size:12px; }
+    .muted { margin: 8px 0 0; color: #64777a; font-size:11px; line-height: 1.8; }
+    .address { margin: 0 0 13px; font-size:13px; line-height: 1.8; color: #243c43; }
+    .hours { margin-top: 13px; padding-top: 12px; border-top: 1px solid #eaf1f1; font-size:12px; color: #64777a; line-height: 1.9; }
+    .notice { padding: 12px 13px; border-radius: 11px; background: #eaf1f1; color: #64777a; font-size:11px; line-height: 1.8; }
+    .primary { display: block; width: 100%; min-height: 45px; padding: 12px; border: 0; border-radius: 10px; background: #64777a; color: #fff; font-size:14px; text-align: center; }
+    .primary:disabled { background: #eaf1f1; color: #64777a; }
+    .secondary { border: 1px solid #eaf1f1; color: #243c43; background: #f7f5ef; }
+    .footer { flex-shrink: 0; padding: 13px 16px 20px; border-top: 1px solid #eaf1f1; background: #fff; }
+    .footer-note { margin: 9px 0 0; font-size:11px; color: #64777a; text-align: center; }
+    .indicator { width: 100px; height: 4px; margin: 0 auto 6px; flex-shrink: 0; border-radius: 99px; background: #243c43; }
+    .field-label { display: block; margin: 0 0 10px; font-size:13px; color: #243c43; }
+    textarea { display: block; width: 100%; min-height: 180px; padding: 0; resize: vertical; border: 0; color: #243c43; background: transparent; font-size:16px; line-height: 1.7; }
+    textarea::placeholder { color: #64777a; }
+    textarea:focus-visible { outline: 2px solid #64777a; outline-offset: 4px; border-radius: 4px; }
+    .counter { margin-top: 12px; text-align: right; color: #64777a; font-size:11px; }
+    .callback { display: flex; align-items: flex-start; gap: 8px; font-size:12px; color: #243c43; line-height: 1.8; }
+    .callback input { flex-shrink: 0; width: 17px; height: 17px; margin: 3px 0 0; accent-color: #64777a; }
+    .callback-phone { margin: 7px 0 0 25px; font-size:11px; color: #64777a; }
+    .error { margin: 10px 0; color: #a35e58; font-size:12px; line-height: 1.8; }
+    .success { padding: 65px 10px 20px; text-align: center; }
+    .success-symbol { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 23px; border-radius: 50%; color: #64777a; background: #eaf1f1; font-size:31px; }
+    .success h3 { margin: 0 0 12px; font-size:20px; font-weight: 600; }
+    .success p { color: #64777a; font-size:12px; line-height: 1.9; }
+    .toast { position: absolute; z-index: 5; bottom: 55px; left: 16px; right: 16px; padding: 12px; border-radius: 10px; background: #354e3fee; color: #fff; font-size:12px; text-align: center; line-height: 1.8; }
+    .overlay { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 18px; background: #26372bcc; }
+    .dialog { width: 100%; padding: 22px 18px 18px; border-radius: 18px; background: #fff; }
+    .dialog h3 { margin: 0 0 13px; font-size:17px; font-weight: 600; text-align: center; }
+    .dialog p { margin: 0 0 18px; color: #64777a; font-size:13px; text-align: center; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .caption { max-width: 360px; margin: 13px auto 0; color: #64777a; font-size:12px; line-height: 1.8; }
+    .preview-note { margin-top: 24px; padding: 13px 16px; border: 1px dashed #eaf1f1; border-radius: 11px; color: #64777a; font-size:12px; line-height: 1.8; }
+    @media (max-width: 700px) { main { padding: 22px 12px 32px; } .grid { grid-template-columns: 1fr; gap: 30px; } h1 { font-size:23px; } }
+  </style><link rel="stylesheet" href="brand-theme.css"></head>
+<body>
+<header class="brand-baseline-record"><strong>已确认视觉留档 · 2026-10-10</strong><h1>联系与导航 · 意见反馈</h1><p>联系与导航、文字反馈；全部交互为本地演示。</p><p>仅为HTML视觉原型；图片占位，账号与预约是模拟数据，非业务实现。</p></header><main id="contact-feedback-review"><div class="brand-screen-grid"><section class="brand-screen-case" data-screen="1"><div class="phone" id="contact-phone">
+        <div class="status"><span>9:41</span><span>● ◒ ▰</span></div>
+        <div class="appbar"><a class="back" href="../ui-baseline/09-profile.html" aria-label="返回我的页面">‹</a><strong>联系与导航</strong><span class="menu" aria-hidden="true">···</span></div>
+        <div class="screen" id="contact-screen">
+          <div class="panel brand"><div class="brandmark" aria-hidden="true"><img src="brand-logo.webp" alt="若瑶安康堂"></div><div><strong data-store-name=""></strong><small>非医疗养生保健服务</small></div></div>
+          <div class="panel"><p class="label">门店电话</p><div class="inline"><span class="phone-number" id="store-phone"></span><button class="small-button" type="button" id="call-store">拨打</button></div><p class="muted">预约调整或临近到店有疑问，请直接联系门店。</p></div>
+          <div class="panel"><p class="label">门店微信</p><div class="inline"><strong id="store-wechat"></strong><button class="small-button" type="button" id="copy-wechat">复制微信</button></div></div>
+          <div class="panel"><p class="label">门店位置</p><p class="address" id="store-address"></p><button class="primary" type="button" id="navigate-store">门店导航</button><p class="muted" id="navigation-hint"></p><div class="hours"><span id="store-status"></span><br><span id="store-hours"></span></div></div>
+          <div class="notice">暂停线上预约不一定停止到店服务。如需临时到店，请提前联系确认。</div>
+        </div>
+        <div class="indicator"></div><div class="toast" id="contact-toast" role="status" aria-live="polite" hidden=""></div>
+        <div class="overlay" id="call-overlay" hidden=""><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="call-title"><h3 id="call-title">拨打门店电话？</h3><p id="call-number"></p><div class="dialog-actions"><button class="primary secondary" type="button" id="cancel-call">取消</button><button class="primary" type="button" id="confirm-call">拨打</button></div></div></div>
+      </div><p class="caption">电话二次确认，微信仅复制号码；未配置导航坐标时禁用导航，不显示虚构地图。</p></section><section class="brand-screen-case" data-screen="2"><div class="phone" id="feedback-phone">
+        <div class="status"><span>9:41</span><span>● ◒ ▰</span></div>
+        <div class="appbar"><a class="back" href="../ui-baseline/09-profile.html" aria-label="返回我的页面">‹</a><strong>意见反馈</strong><span class="menu" aria-hidden="true">···</span></div>
+        <div class="screen">
+          <form id="feedback-form" novalidate="">
+            <div class="panel"><label class="field-label" for="feedback-content">反馈内容</label><textarea id="feedback-content" maxlength="500" placeholder="请描述您的建议或遇到的问题，例如预约操作、页面显示等。" aria-describedby="feedback-limit"></textarea><div class="counter" id="feedback-limit"><span id="feedback-count">0</span> / 500</div></div>
+            <div class="panel"><label class="callback" for="allow-callback"><input type="checkbox" id="allow-callback"><span>允许门店通过关联手机号联系我</span></label><p class="callback-phone" id="callback-phone"></p></div>
+            <div class="notice">这里用于意见反馈，不提供在线问诊。预约临近或有急事，请直接联系门店。</div>
+            <p class="error" id="feedback-error" role="alert" hidden=""></p>
+          </form>
+          <div class="success" id="feedback-result" role="status" aria-live="polite" hidden=""><div class="success-symbol" aria-hidden="true">✓</div><h3>反馈已收到</h3><p>感谢您的建议，我们会查看并处理。<br>当前不提供在线回复或消息推送。</p><p id="callback-result"></p><div class="notice">这是原型演示，未提交任何真实反馈。</div></div>
+        </div>
+        <div class="footer" id="feedback-submit-footer"><button class="primary" id="submit-feedback" type="submit" form="feedback-form" disabled="">提交反馈</button><p class="footer-note">最多500字，联系方式不重复填写</p></div>
+        <div class="footer" id="feedback-result-footer" hidden=""><button class="primary" id="reset-feedback" type="button">返回反馈页面</button></div>
+        <div class="indicator"></div>
+      </div><p class="caption">只提交文字；电话回访默认不勾选。没有关联手机号也能反馈，不额外收集家人联系方式。</p></section></div></main>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('contact-feedback-review');
+  const get = id => root.querySelector('#' + id);
+  const demo = {
+    store: { name: '若瑶安康堂', phone: '00000000000', wechat: 'ruoyao-demo', address: '示例省示例市示例镇', detailAddress: null, latitude: null, longitude: null, hours: '07:30—21:30（休息按需暂停线上预约）', closed: false, bookingPaused: false },
+    account: { loggedIn: true, bookingPhone: '00000000001' }
+  };
+  root.querySelectorAll('[data-store-name]').forEach(element => { element.textContent = demo.store.name; });
+  get('store-phone').textContent = demo.store.phone;
+  get('call-number').textContent = demo.store.phone;
+  get('store-wechat').textContent = demo.store.wechat;
+  get('store-address').textContent = demo.store.address + (demo.store.detailAddress ? ' · ' + demo.store.detailAddress : ' · 详细地址待配置');
+  get('store-hours').textContent = demo.store.hours;
+  get('store-status').textContent = demo.store.closed ? '门店停止营业（演示）' : (demo.store.bookingPaused ? '正常营业，暂停线上预约（演示）' : '正常营业与接单（演示）');
+  const hasLocation = Number.isFinite(demo.store.latitude) && Number.isFinite(demo.store.longitude);
+  get('navigate-store').disabled = !hasLocation;
+  get('navigation-hint').textContent = hasLocation ? '点击后打开平台地图导航' : '导航定位待配置，暂不可导航';
+  const mask = phone => phone.slice(0, 3) + '****' + phone.slice(-4);
+  get('callback-phone').textContent = demo.account.bookingPhone ? '关联手机号：' + mask(demo.account.bookingPhone) : '未关联手机号，可直接提交反馈，暂不提供电话回访';
+  get('allow-callback').disabled = !demo.account.bookingPhone;
+  let toastTimer;
+  function toast(message) { clearTimeout(toastTimer); get('contact-toast').textContent = message; get('contact-toast').hidden = false; toastTimer = setTimeout(() => { get('contact-toast').hidden = true; }, 3000); }
+  function closeCall() { get('call-overlay').hidden = true; get('contact-screen').inert = false; get('call-store').focus(); }
+  get('call-store').addEventListener('click', () => { get('call-overlay').hidden = false; get('contact-screen').inert = true; get('cancel-call').focus(); });
+  get('cancel-call').addEventListener('click', closeCall);
+  get('confirm-call').addEventListener('click', () => { closeCall(); toast('演示：发起电话拨打，未实际拨号。'); });
+  get('call-overlay').addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeCall();
+    if (event.key === 'Tab') {
+      if (event.shiftKey && document.activeElement === get('cancel-call')) { event.preventDefault(); get('confirm-call').focus(); }
+      else if (!event.shiftKey && document.activeElement === get('confirm-call')) { event.preventDefault(); get('cancel-call').focus(); }
+    }
+  });
+  get('copy-wechat').addEventListener('click', () => toast('演示：复制门店微信 ' + demo.store.wechat));
+  get('navigate-store').addEventListener('click', () => { if (hasLocation) toast('演示：打开门店导航，未调用真实地图。'); });
+  let submitting = false;
+  function updateForm() { get('feedback-count').textContent = get('feedback-content').value.length; get('submit-feedback').disabled = submitting || !get('feedback-content').value.trim(); }
+  get('feedback-content').addEventListener('input', updateForm);
+  get('feedback-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (submitting) return;
+    const content = get('feedback-content').value.trim();
+    const error = get('feedback-error');
+    if (!demo.account.loggedIn || !content || content.length > 500 || (get('allow-callback').checked && !demo.account.bookingPhone)) {
+      error.textContent = !demo.account.loggedIn ? '请先登录微信账号。' : '请填写1至500字的反馈，并核对回访选项。'; error.hidden = false; return;
+    }
+    const callbackAllowed = get('allow-callback').checked;
+    error.hidden = true; submitting = true; get('submit-feedback').textContent = '提交中…'; updateForm();
+    setTimeout(() => {
+      submitting = false; get('feedback-form').hidden = true; get('feedback-result').hidden = false;
+      get('feedback-submit-footer').hidden = true; get('feedback-result-footer').hidden = false;
+      get('callback-result').textContent = callbackAllowed ? '已允许门店通过关联手机号了解反馈情况。' : '未提供电话回访号码，仅提交文字建议。';
+      get('reset-feedback').focus();
+    }, 500);
+  });
+  get('reset-feedback').addEventListener('click', () => {
+    get('feedback-form').reset(); get('feedback-form').hidden = false; get('feedback-result').hidden = true;
+    get('feedback-submit-footer').hidden = false; get('feedback-result-footer').hidden = true;
+    get('feedback-error').hidden = true; get('submit-feedback').textContent = '提交反馈'; updateForm();
+  });
+})();
+</script>
+
+
+</body></html>

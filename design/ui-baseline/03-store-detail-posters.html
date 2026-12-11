@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- 03 号门店详情留档，连续展示三张采用原比例的宣传海报。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>门店详情 · 宣传海报 · 已确认视觉留档</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>
+    .poster-preview .phone { margin: 0 auto; }
+    .poster-preview .phone, .poster-preview .status, .poster-preview .appbar { background: var(--brand-catalog-bg) !important; }
+    .poster-preview .status { display: flex; justify-content: space-between; }
+    .poster-preview .appbar { display: grid; grid-template-columns: 24px 1fr 24px; align-items: center; }
+    .poster-preview .appbar strong { text-align: center; }
+    .detail-back { color: var(--brand-primary); text-decoration: none; }
+    .poster-preview .scroll { padding: 0 0 12px !important; }
+    .poster-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 13px 10px; }
+    .poster-head h2 { display: flex; min-width: 0; flex: 1; align-items: center; gap: 10px; margin: 0; color: var(--brand-deep); font-size: 18px; }
+    .poster-head h2::after { height: 1px; flex: 1; background: var(--brand-line); content: ""; }
+    .poster-head a { flex: none; color: var(--brand-primary); font-size: 14px; text-decoration: none; }
+    .poster-stack { display: grid; gap: 2px; }
+    .poster { display: grid; width: 100%; min-width: 0; margin: 0; padding: 12px; place-content: center; gap: 5px; overflow: hidden; color: var(--brand-text); font-size: 13px; text-align: center; }
+    .poster strong { font-size: 14px; }
+    .poster--exterior { aspect-ratio: 4 / 3; background: var(--brand-soft); }
+    .poster--service { aspect-ratio: 4 / 5; background: #efe6d9; }
+    .poster--reminder { aspect-ratio: 3 / 4; background: var(--brand-soft); }
+  </style>
+</head>
+<body>
+  <header class="brand-baseline-record">
+    <strong>已确认视觉留档 · 2026-11-26</strong>
+    <h1>门店详情 · 宣传海报</h1>
+    <p>信息与资质在前，门店介绍图片按顺序连续展示。</p>
+    <p>三张示意海报保留各自比例，实际图片由门店在后台维护。</p>
+  </header>
+  <main>
+    <div class="brand-screen-grid">
+      <section class="brand-screen-case poster-preview" data-screen="1">
+        <div class="phone">
+          <div class="status" aria-hidden="true"><span>9:41</span><span>● ◒</span></div>
+          <div class="appbar">
+            <a class="detail-back" href="02-store-detail.html" aria-label="返回门店详情留档">‹</a>
+            <strong>门店详情</strong>
+            <span aria-hidden="true">···</span>
+          </div>
+          <div class="scroll">
+            <header class="poster-head">
+              <h2>门店介绍图片</h2>
+              <a href="02-store-detail.html">门店信息与资质 ›</a>
+            </header>
+            <div class="poster-stack" aria-label="门店宣传海报示意">
+              <figure class="poster poster--exterior">
+                <strong>真实门店 · 安心服务</strong><span>外观与经营环境宣传海报</span>
+              </figure>
+              <figure class="poster poster--service">
+                <strong>日常放松与舒缓</strong><span>非医疗服务内容介绍海报</span>
+              </figure>
+              <figure class="poster poster--reminder">
+                <strong>到店前温馨提示</strong><span>预约、营业时间与注意事项</span>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

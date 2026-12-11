@@ -1,0 +1,11 @@
+# 测试环境的到期注销限制摘要清理，每天北京时间 03:00 执行。
+[Unit]
+Description=Clean expired Service Booking test account restriction summaries
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 Asia/Shanghai
+Unit=service-booking-maintenance@cleanup-account.service
+Persistent=false
+
+[Install]
+WantedBy=timers.target

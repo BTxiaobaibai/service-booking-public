@@ -1,0 +1,159 @@
+/* 全局页面和文字规则：手机优先布局、长内容换行，并预留底部安全区。 */
+page {
+  min-height: calc(100vh - var(--window-top, 0px) - var(--window-bottom, 0px));
+  background: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+view,
+text,
+button,
+image {
+  box-sizing: border-box;
+}
+
+button::after {
+  border: none;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: var(--page-gutter);
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.page-shell--flush {
+  padding-top: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.page-heading {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: var(--font-size-page-title);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.page-description {
+  display: block;
+  color: var(--brand-muted);
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+}
+
+/* 详情正文用浅线分段，文字留一层边距，媒体区可以贴满可用宽度。 */
+.content-section {
+  padding: 24rpx var(--page-gutter);
+}
+
+.content-section + .content-section {
+  border-top: 1px solid var(--brand-line);
+}
+
+.content-section--media {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.media-frame {
+  position: relative;
+  height: 0;
+}
+
+/* 卡片和详情轮播共用4:3占位，比例取自身宽度，图片加载前就固定高度。 */
+.media-frame--landscape {
+  height: auto;
+  overflow: hidden;
+  background: var(--brand-soft);
+}
+
+.media-frame--landscape::before {
+  display: block;
+  padding-top: 75%;
+  content: '';
+}
+
+.media-frame__image {
+  position: absolute;
+  inset: 0;
+}
+
+/* 横向卡片以封面定高，分隔线放在两行之间，避免计入卡片高度。 */
+.service-card-row + .service-card-row {
+  position: relative;
+  margin-top: 32rpx;
+}
+
+.service-card-row + .service-card-row::before {
+  position: absolute;
+  top: -16rpx;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--brand-line);
+  content: '';
+  pointer-events: none;
+}
+
+/* 骨架形状由页面布局决定，颜色与轻微呼吸动画共用。 */
+.skeleton-block {
+  border-radius: 8rpx;
+  background: var(--skeleton-fill, var(--brand-line));
+  animation: skeleton-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes skeleton-pulse {
+  from {
+    opacity: 0.65;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+  }
+}
+
+.load-refresh-note {
+  display: block;
+  color: var(--brand-muted);
+  font-size: var(--font-size-caption);
+  line-height: 1.5;
+}
+
+/* Tab 页正文限制在导航与底栏之间，滚动和下拉刷新交给内容容器。 */
+.tab-page-viewport {
+  height: calc(100vh - var(--window-top, 0px) - var(--window-bottom, 0px));
+  overflow: hidden;
+}
+
+/* #ifdef MP-WEIXIN */
+.tab-page-viewport {
+  /* 50px 对应 custom-tab-bar 的按钮高度，额外减去底部安全区。 */
+  height: calc(100vh - 50px - env(safe-area-inset-bottom, 0px));
+}
+/* #endif */
+
+/* #ifdef H5 */
+/* H5 内置底栏用 selectedIconPath 切换到实心图，可据此调整当前标签。 */
+uni-tabbar .uni-tabbar__label {
+  font-size: var(--font-size-caption, 26rpx) !important;
+}
+
+uni-tabbar .uni-tabbar__item:has(img[src$='-active.png']) .uni-tabbar__label {
+  font-size: var(--font-size-body, 28rpx) !important;
+  font-weight: 700;
+}
+/* #endif */

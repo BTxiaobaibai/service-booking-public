@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<!-- PC 项目与分类管理的已确认交互留档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · PC 项目与分类管理</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { margin: 0; padding: 12px; }</style>
+</head>
+<body>
+<div id="ry-admin-service-catalog">
+  <div class="demo-toolbar"><span>后台交互预览</span><button type="button" data-action="reset-demo">重置演示</button></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><img src="brand-logo.webp" alt=""></span><span><strong>若瑶安康堂</strong><small>管理后台</small></span></div>
+      <nav aria-label="后台侧栏">
+        <span class="nav-item"><span aria-hidden="true">▦</span>工作台</span>
+        <span class="nav-item"><span aria-hidden="true">▤</span>预约管理</span>
+        <span class="nav-item"><span aria-hidden="true">▣</span>门店管理</span>
+        <button class="nav-item nav-section" type="button" data-action="toggle-nav" aria-expanded="true" aria-controls="ry-catalog-nav"><span aria-hidden="true">▥</span>服务项目<span class="nav-chevron" aria-hidden="true"></span></button>
+        <div class="nav-subnav" id="ry-catalog-nav">
+          <button type="button" data-go="list" aria-current="page">项目列表</button>
+          <button type="button" data-go="categories">分类管理</button>
+        </div>
+        <span class="nav-item"><span aria-hidden="true">◇</span>账号安全</span>
+      </nav>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <div class="crumbs"><span>工作台</span><span aria-hidden="true">/</span><span>服务项目</span><span aria-hidden="true">/</span><strong data-crumb>项目列表</strong></div>
+        <div class="account"><span class="avatar" aria-hidden="true">管</span>管理员</div>
+      </header>
+      <nav class="page-tabs" aria-label="已打开页面">
+        <span class="page-tab">工作台</span><button class="page-tab" type="button" data-go="list" aria-current="page">项目列表</button>
+        <button class="page-tab" type="button" data-go="categories" data-category-tab hidden>分类管理</button>
+        <button class="page-tab" type="button" data-action="reopen-detail" data-detail-tab hidden>项目详情</button>
+      </nav>
+      <div class="page">
+        <section data-screen="list" aria-labelledby="ry-catalog-list-title">
+          <div class="page-heading"><h1 id="ry-catalog-list-title">项目列表</h1></div>
+          <div class="panel">
+            <form class="filters" data-filters>
+              <label>业务类型<select name="type"><option value="">全部类型</option><option value="wellness">养生服务</option><option value="life">生活服务</option></select></label>
+              <label>所属分类<select name="category"><option value="">全部分类</option></select></label>
+              <div class="filter-actions"><button type="button" class="primary" data-action="query">查询</button><button type="button" data-action="clear-filter">重置</button></div>
+            </form>
+            <div class="list-toolbar"><button type="button" class="primary" data-action="new-project">＋ 新增项目</button><button type="button" data-action="refresh">刷新</button></div>
+            <table class="data-table projects">
+              <thead><tr><th scope="col">项目</th><th scope="col">分类</th><th scope="col">价格</th><th scope="col">时长</th><th scope="col">排序</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
+              <tbody data-project-rows></tbody>
+            </table>
+            <div class="pagination">
+              <span data-total aria-live="polite"></span>
+              <select data-page-size aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select>
+              <nav data-pages aria-label="项目分页"></nav>
+              <label class="page-jump">前往 <input type="number" min="1" data-page-jump aria-label="前往页码"> 页</label>
+            </div>
+          </div>
+        </section>
+        <section data-screen="categories" aria-labelledby="ry-catalog-categories-title" hidden>
+          <div class="page-heading"><h1 id="ry-catalog-categories-title">分类管理</h1></div>
+          <div class="panel">
+            <div class="list-toolbar">
+              <button type="button" class="primary" data-action="new-category">＋ 新增分类</button>
+              <label class="inline-field">业务类型<select data-category-filter><option value="">全部类型</option><option value="wellness">养生服务</option><option value="life">生活服务</option></select></label>
+            </div>
+            <table class="data-table categories">
+              <thead><tr><th scope="col">分类名称</th><th scope="col">业务类型</th><th scope="col">展示顺序</th><th scope="col">操作</th></tr></thead>
+              <tbody data-category-rows></tbody>
+            </table>
+            <p class="table-note">数字越小越靠前。首页从首个有上架项目的养生分类取前两项。</p>
+          </div>
+        </section>
+        <section data-screen="detail" aria-labelledby="ry-catalog-detail-title" hidden>
+          <div class="page-heading">
+            <div class="heading-label"><button type="button" class="back" data-go="list" aria-label="返回项目列表">‹</button><h1 id="ry-catalog-detail-title">项目详情</h1></div>
+            <div class="heading-actions"><button type="button" class="danger text-button" data-action="delete-project">删除</button><button type="button" data-action="toggle-publish" data-detail-publish></button><button type="button" class="primary" data-action="edit-project">修改</button></div>
+          </div>
+          <div class="panel detail-panel">
+            <div class="section">
+              <div class="section-title"><h2>基本资料</h2><span data-detail-status></span></div>
+              <dl class="read-fields" data-detail-fields></dl>
+            </div>
+            <div class="section"><h2>项目图片</h2><dl class="image-preview" data-detail-images></dl></div>
+          </div>
+        </section>
+        <section data-screen="editor" aria-labelledby="ry-catalog-editor-title" hidden>
+          <div class="page-heading"><div class="heading-label"><button type="button" class="back" data-action="cancel-project" aria-label="返回">‹</button><h1 id="ry-catalog-editor-title">修改项目</h1></div></div>
+          <form class="panel detail-panel" data-project-form>
+            <div class="section">
+              <h2>基本资料</h2>
+              <div class="form-fields">
+                <label>项目名称 <span class="required">*</span><input type="text" name="name" required maxlength="100"></label>
+                <label>业务类型 <span class="required">*</span><select name="type" required><option value="wellness">养生服务</option><option value="life">生活服务</option></select><small data-fixed-type hidden>创建后固定业务类型。</small></label>
+                <label>所属分类 <span class="required">*</span><select name="category" required></select></label>
+                <label>价格（元） <span class="required">*</span><input type="number" name="price" min="0" max="21474836.47" step="0.01" required></label>
+                <label data-duration>服务时长（分钟） <span class="required">*</span><input type="number" name="duration" min="15" max="1440" step="15" required><small>按 15 分钟递增。</small></label>
+                <label>项目排序<input type="number" name="order" min="0" max="2147483647" step="1" required><small>数字越小越靠前。</small></label>
+                <label class="full">项目介绍<textarea name="description" rows="3" maxlength="10000"></textarea></label>
+              </div>
+            </div>
+            <div class="section">
+              <div class="section-title"><h2>项目图片</h2><button type="button" data-action="upload-menu" aria-controls="ry-catalog-upload" aria-expanded="false"><span data-upload-label>＋ 上传图片</span></button></div>
+              <div class="media-tabs" aria-label="图片分组">
+                <button type="button" data-group="cover" aria-pressed="false">封面</button>
+                <button type="button" data-group="detail" aria-pressed="true">详情图</button>
+                <button type="button" data-group="poster" aria-pressed="false">海报</button>
+              </div>
+              <div class="upload-options" id="ry-catalog-upload" hidden>
+                <button type="button" data-action="upload-sample">使用示例图片</button>
+                <button type="button" data-action="upload-local">从电脑选择</button>
+                <button type="button" class="text-button" data-action="cancel-upload">取消</button>
+              </div>
+              <input data-local-file type="file" accept="image/jpeg,image/png,image/webp" aria-label="选择图片" hidden>
+              <ol class="media-rows" data-editor-images aria-label="当前分组的图片顺序"></ol>
+              <p class="field-note" data-image-note>详情图按所见顺序展示，保存项目后生效。</p>
+            </div>
+            <div class="form-footer">
+              <p class="error" role="alert" data-project-error></p>
+              <button type="button" data-action="cancel-project">取消</button><button type="button" class="primary" data-action="save-project">保存项目</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+    <p class="toast" data-toast role="status"></p>
+  </div>
+  <dialog class="dialog" data-category-dialog aria-labelledby="ry-catalog-category-title">
+    <form data-category-form>
+      <div class="dialog-head"><h2 id="ry-catalog-category-title">新增分类</h2><button type="button" class="back" data-action="close-category" aria-label="关闭分类表单">×</button></div>
+      <div class="dialog-body">
+        <label>分类名称 <span class="required">*</span><input type="text" name="name" maxlength="32" required></label>
+        <label>业务类型 <span class="required">*</span><select name="type"><option value="wellness">养生服务</option><option value="life">生活服务</option></select></label>
+        <label>展示顺序<input type="number" name="order" min="0" max="2147483647" step="1" value="100" required><small>数字越小越靠前。养生分类的顺序也会影响首页展示。</small></label>
+        <p class="error" data-category-error role="alert"></p>
+      </div>
+      <div class="dialog-footer"><button type="button" data-action="close-category">取消</button><button type="button" class="primary" data-action="save-category">保存分类</button></div>
+    </form>
+  </dialog>
+  <dialog class="dialog" data-confirm-dialog aria-labelledby="ry-catalog-confirm-title">
+    <div class="dialog-head"><h2 id="ry-catalog-confirm-title"></h2><button type="button" class="back" data-action="close-confirm" aria-label="关闭确认">×</button></div>
+    <div class="dialog-body"><p data-confirm-text></p></div>
+    <div class="dialog-footer"><button type="button" data-action="close-confirm">取消</button><button type="button" class="primary" data-action="confirm" data-confirm-button></button></div>
+  </dialog>
+  <dialog class="dialog image-dialog" data-image-dialog aria-labelledby="ry-catalog-image-title">
+    <div class="dialog-head"><h2 id="ry-catalog-image-title">图片预览</h2><button type="button" class="back" data-action="close-image" aria-label="关闭图片预览">×</button></div>
+    <div class="dialog-body" data-large-image></div>
+  </dialog>
+</div>
+
+<style>
+  #ry-admin-service-catalog {
+    --paper: light-dark(#f7f5ef, #162628); --panel: light-dark(#fffefa, #1b2d30);
+    --text: light-dark(#243c43, #edf3f1); --heading: light-dark(#0c303b, #f5f6ef);
+    --muted: light-dark(#546a6e, #acbec0); --line: light-dark(#dfe7e4, #3b5558);
+    --input: light-dark(#cdd9d7, #506a6d); --primary: light-dark(#14505d, #226878);
+    --link: light-dark(#14505d, #b1dde1); --soft: light-dark(#eaf2f1, #294246);
+    --green: light-dark(#235c49, #a8e0c2); --green-bg: light-dark(#eaf4ec, #233e35);
+    --red: light-dark(#9b352d, #ffada1);
+    color: var(--text); font: 13px/1.55 system-ui, "Microsoft YaHei", sans-serif;
+  }
+  #ry-admin-service-catalog * { box-sizing: border-box; }
+  #ry-admin-service-catalog [hidden] { display: none !important; }
+  #ry-admin-service-catalog h1, #ry-admin-service-catalog h2, #ry-admin-service-catalog p, #ry-admin-service-catalog dl, #ry-admin-service-catalog dd { margin: 0; }
+  #ry-admin-service-catalog h1 { color: var(--heading); font-size: 23px; line-height: 1.3; }
+  #ry-admin-service-catalog h2 { color: var(--heading); font-size: 16px; }
+  #ry-admin-service-catalog button, #ry-admin-service-catalog input, #ry-admin-service-catalog select, #ry-admin-service-catalog textarea { font: inherit; }
+  #ry-admin-service-catalog button { min-height: 32px; padding: 4px 11px; color: var(--text); background: var(--panel); border: 1px solid var(--input); border-radius: 4px; cursor: var(--cursor-interaction, pointer); }
+  #ry-admin-service-catalog button:hover:not(:disabled) { color: var(--link); background: var(--soft); }
+  #ry-admin-service-catalog button:disabled { opacity: .48; cursor: default; }
+  #ry-admin-service-catalog button.primary { color: #fff; background: var(--primary); border-color: var(--primary); }
+  #ry-admin-service-catalog button.primary:hover:not(:disabled) { color: #fff; background: #246874; }
+  #ry-admin-service-catalog button.danger { color: var(--red); }
+  #ry-admin-service-catalog button.text-button { min-height: 25px; padding: 2px 4px; color: var(--link); border-color: transparent; background: transparent; }
+  #ry-admin-service-catalog button.text-button.danger { color: var(--red); }
+  #ry-admin-service-catalog button.back { border: 0; padding: 2px 9px; color: var(--link); background: transparent; font-size: 20px; }
+  #ry-admin-service-catalog input, #ry-admin-service-catalog select, #ry-admin-service-catalog textarea { width: 100%; min-width: 0; min-height: 33px; padding: 5px 8px; color: var(--text); background: var(--panel); border: 1px solid var(--input); border-radius: 4px; }
+  #ry-admin-service-catalog input:disabled, #ry-admin-service-catalog select:disabled { color: var(--muted); background: var(--paper); }
+  #ry-admin-service-catalog textarea { resize: vertical; }
+  #ry-admin-service-catalog small { color: var(--muted); font-size: 12px; }
+  #ry-admin-service-catalog .demo-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0 11px; font-size: 12px; color: var(--muted); }
+  #ry-admin-service-catalog .app { position: relative; display: flex; min-width: 0; min-height: 660px; border: 1px solid var(--line); background: var(--paper); }
+  #ry-admin-service-catalog .sidebar { flex: 0 0 163px; min-width: 0; background: light-dark(#0d2e3a, #0b222d); color: #dbe8ea; }
+  #ry-admin-service-catalog .brand { display: flex; align-items: center; gap: 8px; min-height: 66px; padding: 9px 10px; border-bottom: 1px solid #ffffff24; }
+  #ry-admin-service-catalog .brand strong, #ry-admin-service-catalog .brand small { display: block; white-space: nowrap; }
+  #ry-admin-service-catalog .brand strong { color: #fbfaf5; font-size: 15px; }
+  #ry-admin-service-catalog .brand small { color: #c3d5d8; }
+  #ry-admin-service-catalog .brand-mark { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; }
+  #ry-admin-service-catalog .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+  #ry-admin-service-catalog .sidebar nav { padding: 9px 7px; }
+  #ry-admin-service-catalog .nav-item, #ry-admin-service-catalog .nav-subnav button { width: 100%; min-height: 36px; padding: 7px 9px; border: 0; border-radius: 4px; color: inherit; background: transparent; text-align: left; }
+  #ry-admin-service-catalog .nav-item { display: flex; align-items: center; gap: 8px; }
+  #ry-admin-service-catalog .nav-item > span:first-child { width: 13px; }
+  #ry-admin-service-catalog .sidebar button:hover:not(:disabled) { color: #fff; background: #204852; }
+  #ry-admin-service-catalog .sidebar button[aria-current] { color: #fff; background: #235b66; }
+  #ry-admin-service-catalog .nav-subnav { display: flex; flex-direction: column; gap: 2px; margin: 1px 0 3px 15px; }
+  #ry-admin-service-catalog .nav-subnav button { padding-left: 19px; }
+  #ry-admin-service-catalog .nav-chevron { width: 7px; height: 7px; margin-left: auto; border-right: 1px solid; border-bottom: 1px solid; transform: rotate(-45deg); }
+  #ry-admin-service-catalog .nav-section[aria-expanded="true"] .nav-chevron { transform: rotate(45deg); }
+  #ry-admin-service-catalog .workspace { flex: 1; min-width: 0; }
+  #ry-admin-service-catalog .topbar, #ry-admin-service-catalog .page-tabs { display: flex; align-items: center; gap: 8px; padding: 6px 15px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  #ry-admin-service-catalog .topbar { justify-content: space-between; min-height: 44px; }
+  #ry-admin-service-catalog .crumbs, #ry-admin-service-catalog .account { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+  #ry-admin-service-catalog .crumbs strong { color: var(--heading); font-weight: 600; }
+  #ry-admin-service-catalog .account { white-space: nowrap; }
+  #ry-admin-service-catalog .avatar { display: inline-flex; width: 23px; height: 23px; align-items: center; justify-content: center; border-radius: 50%; background: var(--soft); color: var(--link); }
+  #ry-admin-service-catalog .page-tabs { flex-wrap: wrap; gap: 5px; }
+  #ry-admin-service-catalog .page-tab { min-height: 24px; padding: 1px 8px; font-size: 12px; border: 1px solid var(--input); border-radius: 4px; }
+  #ry-admin-service-catalog .page-tabs button[aria-current] { color: #fff; background: var(--primary); border-color: var(--primary); }
+  #ry-admin-service-catalog .page { padding: 18px 18px 23px; }
+  #ry-admin-service-catalog .page-heading, #ry-admin-service-catalog .heading-label, #ry-admin-service-catalog .heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  #ry-admin-service-catalog .page-heading { justify-content: space-between; margin-bottom: 14px; }
+  #ry-admin-service-catalog .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; }
+  #ry-admin-service-catalog .filters, #ry-admin-service-catalog .list-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; padding: 10px 14px; }
+  #ry-admin-service-catalog .filters { border-bottom: 1px solid var(--line); }
+  #ry-admin-service-catalog .filter-actions { display: flex; gap: 6px; }
+  #ry-admin-service-catalog .filters label, #ry-admin-service-catalog .inline-field { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  #ry-admin-service-catalog .filters select { width: 134px; }
+  #ry-admin-service-catalog .inline-field select { width: 125px; }
+  #ry-admin-service-catalog .list-toolbar { justify-content: space-between; }
+  #ry-admin-service-catalog .data-table { width: 100%; table-layout: auto; border-collapse: collapse; }
+  #ry-admin-service-catalog .data-table th { text-align: left; font-weight: 600; color: var(--heading); background: var(--soft); }
+  #ry-admin-service-catalog .data-table th, #ry-admin-service-catalog .data-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  #ry-admin-service-catalog .data-table :is(th,td):first-child { padding-left: 14px; }
+  #ry-admin-service-catalog .data-table :is(th,td):last-child { padding-right: 14px; }
+  #ry-admin-service-catalog .data-table td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
+  #ry-admin-service-catalog .project-label { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  #ry-admin-service-catalog .project-label button { text-align: left; overflow-wrap: anywhere; }
+  #ry-admin-service-catalog .table-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+  #ry-admin-service-catalog .table-note { padding: 10px 14px; color: var(--muted); font-size: 12px; }
+  #ry-admin-service-catalog .empty-cell { padding-block: 22px; text-align: center; color: var(--muted); }
+  #ry-admin-service-catalog .pill { display: inline-block; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); background: var(--paper); color: var(--muted); white-space: nowrap; font-size: 12px; }
+  #ry-admin-service-catalog .pill.online { background: var(--green-bg); color: var(--green); }
+  #ry-admin-service-catalog .pagination, #ry-admin-service-catalog .pagination nav, #ry-admin-service-catalog .page-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  #ry-admin-service-catalog .pagination { justify-content: flex-end; padding: 10px 14px; color: var(--muted); font-size: 12px; gap: 8px; }
+  #ry-admin-service-catalog .pagination select { width: auto; }
+  #ry-admin-service-catalog .pagination button { min-width: 28px; padding-inline: 7px; }
+  #ry-admin-service-catalog .pagination [aria-current] { color: #fff; background: var(--primary); border-color: var(--primary); }
+  #ry-admin-service-catalog .page-jump input { width: 47px; }
+  #ry-admin-service-catalog .section { padding: 13px 14px; }
+  #ry-admin-service-catalog .section + .section { border-top: 1px solid var(--line); }
+  #ry-admin-service-catalog .section > h2 { margin-bottom: 8px; }
+  #ry-admin-service-catalog .section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  #ry-admin-service-catalog .read-fields, #ry-admin-service-catalog .form-fields { display: flex; flex-wrap: wrap; }
+  #ry-admin-service-catalog .read-fields > div, #ry-admin-service-catalog .image-preview > div { display: flex; gap: 8px; min-width: 0; padding: 8px 0; border-top: 1px solid var(--line); }
+  #ry-admin-service-catalog .read-fields > div { flex: 0 0 50%; }
+  #ry-admin-service-catalog :is(.read-fields,.image-preview) dt { flex: 0 0 65px; color: var(--muted); }
+  #ry-admin-service-catalog :is(.read-fields,.image-preview) dd { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  #ry-admin-service-catalog .form-fields { gap: 10px 13px; }
+  #ry-admin-service-catalog .form-fields label, #ry-admin-service-catalog .dialog-body label { min-width: 0; }
+  #ry-admin-service-catalog .form-fields label { display: block; flex: 0 0 calc((100% - 13px) / 2); }
+  #ry-admin-service-catalog .form-fields label :is(input,select,textarea) { display: block; margin-top: 3px; }
+  #ry-admin-service-catalog .dialog-body label :is(input,select,small) { display: block; margin-top: 3px; }
+  #ry-admin-service-catalog :is(.read-fields,.form-fields) .full { flex-basis: 100%; }
+  #ry-admin-service-catalog .required, #ry-admin-service-catalog .error { color: var(--red); }
+  #ry-admin-service-catalog .form-footer, #ry-admin-service-catalog .dialog-footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
+  #ry-admin-service-catalog .form-footer .error { flex: 1 1 160px; }
+  #ry-admin-service-catalog .error:empty { display: none; }
+  #ry-admin-service-catalog .media-tabs, #ry-admin-service-catalog .upload-options { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ry-admin-service-catalog .media-tabs button[aria-pressed="true"] { color: var(--link); background: var(--soft); border-color: var(--link); }
+  #ry-admin-service-catalog .upload-options { margin-top: 8px; }
+  #ry-admin-service-catalog .media-rows, #ry-admin-service-catalog .media-strip { list-style: none; padding: 0; margin: 0; }
+  #ry-admin-service-catalog .media-rows li { display: flex; align-items: center; gap: 8px; padding: 7px 0; min-width: 0; border-bottom: 1px solid var(--line); }
+  #ry-admin-service-catalog .media-rows .media-name { flex: 1; min-width: 80px; overflow-wrap: anywhere; }
+  #ry-admin-service-catalog .media-rows .media-order { color: var(--muted); font-size: 12px; }
+  #ry-admin-service-catalog .media-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+  #ry-admin-service-catalog .media-strip li { display: flex; flex-direction: column; gap: 2px; width: 96px; font-size: 12px; }
+  #ry-admin-service-catalog .field-note { color: var(--muted); font-size: 12px; padding-top: 6px; }
+  #ry-admin-service-catalog button.photo-button { padding: 0; border: 0; min-height: 0; }
+  #ry-admin-service-catalog .photo { position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 33px; border-radius: 4px; overflow: hidden; background-color: var(--soft); }
+  #ry-admin-service-catalog .photo img { width: 100%; height: 100%; object-fit: cover; }
+  #ry-admin-service-catalog .media-strip .photo { width: 96px; height: 63px; }
+  #ry-admin-service-catalog .media-rows .photo { width: 60px; height: 40px; }
+  #ry-admin-service-catalog .photo.tone-amber { background: linear-gradient(160deg,#ae8e65,#e0cbb0 57%,#8c6c50 58%); }
+  #ry-admin-service-catalog .photo.tone-oak { background: linear-gradient(146deg,#7b6754,#c9aa85 50%,#ad8a6a 51%); }
+  #ry-admin-service-catalog .photo.tone-sage { background: linear-gradient(140deg,#809186,#c1ccae 55%,#677f74 56%); }
+  #ry-admin-service-catalog .photo.tone-stone { background: linear-gradient(148deg,#9daba9,#d4d7cf 52%,#7b8882 53%); }
+  #ry-admin-service-catalog .photo[class*="tone-"]:not(:has(img))::after { content: ""; position: absolute; right: 13%; bottom: 14%; width: 55%; height: 33%; border-radius: 50% 45% 20% 22%; background: #f8eddc9d; box-shadow: -8px -3px 0 #31514b33; }
+  #ry-admin-service-catalog .dialog { width: min(420px, calc(100% - 22px)); max-width: none; max-height: calc(100% - 20px); padding: 0; color: var(--text); border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: 0 16px 38px #0a242655; }
+  #ry-admin-service-catalog .dialog::backdrop { background: #061f285b; }
+  #ry-admin-service-catalog .dialog-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+  #ry-admin-service-catalog .dialog-body { display: flex; flex-direction: column; gap: 10px; padding: 13px 14px; }
+  #ry-admin-service-catalog .image-dialog .photo { width: 100%; height: auto; min-height: 190px; aspect-ratio: 4 / 3; }
+  #ry-admin-service-catalog .image-dialog img { object-fit: contain; }
+  #ry-admin-service-catalog .toast { position: absolute; top: 7px; left: 50%; z-index: 2; max-width: calc(100% - 22px); transform: translateX(-50%); padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--green); background: var(--green-bg); pointer-events: none; }
+  #ry-admin-service-catalog .toast:empty { padding: 0; border: 0; }
+  @media (max-width: 760px) {
+    #ry-admin-service-catalog .sidebar { flex-basis: 124px; }
+    #ry-admin-service-catalog .brand { gap: 5px; padding-inline: 6px; }
+    #ry-admin-service-catalog .brand-mark { width: 28px; height: 28px; }
+    #ry-admin-service-catalog .brand strong { font-size: 13px; }
+    #ry-admin-service-catalog .page { padding: 12px; }
+  }
+  @media (max-width: 630px) {
+    #ry-admin-service-catalog .app { flex-direction: column; }
+    #ry-admin-service-catalog .sidebar { flex-basis: auto; }
+    #ry-admin-service-catalog .brand { min-height: 42px; padding: 5px 10px; }
+    #ry-admin-service-catalog .sidebar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 4px; }
+    #ry-admin-service-catalog .sidebar .nav-item { width: auto; flex: 1 1 auto; justify-content: center; font-size: 12px; padding-inline: 4px; }
+    #ry-admin-service-catalog .nav-item > span:first-child { display: none; }
+    #ry-admin-service-catalog .nav-subnav { flex: 1 1 100%; flex-direction: row; margin: 0; gap: 4px; }
+    #ry-admin-service-catalog .nav-subnav button { width: auto; padding-inline: 10px; }
+    #ry-admin-service-catalog .data-table :is(th,td) { padding-inline: 5px; }
+    #ry-admin-service-catalog .data-table :is(th,td):first-child { padding-left: 7px; }
+    #ry-admin-service-catalog .data-table :is(th,td):last-child { padding-right: 7px; }
+  }
+  @media (max-width: 470px) {
+    #ry-admin-service-catalog .page { padding: 9px 8px; }
+    #ry-admin-service-catalog .projects :is(th,td):nth-child(4), #ry-admin-service-catalog .projects :is(th,td):nth-child(5) { display: none; }
+    #ry-admin-service-catalog .project-label { flex-wrap: wrap; gap: 3px; }
+    #ry-admin-service-catalog .form-fields label, #ry-admin-service-catalog .read-fields > div { flex-basis: 100%; }
+    #ry-admin-service-catalog .media-rows li { flex-wrap: wrap; }
+    #ry-admin-service-catalog .media-rows .table-actions { margin-left: auto; }
+    #ry-admin-service-catalog .topbar, #ry-admin-service-catalog .page-tabs { padding-inline: 8px; }
+  }
+  @media (pointer: coarse) {
+    #ry-admin-service-catalog button, #ry-admin-service-catalog input, #ry-admin-service-catalog select { min-height: 44px; }
+    #ry-admin-service-catalog input, #ry-admin-service-catalog select, #ry-admin-service-catalog textarea { font-size: 16px; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('ry-admin-service-catalog');
+    const q = (selector) => root.querySelector(selector);
+    const all = (selector) => [...root.querySelectorAll(selector)];
+    const filters = q('[data-filters]');
+    const projectForm = q('[data-project-form]');
+    const categoryForm = q('[data-category-form]');
+    const categoryDialog = q('[data-category-dialog]');
+    const confirmDialog = q('[data-confirm-dialog]');
+    const imageDialog = q('[data-image-dialog]');
+    const groupNames = { cover: '封面', detail: '详情图', poster: '海报' };
+    const names = { list: '项目列表', categories: '分类管理', detail: '项目详情' };
+    const typeNames = { wellness: '养生服务', life: '生活服务' };
+    const initialCategories = [
+      { id: 1, name: '推荐', type: 'wellness', order: 10 },
+      { id: 2, name: '肩颈放松', type: 'wellness', order: 20 },
+      { id: 3, name: '温养调理', type: 'wellness', order: 30 },
+      { id: 4, name: '传统养护', type: 'wellness', order: 40 },
+      { id: 5, name: '到店用品', type: 'life', order: 100 },
+      { id: 6, name: '日常护理', type: 'life', order: 110 },
+      { id: 7, name: '足部养护', type: 'wellness', order: 100 },
+    ];
+    const samples = [
+      ['肩背舒缓', 1, 9800, 45, true], ['温养艾灸', 1, 12800, 45, true],
+      ['肩颈舒缓', 2, 8800, 30, true], ['草本足浴', 3, 6800, 30, true],
+      ['背部刮痧', 4, 9900, 30, true], ['传统拔罐', 4, 7900, 30, false],
+      ['温养热敷', 3, 5800, 30, true], ['肩背轻养', 2, 11800, 60, true],
+      ['舒缓香包', 5, 2800, null, true], ['草本泡脚包', 5, 3900, null, true],
+      ['轻养头颈', 2, 6900, 30, true], ['腰背舒缓', 2, 10800, 45, false],
+      ['温养足贴', 6, 1800, null, true], ['草本热敷包', 5, 4900, null, false],
+      ['手部养护', 6, 3500, null, true], ['经络放松', 4, 13800, 60, true],
+      ['日常温养套装', 5, 7900, null, false], ['腿部舒缓', 4, 9800, 45, true],
+    ];
+    const tones = ['amber', 'sage', 'oak', 'stone'];
+    function seedProjects() {
+      return samples.map(([name, category, price, duration, online], index) => ({
+        id: index + 1, name, category, price, duration, online, order: (index + 1) * 10,
+        type: initialCategories.find((item) => item.id === category).type,
+        hasBookings: index < 3,
+        description: index === 0 ? '面向久坐和日常疲劳人群的非医疗养生服务，包含肩背放松和到店护理。' : '',
+        media: [
+          { id: index + 1, group: 'cover', name: '项目封面', tone: tones[index % tones.length] },
+          ...(index === 0 ? [
+            { id: 101, group: 'detail', name: '服务环境', tone: 'sage' },
+            { id: 102, group: 'detail', name: '护理准备', tone: 'amber' },
+            { id: 103, group: 'poster', name: '项目海报', tone: 'oak' },
+          ] : []),
+        ],
+      }));
+    }
+    let categories, projects, screen, page, pageSize, applied, categoryType, drawerOpen;
+    let categorySeen, detailId, projectDraft, categoryId, uploadGroup, mediaId;
+    let confirmAction, toastTimer, editVersion, pendingFiles;
+    editVersion = 0;
+
+    function escapeText(value) {
+      const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(value ?? '').replace(/[&<>"']/g, (letter) => entities[letter]);
+    }
+
+    function sorted(items) {
+      return [...items].sort((a, b) => a.order - b.order || a.id - b.id);
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      q('[data-toast]').textContent = message;
+      toastTimer = setTimeout(() => { q('[data-toast]').textContent = ''; }, 2400);
+    }
+
+    function btn(text, action, id, cls = 'text-button', extra = '') {
+      return '<button type="button" class="' + cls + '" data-action="' + action + '" data-id="' + id + '"' + extra + '>' + text + '</button>';
+    }
+
+    function categoryOptions(select, type, selected, placeholder) {
+      select.replaceChildren(new Option(placeholder, ''));
+      for (const item of sorted(categories)) {
+        if (!type || item.type === type) select.add(new Option(item.name, String(item.id)));
+      }
+      select.value = String(selected || '');
+    }
+
+    function matchProjects() {
+      return sorted(projects.filter((item) =>
+        (!applied.type || item.type === applied.type) &&
+        (!applied.category || item.category === applied.category),
+      ));
+    }
+
+    function pageCount() {
+      return Math.max(1, Math.ceil(matchProjects().length / pageSize));
+    }
+
+    function photo(image) {
+      const tone = image && tones.includes(image.tone) ? ' tone-' + image.tone : '';
+      const img = image?.src ? '<img src="' + escapeText(image.src) + '" alt="">' : '';
+      return '<span class="photo' + tone + '" aria-hidden="true">' + img + '</span>';
+    }
+
+    function mediaThumbnail(image) {
+      return btn(photo(image), 'preview-photo', image.id, 'photo-button',
+        ' aria-label="预览' + escapeText(image.name) + '"');
+    }
+
+    function statusPill(item) {
+      return '<span class="pill' + (item.online ? ' online">已上架' : '">已下架') + '</span>';
+    }
+
+    function categoryName(id) {
+      return categories.find((item) => item.id === id)?.name ?? '';
+    }
+
+    function renderList() {
+      const matched = matchProjects();
+      const count = Math.max(1, Math.ceil(matched.length / pageSize));
+      page = Math.min(Math.max(page, 1), count);
+      const visible = matched.slice((page - 1) * pageSize, page * pageSize);
+      q('[data-project-rows]').innerHTML = visible.map((item) =>
+        '<tr><td><div class="project-label">' + photo(item.media.find((image) => image.group === 'cover')) +
+        btn(escapeText(item.name), 'open-project', item.id) + '</div></td>' +
+        '<td>' + escapeText(categoryName(item.category)) + '</td><td>¥' + (item.price / 100).toFixed(2) + '</td>' +
+        '<td>' + (item.duration ? item.duration + ' 分钟' : '—') + '</td><td>' + item.order + '</td><td>' + statusPill(item) + '</td>' +
+        '<td><div class="table-actions">' + btn('详情', 'open-project', item.id) +
+        btn(item.online ? '下架' : '上架', 'toggle-publish', item.id) + '</div></td></tr>',
+      ).join('') || '<tr><td colspan="7" class="empty-cell">暂无符合条件的项目</td></tr>';
+      q('[data-total]').textContent = '共 ' + matched.length + ' 条';
+      const links = [];
+      for (let index = 1; index <= count; index++) {
+        links.push(btn(String(index), 'page', index, '', index === page ? ' aria-current="page"' : ''));
+      }
+      q('[data-pages]').innerHTML =
+        btn('‹', 'page', page - 1, '', ' aria-label="上一页"' + (page <= 1 ? ' disabled' : '')) +
+        links.join('') + btn('›', 'page', page + 1, '', ' aria-label="下一页"' + (page >= count ? ' disabled' : ''));
+      q('[data-page-size]').value = String(pageSize);
+      q('[data-page-jump]').max = String(count);
+      q('[data-page-jump]').value = String(page);
+    }
+
+    function renderCategories() {
+      const visible = sorted(categories.filter((item) => !categoryType || item.type === categoryType));
+      q('[data-category-filter]').value = categoryType;
+      q('[data-category-rows]').innerHTML = visible.map((item) =>
+        '<tr><td>' + escapeText(item.name) + '</td><td>' + typeNames[item.type] + '</td><td>' + item.order +
+        '</td><td><div class="table-actions">' + btn('编辑', 'edit-category', item.id) +
+        btn('查看项目', 'category-projects', item.id) + btn('删除', 'delete-category', item.id, 'text-button danger') + '</div></td></tr>',
+      ).join('') || '<tr><td colspan="4" class="empty-cell">暂无分类</td></tr>';
+    }
+
+    function renderDetail() {
+      const item = projects.find((project) => project.id === detailId);
+      if (!item) return;
+      q('#ry-catalog-detail-title').textContent = item.name;
+      q('[data-detail-status]').innerHTML = statusPill(item);
+      q('[data-detail-publish]').textContent = item.online ? '下架' : '上架';
+      q('[data-detail-publish]').dataset.id = String(item.id);
+      const fields = [
+        ['项目名称', item.name], ['业务类型', typeNames[item.type]], ['所属分类', categoryName(item.category)],
+        ['价格', '¥' + (item.price / 100).toFixed(2)], ['服务时长', item.duration ? item.duration + ' 分钟' : ''],
+        ['展示顺序', item.order], ['项目介绍', item.description],
+      ];
+      q('[data-detail-fields]').innerHTML = fields.map(([label, value]) =>
+        '<div' + (label === '项目介绍' ? ' class="full"' : '') + '><dt>' + label + '</dt><dd>' + escapeText(value) + '</dd></div>',
+      ).join('');
+      q('[data-detail-images]').innerHTML = Object.entries(groupNames).map(([group, label]) => {
+        const gallery = item.media.filter((image) => image.group === group);
+        const body = gallery.length ? '<ol class="media-strip">' + gallery.map((image) =>
+          '<li>' + mediaThumbnail(image) + '<span>' + escapeText(image.name) + '</span></li>',
+        ).join('') + '</ol>' : '';
+        return '<div><dt>' + label + '</dt><dd>' + body + '</dd></div>';
+      }).join('');
+    }
+
+    function setUploadOpen(open) {
+      q('#ry-catalog-upload').hidden = !open;
+      q('[data-action="upload-menu"]').setAttribute('aria-expanded', String(open));
+    }
+
+    function renderEditorMedia() {
+      if (!projectDraft) return;
+      all('[data-group]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.group === uploadGroup)));
+      const images = projectDraft.media.filter((image) => image.group === uploadGroup);
+      const singular = uploadGroup !== 'detail';
+      q('[data-upload-label]').textContent = singular && images.length ? '更换' + groupNames[uploadGroup] : '＋ 上传图片';
+      q('[data-image-note]').textContent = singular
+        ? groupNames[uploadGroup] + '保留一张，保存项目后生效。' : '详情图按所见顺序展示，保存项目后生效。';
+      q('[data-editor-images]').innerHTML = images.map((image, index) =>
+        '<li><span class="media-order">' + String(index + 1).padStart(2, '0') + '</span>' + mediaThumbnail(image) +
+        '<span class="media-name">' + escapeText(image.name) + '</span><div class="table-actions">' +
+        (singular ? '' : btn('前移', 'move-up', image.id, 'text-button',
+          ' aria-label="前移 ' + escapeText(image.name) + '"' + (index === 0 ? ' disabled' : '')) +
+          btn('后移', 'move-down', image.id, 'text-button',
+            ' aria-label="后移 ' + escapeText(image.name) + '"' + (index === images.length - 1 ? ' disabled' : ''))) +
+        btn('移除', 'remove-photo', image.id, 'text-button danger', ' aria-label="移除 ' + escapeText(image.name) + '"') +
+        '</div></li>',
+      ).join('') || '<li class="empty-cell">这个分组还没有图片</li>';
+    }
+
+    function setProjectType(type, category) {
+      const well = type === 'wellness';
+      const duration = projectForm.elements.duration;
+      q('[data-duration]').hidden = !well;
+      duration.disabled = !well;
+      duration.required = well;
+      if (!well) duration.value = '';
+      categoryOptions(projectForm.elements.category, type, category, '选择所属分类');
+    }
+
+    function startProject(item) {
+      editVersion++;
+      pendingFiles = 0;
+      projectDraft = item ? { ...item, media: [...item.media] } : { id: 0, type: 'wellness', category: '', online: false, media: [], hasBookings: false };
+      uploadGroup = 'detail';
+      projectForm.elements.name.value = item?.name ?? '';
+      projectForm.elements.type.value = projectDraft.type;
+      projectForm.elements.type.disabled = Boolean(item);
+      q('[data-fixed-type]').hidden = !item;
+      setProjectType(projectDraft.type, projectDraft.category);
+      projectForm.elements.price.value = item ? (item.price / 100).toFixed(2) : '';
+      projectForm.elements.duration.value = item?.duration ?? '';
+      projectForm.elements.order.value = item?.order ?? 100;
+      projectForm.elements.description.value = item?.description ?? '';
+      q('#ry-catalog-editor-title').textContent = item ? '修改项目' : '新增项目';
+      q('[data-project-error]').textContent = '';
+      setUploadOpen(false);
+      renderEditorMedia();
+      navigate('editor');
+      projectForm.elements.name.focus();
+    }
+
+    function leaveProjectEditor() {
+      editVersion++;
+      pendingFiles = 0;
+      projectDraft = null;
+      setUploadOpen(false);
+    }
+
+    function saveProject() {
+      if (!projectDraft) return;
+      const error = q('[data-project-error]');
+      const fields = projectForm.elements;
+      error.textContent = '';
+      if (pendingFiles) {
+        error.textContent = '图片正在读取，请稍候。';
+        return;
+      }
+      if (!projectForm.reportValidity()) return;
+      const name = fields.name.value.trim();
+      const type = fields.type.value;
+      if (!name) {
+        error.textContent = '请填写项目名称。';
+        return;
+      }
+      if (projects.some((item) => item.id !== projectDraft.id && item.type === type && item.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+        error.textContent = '同一业务类型下已有同名项目。';
+        return;
+      }
+      const category = Number(fields.category.value);
+      if (!categories.some((item) => item.id === category && item.type === type)) {
+        error.textContent = '请选择同一业务类型下的分类。';
+        return;
+      }
+      const item = {
+        ...projectDraft, id: projectDraft.id || Math.max(0, ...projects.map((project) => project.id)) + 1,
+        name, type, category, price: Math.round(Number(fields.price.value) * 100),
+        duration: type === 'wellness' ? Number(fields.duration.value) : null,
+        order: Number(fields.order.value), description: fields.description.value.trim(),
+      };
+      if (projectDraft.id) projects = projects.map((project) => project.id === item.id ? item : project);
+      else projects.push(item);
+      detailId = item.id;
+      leaveProjectEditor();
+      navigate('detail');
+      q('[data-action="edit-project"]').focus();
+      showToast('项目已保存。');
+    }
+
+    function createPhoto(group, name, src) {
+      if (group !== 'detail') projectDraft.media = projectDraft.media.filter((image) => image.group !== group);
+      const id = ++mediaId;
+      projectDraft.media.push({ id, group, name, src, tone: tones[id % tones.length] });
+      setUploadOpen(false);
+      renderEditorMedia();
+      showToast('图片已加入，保存项目后生效。');
+    }
+
+    function movePhoto(id, by, action) {
+      const media = projectDraft.media;
+      const source = media.findIndex((image) => image.id === id);
+      const positions = media.map((image, index) => image.group === uploadGroup ? index : -1).filter((index) => index >= 0);
+      const destination = positions[positions.indexOf(source) + by];
+      if (source < 0 || destination === undefined) return;
+      [media[source], media[destination]] = [media[destination], media[source]];
+      renderEditorMedia();
+      const row = q('[data-action="preview-photo"][data-id="' + id + '"]')?.closest('li');
+      const selector = '[data-action="' + action + '"]:not(:disabled)';
+      (row?.querySelector(selector) || row?.querySelector('button'))?.focus();
+    }
+
+    function startCategory(item) {
+      categoryId = item?.id ?? 0;
+      categoryForm.elements.name.value = item?.name ?? '';
+      categoryForm.elements.type.value = item?.type ?? (categoryType || 'wellness');
+      categoryForm.elements.type.disabled = Boolean(item);
+      categoryForm.elements.order.value = item?.order ?? 100;
+      q('#ry-catalog-category-title').textContent = item ? '编辑分类' : '新增分类';
+      q('[data-category-error]').textContent = '';
+      categoryDialog.showModal();
+      categoryForm.elements.name.focus();
+    }
+
+    function saveCategory() {
+      if (!categoryForm.reportValidity()) return;
+      const fields = categoryForm.elements;
+      const name = fields.name.value.trim();
+      const type = fields.type.value;
+      const error = q('[data-category-error]');
+      if (!name || /[\x00-\x1f\x7f-\x9f]/.test(name)) {
+        error.textContent = '请填写有效的分类名称。';
+        return;
+      }
+      if (categories.some((item) => item.id !== categoryId && item.type === type && item.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+        error.textContent = '同一业务类型下已有同名分类。';
+        return;
+      }
+      const item = { id: categoryId || Math.max(0, ...categories.map((category) => category.id)) + 1, name, type, order: Number(fields.order.value) };
+      if (categoryId) categories = categories.map((category) => category.id === categoryId ? item : category);
+      else categories.push(item);
+      categoryDialog.close();
+      categoryOptions(filters.elements.category, filters.elements.type.value, filters.elements.category.value, '全部分类');
+      renderCategories();
+      showToast('分类已保存。');
+    }
+
+    function ask(title, text, label, action, danger = false) {
+      confirmAction = action;
+      q('#ry-catalog-confirm-title').textContent = title;
+      q('[data-confirm-text]').textContent = text;
+      const button = q('[data-confirm-button]');
+      button.textContent = label;
+      button.className = danger ? 'danger' : 'primary';
+      confirmDialog.showModal();
+    }
+
+    function showCategoryProjects(item) {
+      applied = { type: item.type, category: item.id };
+      filters.elements.type.value = item.type;
+      categoryOptions(filters.elements.category, item.type, item.id, '全部分类');
+      page = 1;
+      navigate('list');
+    }
+
+    function removeCategory(item) {
+      if (projects.some((project) => project.category === item.id)) {
+        ask('分类仍有项目', '此分类下还有项目，包括已下架项目。请先把这些项目移到其他同类型分类。', '查看项目', () => showCategoryProjects(item));
+        return;
+      }
+      ask('删除分类', '确认删除「' + item.name + '」？', '确认删除', () => {
+        categories = categories.filter((category) => category.id !== item.id);
+        if (applied.category === item.id) applied.category = 0;
+        categoryOptions(filters.elements.category, filters.elements.type.value, applied.category, '全部分类');
+        renderCategories();
+        showToast('分类删除成功。');
+      }, true);
+    }
+
+    function togglePublish(item) {
+      if (!item) return;
+      const action = item.online ? '下架' : '上架';
+      const message = item.online ? '下架后，顾客将无法浏览和新约这个项目。已有预约继续处理。' :
+        (item.type === 'wellness' ? '上架后，顾客可浏览并按预约规则预约。' : '上架后，顾客可在生活服务价目中查看。');
+      ask('确认' + action, '「' + item.name + '」' + message, '确认' + action, () => {
+        item.online = !item.online;
+        if (screen === 'detail') renderDetail();
+        else renderList();
+        showToast('项目已' + action + '。');
+      });
+    }
+
+    function removeProject(item) {
+      if (item.hasBookings) {
+        ask('项目已有预约', '已有预约记录的项目须保留。如需停止对外展示，可下架。', '知道了', () => {});
+        return;
+      }
+      ask('删除项目', '确认删除「' + item.name + '」及关联图片？', '确认删除', () => {
+        projects = projects.filter((project) => project.id !== item.id);
+        detailId = 0;
+        navigate('list');
+        showToast('项目删除成功。');
+      }, true);
+    }
+
+    function renderNav() {
+      q('#ry-catalog-nav').hidden = !drawerOpen;
+      q('[data-action="toggle-nav"]').setAttribute('aria-expanded', String(drawerOpen));
+      q('[data-category-tab]').hidden = !categorySeen;
+      q('[data-detail-tab]').hidden = !detailId;
+      q('[data-crumb]').textContent = screen === 'editor' ? q('#ry-catalog-editor-title').textContent : names[screen];
+      all('[data-go]').forEach((button) => {
+        const current = button.dataset.go === screen || (button.closest('.sidebar') && screen !== 'categories' && button.dataset.go === 'list');
+        if (current) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      if (screen === 'detail' || screen === 'editor' && projectDraft?.id) q('[data-detail-tab]').setAttribute('aria-current', 'page');
+      else q('[data-detail-tab]').removeAttribute('aria-current');
+    }
+
+    function navigate(nextScreen) {
+      if (screen === 'editor' && nextScreen !== 'editor' && projectDraft) leaveProjectEditor();
+      screen = nextScreen;
+      if (screen === 'categories') categorySeen = true;
+      for (const panel of all('[data-screen]')) panel.hidden = panel.dataset.screen !== screen;
+      renderNav();
+      if (screen === 'list') renderList();
+      if (screen === 'categories') renderCategories();
+      if (screen === 'detail') renderDetail();
+    }
+
+    function reset() {
+      for (const dialog of [categoryDialog, confirmDialog, imageDialog]) if (dialog.open) dialog.close();
+      leaveProjectEditor();
+      categories = initialCategories.map((item) => ({ ...item }));
+      projects = seedProjects();
+      detailId = 0;
+      categoryId = 0;
+      mediaId = 103;
+      page = 1;
+      pageSize = 10;
+      applied = { type: '', category: 0 };
+      categoryType = '';
+      drawerOpen = true;
+      categorySeen = false;
+      confirmAction = null;
+      filters.elements.type.value = '';
+      categoryOptions(filters.elements.category, '', '', '全部分类');
+      clearTimeout(toastTimer);
+      q('[data-toast]').textContent = '';
+      navigate('list');
+    }
+
+    function applyFilters() {
+      applied = { type: filters.elements.type.value, category: Number(filters.elements.category.value) };
+      page = 1;
+      renderList();
+
+    }
+
+    function changePage(next) {
+      if (!Number.isInteger(next) || next < 1 || next > pageCount()) {
+        q('[data-page-jump]').value = String(page);
+        return;
+      }
+      page = next;
+      renderList();
+      q('[data-pages] button[aria-current]')?.focus({ preventScroll: true });
+
+    }
+
+    root.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button || !root.contains(button) || button.disabled) return;
+      if (button.dataset.go) {
+        navigate(button.dataset.go);
+        return;
+      }
+      if (button.dataset.group) {
+        uploadGroup = button.dataset.group;
+        setUploadOpen(false);
+        renderEditorMedia();
+        return;
+      }
+      const { action } = button.dataset;
+      const id = Number(button.dataset.id);
+      const item = projects.find((project) => project.id === (id || detailId));
+      const category = categories.find((entry) => entry.id === id);
+      switch (action) {
+        case 'reset-demo': reset(); break;
+        case 'toggle-nav': drawerOpen = !drawerOpen; renderNav(); break;
+        case 'query': applyFilters(); break;
+        case 'clear-filter':
+          filters.elements.type.value = '';
+          categoryOptions(filters.elements.category, '', '', '全部分类');
+          applyFilters();
+          break;
+        case 'refresh': renderList(); showToast('列表已刷新。'); break;
+        case 'page': changePage(id); break;
+        case 'new-project': startProject(null); break;
+        case 'open-project':
+          detailId = id;
+          navigate('detail');
+          q('[data-action="edit-project"]').focus({ preventScroll: true });
+          break;
+        case 'reopen-detail': if (item) navigate('detail'); break;
+        case 'edit-project': if (item) startProject(item); break;
+        case 'cancel-project': navigate(projectDraft?.id ? 'detail' : 'list'); break;
+        case 'save-project': saveProject(); break;
+        case 'toggle-publish': togglePublish(item); break;
+        case 'delete-project': if (item) removeProject(item); break;
+        case 'new-category': startCategory(null); break;
+        case 'edit-category': if (category) startCategory(category); break;
+        case 'save-category': saveCategory(); break;
+        case 'close-category': categoryDialog.close(); break;
+        case 'category-projects': if (category) showCategoryProjects(category); break;
+        case 'delete-category': if (category) removeCategory(category); break;
+        case 'close-confirm': confirmDialog.close(); confirmAction = null; break;
+        case 'confirm': {
+          const apply = confirmAction;
+          confirmAction = null;
+          confirmDialog.close();
+          if (apply) apply();
+          break;
+        }
+        case 'upload-menu': setUploadOpen(q('#ry-catalog-upload').hidden); break;
+        case 'cancel-upload': setUploadOpen(false); q('[data-action="upload-menu"]').focus(); break;
+        case 'upload-local': q('[data-local-file]').click(); break;
+        case 'upload-sample':
+          createPhoto(uploadGroup, '示例图片 ' + (mediaId - 102));
+          q('[data-action="upload-menu"]').focus();
+          break;
+        case 'move-up': movePhoto(id, -1, action); break;
+        case 'move-down': movePhoto(id, 1, action); break;
+        case 'remove-photo':
+          projectDraft.media = projectDraft.media.filter((image) => image.id !== id);
+          renderEditorMedia();
+          q('[data-action="upload-menu"]').focus();
+          break;
+        case 'preview-photo': {
+          const source = screen === 'editor' ? projectDraft : projects.find((project) => project.id === detailId);
+          const image = source?.media.find((entry) => entry.id === id);
+          if (image) {
+            q('#ry-catalog-image-title').textContent = image.name;
+            q('[data-large-image]').innerHTML = photo(image);
+            imageDialog.showModal();
+          }
+          break;
+        }
+        case 'close-image': imageDialog.close(); break;
+      }
+    });
+
+    filters.elements.type.addEventListener('change', () => {
+      categoryOptions(filters.elements.category, filters.elements.type.value, filters.elements.category.value, '全部分类');
+    });
+    q('[data-category-filter]').addEventListener('change', (event) => {
+      categoryType = event.target.value;
+      renderCategories();
+
+    });
+    q('[data-page-size]').addEventListener('change', (event) => {
+      pageSize = Number(event.target.value);
+      page = 1;
+      renderList();
+
+    });
+    const jump = q('[data-page-jump]');
+    jump.addEventListener('change', () => changePage(Number(jump.value)));
+    jump.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        changePage(Number(jump.value));
+      }
+    });
+    projectForm.elements.type.addEventListener('change', () => setProjectType(projectForm.elements.type.value, ''));
+    q('[data-local-file]').addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file || !projectDraft) return;
+      const error = q('[data-project-error]');
+      error.textContent = '';
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        error.textContent = '请选择 5 MB 以内的 JPG、PNG 或 WebP 图片。';
+        return;
+      }
+      const run = editVersion;
+      const group = uploadGroup;
+      const reader = new FileReader();
+      pendingFiles++;
+      reader.addEventListener('load', () => {
+        if (run !== editVersion) return;
+        pendingFiles--;
+        error.textContent = '';
+        createPhoto(group, file.name, reader.result);
+      });
+      reader.addEventListener('error', () => {
+        if (run !== editVersion) return;
+        pendingFiles--;
+        error.textContent = '图片读取失败，请重新选择。';
+      });
+      reader.readAsDataURL(file);
+    });
+    for (const [form, save] of [[filters, applyFilters], [projectForm, saveProject], [categoryForm, saveCategory]]) {
+      form.addEventListener('submit', (event) => { event.preventDefault(); save(); });
+      form.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.isComposing && event.target.matches('input:not([type="file"])')) {
+          event.preventDefault();
+          save();
+        }
+      });
+    }
+    reset();
+  })();
+</script>
+</body>
+</html>

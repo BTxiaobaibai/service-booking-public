@@ -1,0 +1,417 @@
+<!doctype html>
+<!-- 04 号服务项目留档：用示例数据展示双页签、分类联动和独立养生详情。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>若瑶安康堂 · 服务项目分类布局</title>
+<link rel="stylesheet" href="brand-theme.css">
+<style>
+:root {
+  color-scheme: light;
+  --ink: var(--brand-text); --teal: var(--brand-primary); --deep: var(--brand-deep); --gold: var(--brand-gold);
+  --muted: #52686a; --cream: var(--brand-catalog-bg); --rail: var(--brand-catalog-rail); --line: var(--brand-line);
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink); background: #eeeee8;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; color: inherit; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--teal); outline-offset: -3px; }
+[hidden] { display: none !important; }
+main.review {
+  min-height: 100vh; min-height: 100dvh; display: flex; justify-content: center;
+  align-items: center; gap: clamp(42px, 7vw, 106px); padding: 30px !important;
+  background: radial-gradient(ellipse at 72% 18%, #fcfaf2, transparent 55%), #eeeee8;
+}
+.review-copy { width: 246px; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; }
+.brand img { width: 39px; height: 39px; border-radius: 50%; }
+.review-copy h1 { margin: 24px 0 12px; color: var(--deep); font-size: 34px; line-height: 1.2; }
+.review-copy p { margin: 0; font-size: 15px; line-height: 1.75; color: var(--muted); }
+.review-copy .sample { margin-top: 24px; font-size: 13px; }
+.catalog-phone {
+  width: 414px; max-width: 100%; height: min(800px, calc(100dvh - 60px)); min-height: 540px;
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 32px;
+  border: 7px solid #18343b; background: white; box-shadow: 0 25px 64px #102e3324;
+  container-type: inline-size;
+}
+.catalog-screen, .detail { display: flex; flex: 1; min-height: 0; flex-direction: column; }
+.phone-status { display: flex; align-items: center; justify-content: space-between; min-height: 28px; padding: 0 13px; background: var(--cream); font-size: 11px; }
+.phone-header { background: var(--cream); border-bottom: 1px solid var(--line); }
+.page-nav { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; min-height: 44px; padding: 0 8px; text-align: center; }
+.page-nav strong { color: var(--deep); font-size: 15px; overflow-wrap: anywhere; }
+.page-capsule { grid-column: 3; justify-self: end; padding: 3px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--deep); font-size: 12px; white-space: nowrap; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; }
+.mode { position: relative; padding: 8px 4px; min-height: 44px; border: 0; background: transparent; cursor: pointer; color: var(--muted); font-weight: 500; font-size: 16px; }
+.mode[aria-selected="true"] { color: var(--teal); font-weight: 700; }
+.mode[aria-selected="true"]::after { position: absolute; left: 50%; bottom: 0; width: 34px; height: 2px; transform: translateX(-50%); border-radius: 2px 2px 0 0; background: currentColor; content: ""; }
+.catalog { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(60px, 20cqw, 78px) minmax(0, 1fr); }
+.category-list { position: relative; overflow: auto; overscroll-behavior: contain; background: var(--rail); scrollbar-width: none; }
+.category { position: relative; display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; padding: 8px 6px 8px 12px; border: 0; background: transparent; color: #40595c; cursor: pointer; font-size: 14px; transition: color 110ms cubic-bezier(.2, 0, .38, .9); }
+.category-label { position: relative; min-width: 0; max-width: 100%; word-break: break-all; }
+.category-highlight { position: absolute; inset: 5px 5px 5px 6px; display: flex; align-items: center; overflow: hidden; padding-left: 2px; border-radius: 8px; background: #14505d1f; opacity: 0; pointer-events: none; transition: opacity 150ms cubic-bezier(.2, 0, .38, .9); }
+.category-marker { width: 2px; height: 18px; flex: 0 0 auto; border-radius: 2px; background: #17616a; opacity: 0; transform: scaleY(.55); transition: opacity 150ms cubic-bezier(.2, 0, .38, .9), transform 150ms cubic-bezier(.2, 0, .38, .9); }
+.category:active .category-highlight { background: #14505d14; opacity: 1; transition-duration: 70ms; }
+.category[aria-current="true"] { color: var(--deep); font-weight: 700; }
+.category[aria-current="true"] .category-highlight { opacity: 1; }
+.category[aria-current="true"] .category-marker { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .category, .category-highlight, .category:active .category-highlight, .category-marker { transition: none; } }
+.projects { overflow: auto; overscroll-behavior: contain; background: var(--cream); scrollbar-width: none; }
+.category-list::-webkit-scrollbar, .projects::-webkit-scrollbar { display: none; }
+.projects-inner { padding: 14px 12px 12px; }
+.arrival-note { margin: 0 0 10px; padding-bottom: 8px; color: var(--muted); border-bottom: 1px solid var(--line); font-size: 13px; }
+.group + .group { margin-top: 14px; padding-top: 6px; }
+.group h3 { display: flex; min-height: 34px; align-items: center; gap: 11px; margin: 0 0 6px; color: var(--deep); font-size: 18px; line-height: 1.3; }
+.group h3::after { min-width: 20px; height: 1px; flex: 1; background: linear-gradient(90deg, #14505d3b, #14505d12); content: ""; }
+.card {
+  position: relative; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; padding: 0; border: 0; background: transparent; text-align: left;
+}
+.card + .card { margin-top: 16px; }
+.card + .card::before { position: absolute; inset: -8px 0 auto; height: 1px; background: var(--line); content: ""; pointer-events: none; }
+button.card { cursor: pointer; }
+button.card:hover { background: #14505d08; }
+.catalog-thumb {
+  width: 100%; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(145deg, #eef2e9, #e1ebe8); color: #526968; font-size: 13px;
+}
+.catalog-thumb.warm { background: linear-gradient(145deg, #f7f0e3, #eee6d6); color: #685c49; }
+.card .catalog-thumb { aspect-ratio: 4 / 3; border-radius: 7px; }
+.card-content { display: grid; align-content: center; gap: 4px; min-width: 0; min-height: 0; overflow: hidden; contain: size; }
+button.card .card-content { padding-right: 12px; }
+.card-name, .card-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.card-name { -webkit-line-clamp: 2; color: var(--deep); font-size: 14px; line-height: 1.25; font-weight: 700; }
+.card-text { -webkit-line-clamp: 1; color: var(--muted); font-size: 13px; line-height: 1.3; }
+.card-meta { min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 7px; }
+.catalog-price { color: var(--teal); font-size: 16px; font-weight: 700; line-height: 1.15; }
+.time, .arrival { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.arrow { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--teal); font-size: 16px; line-height: 14px; }
+.catalog-bottom {
+  display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center;
+  align-items: center; padding: 8px 4px max(9px, env(safe-area-inset-bottom)); min-height: 56px;
+  border-top: 1px solid var(--line); background: white; color: var(--muted);
+}
+.bottom-item { display: grid; justify-items: center; gap: 3px; color: inherit; font-size: 13px; line-height: 16px; text-decoration: none; }
+.bottom-item img { width: 24px; height: 24px; }
+.bottom-item.active { color: var(--teal); font-size: 14px; font-weight: 700; }
+.detail { background: var(--brand-bg); color: var(--ink); }
+.detail .page-nav { background: #fff; }
+.detail-back { justify-self: start; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--brand-deep); font-size: 26px; cursor: pointer; }
+.detail-scroll { min-height: 0; overflow: auto; }
+.detail-images { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.detail-image { flex: 0 0 100%; aspect-ratio: 4 / 3; scroll-snap-align: start; font-size: 13px; }
+.detail-poster .catalog-thumb { aspect-ratio: 4 / 5; }
+.detail-section { padding: 13px 12px; }
+.detail-section + .detail-section { border-top: 1px solid var(--line); }
+.detail-category { color: var(--muted); font-size: 13px; }
+.detail h2 { margin: 3px 0 8px; color: var(--deep); font-size: 22px; overflow-wrap: anywhere; }
+.detail h3 { margin: 0 0 6px; color: var(--deep); font-size: 18px; }
+.detail p { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.7; }
+.detail-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 11px; color: var(--muted); font-size: 14px; }
+.detail-meta .catalog-price { font-size: 16px; }
+.detail-store-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 15px; border-radius: 8px; background: var(--teal); color: #fff; font-size: 14px; text-decoration: none; }
+@media (max-width: 700px) {
+  main.review { padding: 18px !important; }
+  .review-copy { display: none; }
+  .catalog-phone { height: calc(100dvh - 36px); }
+}
+@media (max-width: 480px) {
+  main.review { display: block; padding: 0 !important; }
+  .catalog-phone { width: 100%; height: 100vh; height: 100dvh; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<main class="review">
+  <aside class="review-copy" aria-label="设计稿说明">
+    <div class="brand"><img src="brand-logo.webp" alt="">若瑶安康堂</div>
+    <h1>服务项目与详情</h1>
+    <p>切换业务页签或点选左侧分类。点击养生或生活服务可查看详情。详情图采用4:3等比铺满、居中裁切，点开后查看完整原图。</p>
+    <p class="sample">刮痧和拔罐归入养生服务。项目与价格仅作示例。</p>
+    <button class="detail-store-link" type="button" id="reset-demo">重置演示</button>
+  </aside>
+  <section class="catalog-phone" aria-label="小程序服务项目预览">
+    <div class="phone-status" aria-hidden="true"><span>9:41</span><span>● ◒</span></div>
+    <div class="catalog-screen">
+      <header class="phone-header">
+        <div class="page-nav" aria-hidden="true"><span class="page-capsule">•••　◉</span></div>
+        <div class="modes" role="tablist" aria-label="服务类型">
+          <button id="tab-wellness" class="mode" type="button" role="tab" aria-selected="true" aria-controls="catalog" data-mode="wellness">养生服务</button>
+          <button id="tab-life" class="mode" type="button" role="tab" aria-selected="false" aria-controls="catalog" tabindex="-1" data-mode="life">生活服务价目</button>
+        </div>
+      </header>
+      <div id="catalog" class="catalog" role="tabpanel" aria-labelledby="tab-wellness">
+        <nav class="category-list" aria-label="项目分类"></nav>
+        <div class="projects" tabindex="0" role="region" aria-label="按分类排列的项目">
+          <div class="projects-inner">
+            <p class="arrival-note" hidden>生活服务价目供参考，具体服务请到店咨询。</p>
+            <div class="groups"></div>
+          </div>
+        </div>
+      </div>
+      <nav class="catalog-bottom" aria-label="小程序底部导航预览">
+        <a class="bottom-item" href="01-home-trust-first.html"><img src="../../apps/client/src/static/tabbar/home.png" alt="">首页</a>
+        <span class="bottom-item active" aria-current="page"><img src="../../apps/client/src/static/tabbar/services-active.png" alt="">服务项目</span>
+        <a class="bottom-item" href="09-profile.html"><img src="../../apps/client/src/static/tabbar/profile.png" alt="">我的</a>
+      </nav>
+    </div>
+    <section class="detail" aria-labelledby="detail-title" hidden>
+      <header class="page-nav">
+        <button class="detail-back" type="button" aria-label="返回上一页">‹</button>
+        <strong>项目详情</strong>
+        <span class="page-capsule" aria-hidden="true">•••　◉</span>
+      </header>
+      <div class="detail-scroll">
+        <div class="detail-images" aria-label="项目详情图" hidden></div>
+        <section class="detail-section">
+          <div class="detail-category"></div>
+          <h2 id="detail-title"></h2>
+          <div class="detail-meta"><strong class="catalog-price detail-price"></strong><span class="detail-time"></span><span class="detail-note"></span></div>
+        </section>
+        <section class="detail-section">
+          <h3>服务介绍</h3>
+          <p class="detail-text"></p>
+        </section>
+        <section class="detail-section detail-poster" hidden>
+          <h3>项目海报</h3>
+          <div class="catalog-thumb">海报示意</div>
+        </section>
+        <section class="detail-section">
+          <a class="detail-store-link" href="02-store-detail.html">查看门店</a>
+        </section>
+      </div>
+    </section>
+  </section>
+</main>
+<script>
+// 样稿仅使用本地示例，分类顺序模拟接口，组内按排序值和项目 ID 排列。
+const data = {
+  wellness: [
+    { id: 1, title: '肩颈腰背', projects: [
+      [11, '肩背舒缓', '肩颈与背部放松', 8900, 45, 0],
+      [12, '腰部舒缓', '腰背部日常放松', 7900, 45, 10],
+      [13, '肩颈放松', '针对肩颈部位的放松护理', 6900, 30, 20],
+    ] },
+    { id: 2, title: '关节舒缓', projects: [
+      [21, '膝部舒缓', '膝周日常放松与养护', 12800, 75, 10],
+      [22, '手臂放松', '手臂及前臂日常放松', 5900, 30, 20],
+    ] },
+    { id: 3, title: '传统养护', projects: [
+      [31, '传统刮痧', '到店沟通护理部位', 4990, 45, 10],
+      [32, '传统拔罐', '到店咨询适合的护理方式', 5900, 30, 20],
+    ] },
+    { id: 4, title: '足部放松', projects: [
+      [41, '足部放松', '温热足浴', 6900, 30, 1],
+      [42, '温水足浴', '到店放松休息', 3900, 30, 10],
+    ] },
+  ],
+  life: [
+    { id: 5, title: '理发', projects: [
+      [51, '基础剪发', '常规剪发，发型可到店沟通', 1500, null, 0],
+      [52, '干洗＋剪发', '搭配头部清洁与基础剪发', 4100, null, 10],
+      [53, '洗剪吹', '包含洗发、修剪和吹干', 3500, null, 20],
+    ] },
+    { id: 6, title: '洗护', projects: [
+      [61, '日常洗发', '基础头发清洁与吹干', 1990, null, 0],
+      [62, '洗头＋按摩', '头部清洁与日常放松', 3100, null, 10],
+    ] },
+    { id: 7, title: '面部护理', projects: [
+      [71, '洗脸＋面膜', '面部清洁与基础护理', 3100, null, 0],
+      [72, '基础面部清洁', '具体服务内容到店沟通', 1990, null, 10],
+    ] },
+  ],
+};
+const tabs = [...document.querySelectorAll('.mode')];
+const catalog = document.querySelector('.catalog');
+const categories = document.querySelector('.category-list');
+const pane = document.querySelector('.projects');
+const groupsView = document.querySelector('.groups');
+const catalogScreen = document.querySelector('.catalog-screen');
+const detail = document.querySelector('.detail');
+const detailBack = detail.querySelector('.detail-back');
+let selectedMode = '';
+let selectedGroup = '';
+let followClickedCategory = false;
+let scrollFrame = 0;
+let listPosition = null;
+let detailTrigger = null;
+
+// 价格仅在显示时由整数分转成元。
+function priceLabel(cents) {
+  return '¥' + new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format(cents / 100);
+}
+
+// 两类项目共用可打开详情的图文行。
+function cardHtml(project, wellness) {
+  const [id, name, description, cents, minutes] = project;
+  const meta = wellness
+    ? '<span class="time">' + minutes + ' 分钟</span>'
+    : '<span class="arrival">到店咨询</span>';
+  return '<button class="card" type="button" data-project="' + id + '">' +
+    '<span class="catalog-thumb' + (id % 2 === 0 ? ' warm' : '') + '" aria-hidden="true">暂无图片</span>' +
+    '<span class="card-content"><strong class="card-name">' + name + '</strong>' +
+    '<span class="card-text">' + description + '</span><span class="card-meta"><span class="catalog-price">' +
+    priceLabel(cents) + '</span>' + meta + '<span class="arrow" aria-hidden="true">›</span></span></span></button>';
+}
+
+// 更新左侧高亮，并让较长的分类菜单跟随当前项。
+function activate(target) {
+  if (selectedGroup === target) return;
+  selectedGroup = target;
+  for (const button of categories.querySelectorAll('.category')) {
+    if (button.dataset.target === target) {
+      button.setAttribute('aria-current', 'true');
+      const buttonBottom = button.offsetTop + button.offsetHeight;
+      if (button.offsetTop < categories.scrollTop) categories.scrollTop = button.offsetTop;
+      else if (buttonBottom > categories.scrollTop + categories.clientHeight) categories.scrollTop = buttonBottom - categories.clientHeight;
+    } else {
+      button.removeAttribute('aria-current');
+    }
+  }
+}
+
+// 顶部切换业务类型，两侧从该类型第一个分组开始。
+function render(mode) {
+  if (mode === selectedMode) return;
+  selectedMode = mode;
+  selectedGroup = '';
+  const groups = data[mode];
+  for (const tab of tabs) {
+    const current = tab.dataset.mode === mode;
+    tab.setAttribute('aria-selected', String(current));
+    tab.tabIndex = current ? 0 : -1;
+    if (current) catalog.setAttribute('aria-labelledby', tab.id);
+  }
+  document.querySelector('.arrival-note').hidden = mode !== 'life';
+  categories.innerHTML = groups.map(({ id, title }) =>
+    '<button class="category" type="button" data-target="group-' + id + '">' +
+    '<span class="category-highlight" aria-hidden="true"><span class="category-marker"></span></span>' +
+    '<span class="category-label">' + title + '</span></button>',
+  ).join('');
+  groupsView.innerHTML = groups.map(({ id, title, projects }) =>
+    '<section class="group" id="group-' + id + '"><h3>' + title + '</h3>' +
+    [...projects].sort((a, b) => a[5] - b[5] || a[0] - b[0]).map((project) => cardHtml(project, mode === 'wellness')).join('') +
+    '</section>',
+  ).join('');
+  pane.scrollTop = 0;
+  categories.scrollTop = 0;
+  followClickedCategory = false;
+  activate('group-' + groups[0].id);
+}
+
+// 点选后跟随同一个标题，浏览器平滑滚动期间保留明确选中的分类。
+categories.addEventListener('click', (event) => {
+  const button = event.target.closest('.category');
+  if (!button) return;
+  const target = document.getElementById(button.dataset.target);
+  const heading = target.querySelector('h3');
+  const top = pane.scrollTop + heading.getBoundingClientRect().top - pane.getBoundingClientRect().top;
+  followClickedCategory = true;
+  activate(target.id);
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  pane.scrollTo({ top, behavior });
+});
+
+// 手动输入后由阅读位置决定当前分类。
+for (const event of ['wheel', 'touchmove', 'keydown']) {
+  pane.addEventListener(event, () => { followClickedCategory = false; }, { passive: true });
+}
+
+// 右侧手动滑动时，根据阅读位置更新左侧分类。
+pane.addEventListener('scroll', () => {
+  if (scrollFrame || catalogScreen.hidden) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    if (catalogScreen.hidden) return;
+    const top = pane.scrollTop;
+    if (followClickedCategory) return;
+    const sections = [...groupsView.querySelectorAll('.group')];
+    if (top > 0 && top + pane.clientHeight >= pane.scrollHeight - 2) {
+      activate(sections.at(-1).id);
+      return;
+    }
+    const line = pane.getBoundingClientRect().top + 26;
+    const visible = sections.filter((section) => section.getBoundingClientRect().top <= line).at(-1);
+    activate((visible || sections[0]).id);
+  });
+});
+
+// 键盘方向键和触摸均可切换顶部页签。
+for (const tab of tabs) {
+  tab.addEventListener('click', () => render(tab.dataset.mode));
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs.find((item) => item !== tab);
+    render(next.dataset.mode);
+    next.focus();
+  });
+}
+
+// 详情占满小程序页面区域。目录节点保留，返回时恢复分类和滚动位置。
+function showCurrentScreen() {
+  const match = /^#project-(\d+)(-home)?$/.exec(location.hash);
+  const projectId = match ? Number(match[1]) : null;
+  const group = [...data.wellness, ...data.life].find(({ projects }) => projects.some(([id]) => id === projectId));
+  const project = group?.projects.find(([id]) => id === projectId);
+  if (!project) {
+    if (detail.hidden) return;
+    detail.hidden = true;
+    catalogScreen.hidden = false;
+    if (listPosition) {
+      pane.scrollTop = listPosition.projects;
+      categories.scrollTop = listPosition.categories;
+      followClickedCategory = true;
+    }
+    detailTrigger?.focus({ preventScroll: true });
+    return;
+  }
+  if (!catalogScreen.hidden) listPosition = { projects: pane.scrollTop, categories: categories.scrollTop };
+  const [, name, description, cents, minutes] = project;
+  detail.querySelector('.detail-category').textContent = group.title;
+  detail.querySelector('#detail-title').textContent = name;
+  detail.querySelector('.detail-price').textContent = priceLabel(cents);
+  detail.querySelector('.detail-time').textContent = minutes === null ? '' : minutes + ' 分钟';
+  detail.querySelector('.detail-note').textContent = minutes === null ? '到店咨询' : '到店付款';
+  detail.querySelector('.detail-text').textContent = description;
+  const images = detail.querySelector('.detail-images');
+  const imageCount = projectId === 11 || projectId === 51 ? 2 : Number(projectId === 12);
+  detail.querySelector('.detail-poster').hidden = projectId !== 51;
+  images.innerHTML = Array.from({ length: imageCount }, (_, index) =>
+    '<div class="catalog-thumb detail-image">项目详情图 ' + (index + 1) + '</div>'
+  ).join('');
+  images.hidden = imageCount === 0;
+  images.scrollLeft = 0;
+  catalogScreen.hidden = true;
+  detail.hidden = false;
+  detail.querySelector('.detail-scroll').scrollTop = 0;
+  detailBack.focus({ preventScroll: true });
+}
+
+groupsView.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-project]');
+  if (!button) return;
+  detailTrigger = button;
+  location.hash = 'project-' + button.dataset.project;
+});
+detailBack.addEventListener('click', () => {
+  if (location.hash.endsWith('-home')) {
+    location.href = '01-home-trust-first.html';
+  } else if (detailTrigger) {
+    history.back();
+  } else {
+    location.replace(location.href.split('#')[0]);
+  }
+});
+// 重置演示，恢复初始页签和滚动位置。
+document.querySelector('#reset-demo').addEventListener('click', () => {
+  history.replaceState(null, '', location.pathname + location.search);
+  location.reload();
+});
+window.addEventListener('hashchange', showCurrentScreen);
+render('wellness');
+showCurrentScreen();
+</script>
+</body>
+</html>

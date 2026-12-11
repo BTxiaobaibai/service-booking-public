@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 PC 预约列表留档</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>
+    body { margin: 0; padding: 12px; background: #f7f5ef; }
+  </style>
+</head>
+<body>
+<div id="ruoyao-booking-review">
+  <div class="review-tools">
+    <span>预约列表 · 交互设计稿</span>
+    <button type="button" data-reset-demo>重置演示</button>
+  </div>
+  <div class="admin-shell">
+    <aside class="side" aria-label="后台侧栏">
+      <div class="brand">
+        <img class="brand-mark" src="../../apps/admin/src/assets/brand-logo.png" alt="" width="48" height="48">
+        <div class="brand-name"><strong>若瑶安康堂</strong><span>管理后台</span></div>
+      </div>
+      <nav class="side-nav" aria-label="后台导航">
+        <span class="nav-context"><i data-lucide="layout-dashboard" aria-hidden="true">▦</i><span>工作台</span></span>
+        <button class="nav-link active-nav" type="button" data-show-list>
+          <i data-lucide="calendar-days" aria-hidden="true">▤</i><span>预约管理</span>
+        </button>
+        <span class="nav-context"><i data-lucide="shield" aria-hidden="true">◇</i><span>账号安全</span></span>
+      </nav>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="location">
+          <button class="icon-button" type="button" data-collapse aria-label="折叠侧栏" aria-expanded="true"><span aria-hidden="true">☰</span></button>
+          <nav class="booking-breadcrumb" aria-label="当前位置">
+            <a href="admin-foundation.html">工作台</a><span aria-hidden="true">/</span>
+            <button type="button" data-show-list>预约管理</button><span aria-hidden="true">/</span>
+            <span data-breadcrumb-page aria-current="page">预约列表</span>
+          </nav>
+        </div>
+        <div class="account"><span class="avatar" aria-hidden="true">运</span>演示运营</div>
+      </header>
+      <nav class="page-tabs" aria-label="已打开页面">
+        <a class="page-tab" href="admin-foundation.html">工作台</a>
+        <button class="page-tab" type="button" data-show-list aria-current="page">预约列表</button>
+        <div class="detail-tab" data-detail-tab hidden>
+          <button class="page-tab" type="button" data-show-detail>预约详情</button>
+          <button class="icon-button" type="button" data-close-detail aria-label="关闭预约详情">×</button>
+        </div>
+      </nav>
+      <section class="content" data-list-view aria-labelledby="ry-booking-list-title">
+        <header class="page-heading">
+          <h1 id="ry-booking-list-title">预约列表</h1>
+        </header>
+        <form class="keyword-search" id="ry-booking-search" data-keyword-search aria-label="预约搜索">
+          <input name="keyword" type="search" aria-label="搜索预约" placeholder="项目名称、顾客昵称或 #预约编号" aria-describedby="ry-booking-search-error">
+          <button class="primary" type="submit">搜索</button>
+          <span class="filter-error" id="ry-booking-search-error" data-search-error hidden></span>
+        </form>
+        <form class="filters" data-filters>
+          <div>
+            <div class="booking-date-label">
+              <label for="ry-booking-date">预约日期</label>
+              <button type="button" data-today>今天</button>
+            </div>
+            <div class="booking-date-field">
+              <input id="ry-booking-date" name="date" type="date" value="2026-12-04">
+              <button type="button" data-all-dates aria-label="全部日期">全部</button>
+            </div>
+          </div>
+          <label data-status-field>预约状态
+            <select name="status">
+              <option value="">全部状态</option><option value="confirmed">已预约</option><option value="in_service">服务中</option>
+              <option value="completed">已完成</option><option value="cancelled">已取消</option><option value="no_show">已爽约</option>
+              <option value="closed_unverified">已关闭，结果未核实</option>
+            </select>
+          </label>
+          <label data-pending-field hidden>处理事项
+            <select name="pending">
+              <option value="all">全部待处理</option><option value="service_outcome">待结单</option><option value="customer_notification">待告知</option>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <button class="primary" type="button" data-query>查询</button>
+            <button type="button" data-clear-filters>重置</button>
+          </div>
+        </form>
+        <div class="list-toolbar">
+          <nav class="list-modes" aria-label="预约列表视图">
+            <button type="button" data-mode="all" aria-pressed="true">全部预约</button>
+            <button type="button" data-mode="pending" aria-pressed="false">待处理 <span class="count-badge" data-pending-count></span></button>
+          </nav>
+          <div class="list-tools">
+            <button type="button" data-search-toggle aria-controls="ry-booking-search" aria-expanded="true">隐藏搜索</button>
+            <button type="button" data-refresh>刷新</button>
+          </div>
+        </div>
+        <p class="result-scope" data-scope aria-live="polite"></p>
+        <div class="table-scroll">
+          <table aria-label="预约列表">
+            <thead><tr><th scope="col">预约时段</th><th scope="col">服务项目</th><th scope="col">预约编号</th><th scope="col">预约状态</th><th scope="col">处理提示</th><th scope="col">操作</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+        <footer class="pagination" aria-label="预约分页">
+          <span data-total aria-live="polite"></span>
+          <label class="page-size-label"><span class="screen-reader">每页条数</span>
+            <select data-limit aria-label="每页条数"><option value="10" selected>10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option><option value="100">100 条/页</option><option value="200">200 条/页</option></select>
+          </label>
+          <button type="button" data-prev aria-label="上一页">‹</button>
+          <span class="page-numbers" data-page-numbers></span>
+          <button type="button" data-next aria-label="下一页">›</button>
+          <form class="page-jump" data-page-jump>
+            <label>前往 <input name="page" type="text" inputmode="numeric" pattern="[0-9]+" required aria-label="跳转页码"> 页</label>
+          </form>
+        </footer>
+        <div class="refresh-toast" data-refresh-toast role="status" hidden>列表已刷新</div>
+      </section>
+      <section class="content" data-detail-view aria-labelledby="ry-booking-detail-title" hidden>
+        <header class="page-heading"><h1 id="ry-booking-detail-title">预约详情</h1><button type="button" data-show-list>返回列表</button></header>
+        <section class="detail-summary"><div><p class="quiet" data-detail-id></p><h2 data-detail-name></h2></div><span data-detail-status></span></section>
+        <dl class="detail-fields">
+          <div><dt>预约时段</dt><dd data-detail-time></dd></div>
+          <div><dt>处理提示</dt><dd data-detail-task></dd></div>
+          <div><dt>到店备注</dt><dd data-detail-note></dd></div>
+        </dl>
+      </section>
+    </main>
+  </div>
+</div>
+<style>
+  #ruoyao-booking-review { width:100%; --deep:#092f3b; --teal:#14505d; --paper:#faf8f2; --card:#fffefa; --soft:#eaf1f1; --line:#e4e9e5; --ink:#243c43; --quiet:#556b6e; color:var(--ink); font: .875rem/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  #ruoyao-booking-review *, #ruoyao-booking-review *::before { box-sizing:border-box; }
+  #ruoyao-booking-review [hidden] { display:none !important; }
+  #ruoyao-booking-review :is(h1,h2,p,dl,dd) { margin:0; }
+  #ruoyao-booking-review h1 { font-size:1.5rem; line-height:1.3; color:var(--deep); }
+  #ruoyao-booking-review h2 { font-size:1.125rem; color:var(--deep); }
+  #ruoyao-booking-review :is(button,select,input) { font:inherit; }
+  #ruoyao-booking-review :is(button,input,select) { min-height:34px; border:1px solid #ccd7d2; border-radius:6px; padding:4px 10px; background:var(--card); color:var(--ink); }
+  #ruoyao-booking-review button:hover:not(:disabled) { border-color:#93adb0; }
+  #ruoyao-booking-review button:disabled { opacity:.48; }
+  #ruoyao-booking-review .primary { border-color:var(--teal); color:#fff; background:var(--teal); }
+  #ruoyao-booking-review .review-tools { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:0 2px 10px; color:var(--muted-foreground,#556b6e); }
+  #ruoyao-booking-review .admin-shell { display:flex; min-height:610px; background:var(--paper); }
+  #ruoyao-booking-review .side { flex:0 0 178px; color:#e3eeee; background:var(--deep); }
+  #ruoyao-booking-review .brand { display:flex; align-items:center; gap:8px; min-height:75px; padding:8px 14px; border-bottom:1px solid #2b4d57; }
+  #ruoyao-booking-review .brand-mark { flex:none; width:48px; height:48px; object-fit:contain; }
+  #ruoyao-booking-review .brand-name { display:flex; flex-direction:column; white-space:nowrap; }
+  #ruoyao-booking-review .brand-name strong { color:var(--paper); font-size:1.125rem; }
+  #ruoyao-booking-review .brand-name span { color:#b9cac9; font-size:.8125rem; }
+  #ruoyao-booking-review .side-nav { display:flex; flex-direction:column; padding:12px 10px; gap:5px; }
+  #ruoyao-booking-review .side-nav :is(.nav-link,.nav-context) { display:flex; gap:10px; min-height:40px; align-items:center; padding:0 10px; text-align:left; white-space:nowrap; }
+  #ruoyao-booking-review .side-nav i { display:inline-flex; flex:none; width:16px; font-style:normal; justify-content:center; }
+  #ruoyao-booking-review .side-nav .active-nav { border-color:transparent; background:#23606a; color:#fff; }
+  #ruoyao-booking-review .collapsed .side { flex-basis:62px; }
+  #ruoyao-booking-review .collapsed .brand { justify-content:center; padding-inline:6px; }
+  #ruoyao-booking-review .collapsed .brand-mark { width:44px; height:44px; }
+  #ruoyao-booking-review .collapsed :is(.brand-name,.side-nav span span,.nav-link span) { display:none; }
+  #ruoyao-booking-review .collapsed .side-nav :is(.nav-context,.nav-link) { justify-content:center; padding-inline:0; }
+  #ruoyao-booking-review .main-panel { display:flex; flex:1; min-width:0; flex-direction:column; }
+  #ruoyao-booking-review .topbar { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:56px; padding:8px 16px; background:var(--card); border-bottom:1px solid var(--line); }
+  #ruoyao-booking-review .location, #ruoyao-booking-review .account, #ruoyao-booking-review .page-tabs, #ruoyao-booking-review .detail-tab { display:flex; align-items:center; gap:8px; }
+  #ruoyao-booking-review .booking-breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:2px 6px; color:var(--quiet); }
+  #ruoyao-booking-review .booking-breadcrumb a, #ruoyao-booking-review .booking-breadcrumb button { color:var(--teal); text-decoration:none; }
+  #ruoyao-booking-review .booking-breadcrumb button { min-height:0; padding:0; border:0; background:transparent; }
+  #ruoyao-booking-review .booking-breadcrumb button:disabled { opacity:1; color:var(--quiet); }
+  #ruoyao-booking-review .booking-breadcrumb [aria-current] { color:var(--ink); }
+  #ruoyao-booking-review .quiet { color:var(--quiet); }
+  #ruoyao-booking-review .account { white-space:nowrap; font-size:.8125rem; }
+  #ruoyao-booking-review .avatar { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; color:var(--teal); background:var(--soft); }
+  #ruoyao-booking-review .icon-button { min-height:32px; min-width:30px; padding:3px; border-color:transparent; background:transparent; }
+  #ruoyao-booking-review .page-tabs { flex-wrap:wrap; gap:5px; padding:4px 16px; border-bottom:1px solid var(--line); background:var(--card); }
+  #ruoyao-booking-review .page-tab, #ruoyao-booking-review .detail-tab { display:inline-flex; align-items:center; gap:4px; min-height:28px; padding:0 9px; border:1px solid #ccd9db; border-radius:4px; background:var(--card); color:var(--ink); font-size:.8125rem; text-decoration:none; }
+  #ruoyao-booking-review .page-tab[aria-current="page"], #ruoyao-booking-review .detail-tab:has([aria-current="page"]) { border-color:var(--teal); background:var(--teal); color:var(--card); }
+  #ruoyao-booking-review .page-tab[aria-current="page"]::before { flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; content:''; }
+  #ruoyao-booking-review .detail-tab .page-tab, #ruoyao-booking-review .detail-tab .icon-button { min-width:0; min-height:0; padding:0; border:0; background:transparent; color:inherit; }
+  #ruoyao-booking-review .content { padding:24px; }
+  #ruoyao-booking-review .page-heading, #ruoyao-booking-review .detail-summary { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+  #ruoyao-booking-review .list-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); }
+  #ruoyao-booking-review .list-modes, #ruoyao-booking-review .list-tools { display:flex; flex-wrap:wrap; gap:8px; }
+  #ruoyao-booking-review .list-tools { margin-left:auto; }
+  #ruoyao-booking-review .list-modes button[aria-pressed="true"] { border-color:#adc4c3; background:var(--soft); color:var(--teal); font-weight:600; }
+  #ruoyao-booking-review .booking-date-label { display:flex; align-items:center; justify-content:space-between; }
+  #ruoyao-booking-review .booking-date-label button { min-height:24px; padding:2px; border-color:transparent; background:transparent; color:var(--teal); }
+  #ruoyao-booking-review .count-badge { padding:1px 6px; margin-left:2px; border-radius:10px; background:#f6e9d0; color:#69451c; font-size:.8125rem; }
+  #ruoyao-booking-review .filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px 16px; padding-bottom:4px; }
+  #ruoyao-booking-review .keyword-search { display:flex; flex-wrap:wrap; gap:8px; max-width:460px; margin-bottom:16px; }
+  #ruoyao-booking-review .keyword-search input { flex:1; min-width:0; }
+  #ruoyao-booking-review .keyword-search .filter-error { flex-basis:100%; }
+  #ruoyao-booking-review .filters label { display:flex; flex-direction:column; gap:5px; max-width:100%; color:var(--quiet); font-size:.8125rem; }
+  #ruoyao-booking-review .filters :is(input,select) { min-width:150px; font-size:.875rem; }
+  #ruoyao-booking-review .filter-actions, #ruoyao-booking-review .booking-date-field { display:flex; gap:8px; }
+  #ruoyao-booking-review .result-scope { margin:12px 0 8px; color:var(--quiet); font-size:.8125rem; }
+  #ruoyao-booking-review .table-scroll { overflow-x:auto; background:var(--card); }
+  #ruoyao-booking-review table { width:100%; min-width:570px; border-collapse:collapse; }
+  #ruoyao-booking-review th, #ruoyao-booking-review td { border-bottom:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:middle; }
+  #ruoyao-booking-review th { background:#f1f4f1; font-size:.8125rem; font-weight:600; white-space:nowrap; }
+  #ruoyao-booking-review td:first-child { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #ruoyao-booking-review .when-date { display:block; font-size:.8125rem; color:var(--quiet); }
+  #ruoyao-booking-review td:last-child, #ruoyao-booking-review th:last-child { text-align:right; white-space:nowrap; }
+  #ruoyao-booking-review .row-link { min-height:30px; padding:2px 5px; border-color:transparent; color:var(--teal); background:transparent; }
+  #ruoyao-booking-review .badge { display:inline-block; border-radius:5px; padding:3px 7px; background:#eceeeb; color:#485852; font-size:.8125rem; white-space:nowrap; }
+  #ruoyao-booking-review .badge[data-status="confirmed"], #ruoyao-booking-review .badge[data-status="in_service"] { background:#e3efef; color:#14505d; }
+  #ruoyao-booking-review .badge[data-status="completed"] { background:#e8f1e8; color:#385c3c; }
+  #ruoyao-booking-review .badge[data-status="no_show"] { background:#f5e7e3; color:#873b32; }
+  #ruoyao-booking-review .task { color:#815419; white-space:nowrap; }
+  #ruoyao-booking-review .pagination { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; margin-top:12px; gap:8px; color:var(--quiet); }
+  #ruoyao-booking-review .page-numbers { display:flex; gap:4px; }
+  #ruoyao-booking-review .page-numbers [aria-current="page"] { background:var(--teal); color:var(--card); }
+  #ruoyao-booking-review .page-jump input { width:46px; padding-inline:3px; text-align:center; }
+  #ruoyao-booking-review .filter-error { color:#9f362c; }
+  #ruoyao-booking-review .refresh-toast { position:fixed; z-index:2; top:18px; left:50%; transform:translateX(-50%); padding:8px 14px; border-radius:6px; background:#e8f1e8; color:#385c3c; box-shadow:0 2px 8px #092f3b16; }
+  #ruoyao-booking-review .list-message { min-height:108px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; color:var(--quiet); text-align:center; }
+  #ruoyao-booking-review .detail-summary { justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); }
+  #ruoyao-booking-review .detail-fields > div { display:flex; flex-wrap:wrap; gap:8px 20px; padding:14px 0; border-bottom:1px solid var(--line); }
+  #ruoyao-booking-review .detail-fields dt { min-width:70px; color:var(--quiet); }
+  #ruoyao-booking-review .screen-reader { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  @media (max-width:750px) {
+    #ruoyao-booking-review :is(.admin-shell,.admin-shell.collapsed) { flex-direction:column; }
+    #ruoyao-booking-review :is(.admin-shell,.admin-shell.collapsed) .side { flex:none; display:flex; flex-wrap:wrap; align-items:center; }
+    #ruoyao-booking-review .side-nav { flex-direction:row; flex-wrap:wrap; gap:3px; padding:4px 8px 4px 0; }
+    #ruoyao-booking-review .brand { min-height:48px; border:0; padding:6px 10px; }
+    #ruoyao-booking-review .brand-name { display:none; }
+    #ruoyao-booking-review :is(.admin-shell,.admin-shell.collapsed) .brand-mark { width:36px; height:36px; }
+    #ruoyao-booking-review .collapsed .side-nav { display:none; }
+    #ruoyao-booking-review .content { padding:16px; }
+    #ruoyao-booking-review h1 { font-size:1.25rem; }
+  }
+  @media (max-width:420px) {
+    #ruoyao-booking-review .side-nav .nav-context { display:none; }
+    #ruoyao-booking-review .topbar { padding-inline:8px; }
+    #ruoyao-booking-review .filters :is(input,select) { min-width:130px; }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ruoyao-booking-review');
+  const get = (selector) => root.querySelector(selector);
+  const today = '2026-12-04';
+  const names = ['肩颈舒缓', '足部放松', '经络放松', '背部舒缓', '头颈放松'];
+  const nicknames = ['小白', '小周', '小岚', '小许', ''];
+  const statuses = {
+    confirmed: '已预约', in_service: '服务中', completed: '已完成',
+    cancelled: '已取消', no_show: '已爽约', closed_unverified: '已关闭，结果未核实',
+  };
+  const taskLabels = { service_outcome: '待结单', customer_notification: '待告知' };
+  const form = get('[data-filters]');
+  const searchForm = get('[data-keyword-search]');
+  const searchInput = searchForm.elements.keyword;
+  const searchError = get('[data-search-error]');
+  const tableBody = get('[data-rows]');
+  const limitPicker = get('[data-limit]');
+  const shell = get('.admin-shell');
+  const collapseButton = get('[data-collapse]');
+  const allRows = [];
+  const listPosition = { all: null, pending: null };
+  const searchToggle = get('[data-search-toggle]');
+  const pageJump = get('[data-page-jump]');
+  const toast = get('[data-refresh-toast]');
+  let toastTimeout;
+  let state;
+
+  // 构造演示预约，编号、项目和时段全部在本页生成。
+  function addRows(date, entries, firstId) {
+    for (const [index, entry] of entries.entries()) {
+      const [start, end, status, task = ''] = entry;
+      allRows.push({
+        date, start, end, status, task, id: firstId + index,
+        name: names[index % names.length], nickname: nicknames[index % nicknames.length],
+      });
+    }
+  }
+  addRows(today, [
+    ['08:00','08:30','completed'], ['08:30','09:00','no_show'], ['09:00','09:30','completed'],
+    ['09:30','10:00','cancelled','customer_notification'], ['10:00','10:30','completed'],
+    ['10:30','11:00','in_service','service_outcome'], ['11:00','11:30','confirmed','service_outcome'],
+    ['11:30','12:00','completed'], ['12:00','12:30','in_service'], ['12:30','13:00','confirmed'],
+    ['13:00','13:30','confirmed'], ['13:00','13:30','confirmed'], ['13:30','14:00','confirmed'],
+    ['14:00','14:30','confirmed'], ['14:30','15:00','confirmed'], ['15:00','15:30','cancelled'],
+    ['15:30','16:00','confirmed'], ['16:00','16:30','confirmed'], ['16:30','17:00','confirmed'],
+    ['17:00','17:30','confirmed'], ['17:30','18:00','confirmed'], ['18:00','18:30','confirmed'],
+    ['18:30','19:00','confirmed'],
+  ], 1041);
+  addRows('2026-12-03', [['09:00','09:30','cancelled','customer_notification'], ['10:00','10:30','confirmed','service_outcome'], ['10:45','11:15','completed']], 1025);
+  addRows('2026-11-25', [['09:00','09:30','closed_unverified']], 996);
+  allRows.sort((first, second) => (first.date + first.start).localeCompare(second.date + second.start) || first.id - second.id);
+
+  // 两个视图各有独立默认条件，待处理默认跨所有日期。
+  function defaultFilters(mode, search = null) {
+    return { date: mode === 'all' && !search ? today : '', status: '', pending: 'all' };
+  }
+
+  // 还原已应用条件，待查询的字段继续由表单持有。
+  function fillForm() {
+    form.elements.date.value = state.filters.date;
+    form.elements.status.value = state.filters.status;
+    form.elements.pending.value = state.filters.pending;
+    const pending = state.mode === 'pending';
+    get('[data-status-field]').hidden = pending;
+    get('[data-pending-field]').hidden = !pending;
+    for (const button of root.querySelectorAll('[data-mode]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
+    }
+  }
+
+  // 应用门店日期和当前视图对应的状态筛选，再计算本页。
+  function visibleRows() {
+    return allRows.filter((row) => {
+      if (state.search?.bookingId && row.id !== state.search.bookingId) return false;
+      const keyword = state.search?.keyword;
+      if (keyword && !row.name.includes(keyword) && !row.nickname.includes(keyword)) return false;
+      if (state.filters.date && row.date !== state.filters.date) return false;
+      if (state.mode === 'pending') {
+        return Boolean(row.task) && (state.filters.pending === 'all' || row.task === state.filters.pending);
+      }
+      return !state.filters.status || row.status === state.filters.status;
+    });
+  }
+
+  // 将模拟记录绘制为同一套状态标签。
+  function statusBadge(row) {
+    return '<span class="badge" data-status="' + row.status + '">' + statuses[row.status] + '</span>';
+  }
+
+  // 绘制当前结果以及空态、加载和分页状态。
+  function renderList() {
+    const rows = visibleRows();
+    const pages = Math.max(1, Math.ceil(rows.length / state.limit));
+    state.page = Math.min(state.page, pages);
+    const offset = (state.page - 1) * state.limit;
+    get('[data-scope]').textContent = state.filters.date || '全部日期';
+    if (state.search) {
+      const label = state.search.bookingId ? '#' + state.search.bookingId : state.search.keyword;
+      get('[data-scope]').textContent += ' · 搜索「' + label + '」';
+    }
+    get('[data-total]').textContent = '共 ' + rows.length + ' 条';
+    const pageButtons = [];
+    for (let page = 1; page <= pages; page++) {
+      const selected = page === state.page ? ' aria-current="page"' : '';
+      const disabled = state.loading ? ' disabled' : '';
+      pageButtons.push('<button type="button" data-go-page="' + page + '"' + selected + disabled + '>' + page + '</button>');
+    }
+    get('[data-page-numbers]').innerHTML = pageButtons.join('');
+    pageJump.elements.page.value = state.page;
+    pageJump.elements.page.disabled = state.loading;
+    get('[data-prev]').disabled = state.loading || state.page <= 1;
+    get('[data-next]').disabled = state.loading || state.page >= pages;
+    get('[data-refresh]').disabled = state.loading;
+    limitPicker.value = state.limit;
+    if (state.loading || !rows.length) {
+      tableBody.innerHTML = '<tr><td colspan="6"><div class="list-message" role="status">' +
+        (state.loading ? '正在加载预约…' : '暂无符合条件的预约 <button type="button" data-empty-reset>重置筛选</button>') +
+        '</div></td></tr>';
+      return;
+    }
+    tableBody.innerHTML = rows.slice(offset, offset + state.limit).map((row) => (
+      '<tr><td><span class="when-date">' + row.date + '</span>' + row.start + ' – ' + row.end +
+      '</td><td>' + row.name + '</td><td>#' + row.id + '</td><td>' + statusBadge(row) +
+      '</td><td><span class="' + (row.task ? 'task' : 'quiet') + '">' + (taskLabels[row.task] || '—') +
+      '</span></td><td><button class="row-link" type="button" data-booking="' + row.id +
+      '" aria-label="查看预约 ' + row.id + '">详情</button></td></tr>'
+    )).join('');
+  }
+
+  // 详情使用单独页签，返回时保留当前筛选和页码。
+  function renderView() {
+    const row = allRows.find((item) => item.id === state.detailId);
+    const detailOpen = Boolean(row && state.detailOpen);
+    get('[data-list-view]').hidden = detailOpen;
+    get('[data-detail-view]').hidden = !detailOpen;
+    get('[data-detail-tab]').hidden = !row;
+    get('[data-breadcrumb-page]').textContent = detailOpen ? '预约详情' : '预约列表';
+    get('.booking-breadcrumb button').disabled = !detailOpen;
+    get('.page-tabs [data-show-list]').setAttribute('aria-current', detailOpen ? 'false' : 'page');
+    get('[data-show-detail]').setAttribute('aria-current', detailOpen ? 'page' : 'false');
+    root.querySelector('.page-tabs [data-show-list]').toggleAttribute('aria-current', !detailOpen);
+    get('[data-show-detail]').toggleAttribute('aria-current', detailOpen);
+    for (const button of root.querySelectorAll('.page-tabs [aria-current]')) button.setAttribute('aria-current','page');
+    if (!row) return;
+    get('[data-detail-id]').textContent = '预约 #' + row.id;
+    get('[data-detail-name]').textContent = row.name;
+    get('[data-detail-status]').innerHTML = statusBadge(row);
+    get('[data-detail-time]').textContent = row.date + ' ' + row.start + ' – ' + row.end;
+    get('[data-detail-task]').textContent = taskLabels[row.task] || '无待处理事项';
+    get('[data-detail-note]').textContent = row.id === 1041 ? '希望安排靠窗的位置。' : '—';
+  }
+
+  // 切换、重置和打开详情会使在途的模拟刷新失效。
+  function refreshList() {
+    const requestState = state;
+    state.loading = true;
+    renderList();
+    window.setTimeout(() => {
+      if (state !== requestState) return;
+      state.loading = false;
+      renderList();
+      window.clearTimeout(toastTimeout);
+      toast.hidden = false;
+      toastTimeout = window.setTimeout(() => { toast.hidden = true; }, 1500);
+    }, 280);
+  }
+
+  // 记录当前查询与页码，切回原视图时恢复。
+  function changeMode(mode) {
+    if (mode === state.mode) return;
+    listPosition[state.mode] = { filters: state.filters, page: state.page };
+    const remembered = listPosition[mode];
+    state = { ...state, mode, filters: remembered?.filters || defaultFilters(mode, state.search), page: remembered?.page || 1, loading: false };
+    fillForm();
+    renderList();
+
+  }
+
+  // 重置筛选回到当前视图默认值。
+  function resetFilters() {
+    state = { ...state, filters: defaultFilters(state.mode, state.search), page: 1, loading: false };
+    fillForm();
+    renderList();
+
+  }
+
+  function setSearchVisible(visible) {
+    searchForm.hidden = !visible;
+    searchToggle.textContent = visible ? '隐藏搜索' : '显示搜索';
+    searchToggle.setAttribute('aria-expanded', String(visible));
+  }
+
+  // 恢复初始视图、页码、展开状态和演示数据。
+  function resetDemo() {
+    setSearchVisible(true);
+    searchInput.value = '';
+    searchError.hidden = true;
+    window.clearTimeout(toastTimeout);
+    toast.hidden = true;
+    state = { mode: 'all', search: null, filters: defaultFilters('all'), page: 1, limit: 10, detailId: null, detailOpen: false, loading: false };
+    listPosition.all = null;
+    listPosition.pending = null;
+    shell.classList.remove('collapsed');
+    collapseButton.setAttribute('aria-expanded','true');
+    collapseButton.setAttribute('aria-label','折叠侧栏');
+    fillForm();
+    renderList();
+    renderView();
+  }
+
+  function showSearchError(message) {
+    searchError.textContent = message;
+    searchError.hidden = !message;
+  }
+
+  // 新搜索清掉视图筛选，空关键词搜索保留已应用的日期和状态。
+  function applyKeywordSearch() {
+    const input = searchInput.value.trim();
+    showSearchError('');
+    if ([...input].length > 50) return showSearchError('请输入 50 字以内的搜索内容');
+    let search = input ? { keyword: input } : null;
+    if (input.startsWith('#')) {
+      const digits = input.slice(1).trim();
+      const bookingId = Number(digits);
+      if (!/^[0-9]+$/.test(digits) || bookingId < 1 || bookingId > 2147483647) {
+        return showSearchError('请输入有效的预约编号，例如 #1042');
+      }
+      search = { bookingId };
+      searchInput.value = '#' + bookingId;
+    } else {
+      searchInput.value = input;
+    }
+    state = { ...state, search, page: 1, loading: false };
+    if (search) {
+      state.mode = 'all';
+      state.filters = defaultFilters('all', search);
+      listPosition.all = null;
+      listPosition.pending = null;
+      fillForm();
+    } else {
+      for (const view of Object.values(listPosition)) if (view) view.page = 1;
+    }
+    renderList();
+  }
+
+  // 下方查询使用已应用关键词，输入框清空时只查筛选条件。
+  function applyFilters() {
+    if (state.search && !searchInput.value.trim()) {
+      state.search = null;
+      for (const view of Object.values(listPosition)) if (view) view.page = 1;
+    }
+    state = { ...state, page: 1, loading: false, filters: {
+      date: form.elements.date.value,
+      status: form.elements.status.value,
+      pending: form.elements.pending.value,
+    }};
+    renderList();
+  }
+
+  form.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || !event.target.matches('input')) return;
+    event.preventDefault();
+    applyFilters();
+  });
+  searchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    applyKeywordSearch();
+  });
+  searchInput.addEventListener('input', () => showSearchError(''));
+  pageJump.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (state.loading) return;
+    state.page = Math.max(1, Number(pageJump.elements.page.value));
+    renderList();
+  });
+  limitPicker.addEventListener('change', () => {
+    state.limit = Number(limitPicker.value);
+    state.page = 1;
+    renderList();
+
+  });
+  root.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.type === 'submit') return;
+    if (button.matches('[data-query]')) return applyFilters();
+    if (button.matches('[data-search-toggle]')) return setSearchVisible(searchForm.hidden);
+    if (button.matches('[data-all-dates],[data-today]')) {
+      form.elements.date.value = button.matches('[data-today]') ? today : '';
+      return;
+    }
+    if (button.matches('[data-mode]')) return changeMode(button.dataset.mode);
+    if (button.matches('[data-clear-filters],[data-empty-reset]')) return resetFilters();
+    if (button.matches('[data-refresh]')) return refreshList();
+    if (button.matches('[data-reset-demo]')) resetDemo();
+    if (button.matches('[data-collapse]')) {
+      const collapsed = shell.classList.toggle('collapsed');
+      collapseButton.setAttribute('aria-expanded', String(!collapsed));
+      collapseButton.setAttribute('aria-label', collapsed ? '展开侧栏' : '折叠侧栏');
+    }
+    if (button.matches('[data-prev],[data-next],[data-go-page]')) {
+      if (button.matches('[data-go-page]')) state.page = Number(button.dataset.goPage);
+      else state.page += button.matches('[data-prev]') ? -1 : 1;
+      renderList();
+    }
+    if (button.matches('[data-booking]')) {
+      state.detailId = Number(button.dataset.booking);
+      state.detailOpen = true;
+      renderView();
+    }
+    if (button.matches('[data-show-list],[data-close-detail],[data-show-detail]')) {
+      state.detailOpen = button.matches('[data-show-detail]');
+      if (button.matches('[data-close-detail]')) state.detailId = null;
+      renderView();
+    }
+
+  });
+
+  get('[data-pending-count]').textContent = allRows.filter((row) => row.task).length;
+  resetDemo();
+
+
+})();
+</script>
+
+</body>
+</html>

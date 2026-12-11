@@ -1,0 +1,17 @@
+<!-- 管理端 H5 入口：提供 Vue 挂载节点并加载启动脚本。 -->
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="若瑶安康堂服务预约管理后台" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/src/assets/brand-favicon.png" />
+    <title>若瑶安康堂管理后台</title>
+  </head>
+  <body>
+    <!-- Vue挂载容器，由main.js创建根组件后替换其内容。 -->
+    <div id="app"></div>
+    <!-- ES模块入口交给Vite处理依赖，不直接在HTML内编写业务。 -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<!-- PC 工作台暂停与恢复接单的已确认交互留档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · PC 接单管理</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { margin: 0; padding: 12px; } .cw-mark { object-fit: cover; }</style>
+</head>
+<body>
+<div id="ry-closure-workbench">
+  <div class="cw-demo"><button type="button" data-reset>重置演示</button></div>
+  <div class="cw-app">
+    <aside class="cw-rail" aria-label="后台导航">
+      <div class="cw-brand"><img class="cw-mark" src="brand-logo.webp" alt=""><div><strong>若瑶安康堂</strong><small>管理后台</small></div></div>
+      <span class="cw-nav cw-nav-active" aria-current="page">工作台</span>
+      <span class="cw-nav">预约管理</span>
+      <span class="cw-nav">账号安全</span>
+    </aside>
+    <div class="cw-desk">
+      <header class="cw-top cw-line"><span aria-current="page">工作台</span><span class="cw-account"><span class="cw-avatar">运</span>值班运营</span></header>
+      <nav class="cw-tabs" aria-label="已打开页面"><span class="cw-tab" aria-current="page">工作台</span></nav>
+      <main class="cw-main">
+        <div class="cw-heading cw-line"><h1>工作台</h1><span class="cw-muted cw-time">12月7日 14:00 · 演示时间</span></div>
+        <section aria-labelledby="cw-online-heading" class="cw-status-card">
+          <div class="cw-line cw-status-header">
+            <div class="cw-line"><h2 id="cw-online-heading">线上接单</h2><span class="cw-state" data-status data-tone="open" aria-live="polite">正常接单</span></div>
+            <button type="button" class="cw-primary" data-manage>接单管理</button>
+          </div>
+          <p class="cw-muted cw-status-note" data-state-note>下一次暂停 15:00 开始</p>
+        </section>
+
+        <section aria-labelledby="cw-today-heading" class="cw-today">
+          <h2 id="cw-today-heading">今日预约</h2>
+          <dl class="cw-totals cw-line">
+            <div><dt>已预约</dt><dd>6</dd></div>
+            <div><dt>服务中</dt><dd>1</dd></div>
+            <div><dt>已完成</dt><dd>3</dd></div>
+            <div><dt>已取消</dt><dd>1</dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="cw-list-heading" class="cw-list-section">
+          <div class="cw-line cw-list-heading"><h2 id="cw-list-heading">暂停记录</h2><span class="cw-muted" data-count>1 条有效记录</span></div>
+          <table class="cw-list" aria-label="当前和待生效的暂停记录">
+            <thead><tr><th scope="col">暂停方式</th><th scope="col">生效时段</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+          <p class="cw-empty cw-muted" data-empty hidden>暂无生效中或待生效的暂停记录</p>
+        </section>
+      </main>
+    </div>
+    <div class="cw-toast" data-toast role="status" aria-live="polite" hidden></div>
+    <div class="cw-overlay" data-overlay hidden>
+      <section class="cw-dialog" role="dialog" aria-modal="true" aria-labelledby="cw-dialog-title">
+        <header class="cw-line cw-dialog-head"><h2 id="cw-dialog-title" data-title>暂停线上接单</h2><button type="button" class="cw-flat cw-close" aria-label="关闭" data-close>×</button></header>
+        <div data-create-body>
+          <fieldset class="cw-options">
+            <legend>暂停方式</legend>
+            <div class="cw-line cw-options-line">
+              <label><input type="radio" name="cw-mode" value="15">15 分钟</label>
+              <label><input type="radio" name="cw-mode" value="30" checked>30 分钟</label>
+              <label><input type="radio" name="cw-mode" value="60">60 分钟</label>
+              <label><input type="radio" name="cw-mode" value="today">今日停止接单</label>
+              <label><input type="radio" name="cw-mode" value="custom">自定义时段</label>
+            </div>
+          </fieldset>
+          <div class="cw-line cw-custom" data-custom hidden>
+            <label for="cw-start">开始时间<input type="datetime-local" id="cw-start" value="2026-12-07T15:00" min="2026-12-07T14:00"></label>
+            <label for="cw-end">结束时间<input type="datetime-local" id="cw-end" value="2026-12-07T15:30" min="2026-12-07T14:01"></label>
+          </div>
+          <div class="cw-summary"><span class="cw-muted" data-preview-label>预计生效时段</span><strong class="cw-time" data-preview></strong></div>
+          <p class="cw-error" data-error role="alert" hidden></p>
+          <p class="cw-effect">与暂停时段重叠的新预约和改约将被拦截。已有预约照常处理。</p>
+        </div>
+        <div data-revoke-body hidden>
+          <div class="cw-summary"><span class="cw-muted" data-revoke-mode></span><strong class="cw-time" data-revoke-time></strong></div>
+          <p class="cw-effect" data-revoke-effect></p>
+        </div>
+        <footer class="cw-line cw-dialog-footer"><button type="button" data-close>返回</button><button type="button" class="cw-primary" data-confirm>确认暂停</button></footer>
+      </section>
+    </div>
+  </div>
+</div>
+<style>
+  #ry-closure-workbench {
+    color-scheme: light dark;
+    --cw-ink: light-dark(#183039, #e7efef);
+    --cw-muted: light-dark(#546d70, #a8bdbf);
+    --cw-paper: light-dark(#f7f5ef, #172528);
+    --cw-card: light-dark(#fffefa, #213135);
+    --cw-soft: light-dark(#e9f1f1, #2b4246);
+    --cw-line: light-dark(#d9e2dc, #3a5253);
+    --cw-brand: light-dark(#14505d, #93cdd1);
+    --cw-on-brand: light-dark(#fffefa, #112b30);
+    --cw-rail: light-dark(#0c2e39, #10272f);
+    --cw-rail-current: light-dark(#245963, #2a545e);
+    --cw-rail-text: light-dark(#d5e6e7, #d5e6e7);
+    --cw-gold: light-dark(#efd9a6, #efd9a6);
+    --cw-warn-bg: light-dark(#f7eedc, #3a3325);
+    --cw-warn: light-dark(#77501d, #f0d097);
+    --cw-ok-bg: light-dark(#e8f3eb, #26443a);
+    --cw-ok: light-dark(#235d43, #ade3bd);
+    --cw-error: light-dark(#9b332d, #f3a8a5);
+    --cw-mask: light-dark(rgb(12 46 57 / .38), rgb(5 15 18 / .66));
+    --cw-shadow: light-dark(rgb(10 37 43 / .19), rgb(0 0 0 / .36));
+    font: 14px/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: var(--cw-ink);
+  }
+  #ry-closure-workbench * { box-sizing: border-box; }
+  #ry-closure-workbench [hidden] { display: none !important; }
+  #ry-closure-workbench :is(h1, h2, p, dl, dd) { margin: 0; }
+  #ry-closure-workbench h1 { font-size: 23px; line-height: 1.3; }
+  #ry-closure-workbench h2 { font-size: 16px; line-height: 1.4; }
+  #ry-closure-workbench button,
+  #ry-closure-workbench input[type="datetime-local"] { border: 1px solid var(--cw-line); border-radius: 5px; background: var(--cw-card); font: inherit; color: inherit; }
+  #ry-closure-workbench button { min-height: 32px; padding: 4px 11px; }
+  #ry-closure-workbench button:hover:not(:disabled) { background: var(--cw-soft); border-color: var(--cw-brand); }
+  #ry-closure-workbench button:disabled { opacity: .48; }
+  #ry-closure-workbench button.cw-primary,
+  #ry-closure-workbench button.cw-primary:hover:not(:disabled) { background: var(--cw-brand); color: var(--cw-on-brand); border-color: var(--cw-brand); }
+  #ry-closure-workbench .cw-muted { color: var(--cw-muted); }
+  #ry-closure-workbench .cw-time { font-variant-numeric: tabular-nums; }
+  #ry-closure-workbench .cw-demo { margin-bottom: 10px; }
+  #ry-closure-workbench .cw-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #ry-closure-workbench .cw-app { position: relative; display: flex; min-height: 582px; border: 1px solid var(--cw-line); border-radius: 8px; background: var(--cw-paper); overflow: clip; }
+  #ry-closure-workbench .cw-rail { display: flex; flex: 0 0 166px; flex-direction: column; gap: 4px; padding: 12px 8px; background: var(--cw-rail); color: var(--cw-rail-text); }
+  #ry-closure-workbench .cw-brand { display: flex; align-items: center; gap: 8px; margin: 0 4px 12px; white-space: nowrap; }
+  #ry-closure-workbench .cw-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--cw-gold); border: 1px solid var(--cw-gold); }
+  #ry-closure-workbench .cw-brand small { display: block; font-size: 12px; }
+  #ry-closure-workbench .cw-nav { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 5px 10px; border-radius: 6px; }
+  #ry-closure-workbench .cw-nav-active { background: var(--cw-rail-current); }
+  #ry-closure-workbench .cw-desk { flex: 1; min-width: 0; }
+  #ry-closure-workbench .cw-top { justify-content: space-between; min-height: 42px; padding: 5px 13px; border-bottom: 1px solid var(--cw-line); background: var(--cw-card); font-size: 13px; }
+  #ry-closure-workbench .cw-account { display: flex; align-items: center; gap: 8px; color: var(--cw-muted); }
+  #ry-closure-workbench .cw-avatar { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--cw-soft); color: var(--cw-brand); }
+  #ry-closure-workbench .cw-tabs { padding: 5px 12px; background: var(--cw-card); border-bottom: 1px solid var(--cw-line); }
+  #ry-closure-workbench .cw-tab { display: inline-flex; align-items: center; gap: 5px; min-height: 27px; padding: 3px 8px; border-radius: 4px; background: var(--cw-brand); color: var(--cw-on-brand); font-size: 13px; }
+  #ry-closure-workbench .cw-tab::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+  #ry-closure-workbench .cw-main { padding: 17px 19px 21px; }
+  #ry-closure-workbench .cw-heading { justify-content: space-between; margin-bottom: 13px; }
+  #ry-closure-workbench .cw-heading .cw-muted { font-size: 13px; }
+  #ry-closure-workbench .cw-status-card { padding: 11px 13px; border: 1px solid var(--cw-line); border-radius: 6px; background: var(--cw-card); }
+  #ry-closure-workbench .cw-status-header { justify-content: space-between; }
+  #ry-closure-workbench .cw-status-note { margin-top: 4px; font-size: 13px; }
+  #ry-closure-workbench .cw-state, #ry-closure-workbench .cw-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px; border-radius: 4px; background: var(--cw-ok-bg); color: var(--cw-ok); font-size: 12px; white-space: nowrap; }
+  #ry-closure-workbench .cw-state::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
+  #ry-closure-workbench .cw-state[data-tone="paused"], #ry-closure-workbench .cw-tag[data-tone="paused"] { background: var(--cw-warn-bg); color: var(--cw-warn); }
+  #ry-closure-workbench .cw-tag[data-tone="pending"] { background: var(--cw-soft); color: var(--cw-brand); }
+  #ry-closure-workbench .cw-today { margin-top: 15px; }
+  #ry-closure-workbench .cw-totals { margin-top: 4px; gap: 0; border-bottom: 1px solid var(--cw-line); }
+  #ry-closure-workbench .cw-totals div { display: flex; flex: 1; flex-direction: column-reverse; padding: 8px 0; }
+  #ry-closure-workbench .cw-totals dt { font-size: 13px; color: var(--cw-muted); }
+  #ry-closure-workbench .cw-totals dd { font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #ry-closure-workbench .cw-list-section { margin-top: 16px; }
+  #ry-closure-workbench .cw-list-heading { justify-content: space-between; margin-bottom: 7px; }
+  #ry-closure-workbench .cw-list-heading .cw-muted { font-size: 13px; }
+  #ry-closure-workbench .cw-list { width: 100%; border-collapse: collapse; background: var(--cw-card); text-align: start; }
+  #ry-closure-workbench .cw-list :is(th, td) { padding: 6px 9px; border-bottom: 1px solid var(--cw-line); text-align: start; }
+  #ry-closure-workbench .cw-list th { background: var(--cw-soft); white-space: nowrap; }
+  #ry-closure-workbench .cw-list :is(th, td):last-child { text-align: end; }
+  #ry-closure-workbench .cw-flat { background: transparent; color: var(--cw-brand); border-color: transparent; }
+  #ry-closure-workbench .cw-list .cw-flat { min-height: 25px; padding: 2px 5px; white-space: nowrap; }
+  #ry-closure-workbench .cw-empty { padding: 20px 12px; text-align: center; }
+  #ry-closure-workbench .cw-overlay { position: absolute; z-index: 3; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding: 52px 12px 16px; background: var(--cw-mask); }
+  #ry-closure-workbench .cw-dialog { width: min(100%, 484px); padding: 16px; border: 1px solid var(--cw-line); border-radius: 8px; background: var(--cw-card); box-shadow: 0 12px 36px var(--cw-shadow); }
+  #ry-closure-workbench .cw-dialog-head { justify-content: space-between; margin-bottom: 12px; }
+  #ry-closure-workbench .cw-dialog-head h2 { font-size: 18px; }
+  #ry-closure-workbench .cw-close { width: 32px; padding: 2px 5px; font-size: 18px; }
+  #ry-closure-workbench .cw-options { margin: 0 0 10px; padding: 0; border: 0; }
+  #ry-closure-workbench .cw-options legend { margin-bottom: 6px; padding: 0; }
+  #ry-closure-workbench .cw-options-line { gap: 6px; }
+  #ry-closure-workbench .cw-options-line label { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 7px; gap: 4px; border: 1px solid var(--cw-line); border-radius: 5px; white-space: nowrap; font-size: 13px; }
+  #ry-closure-workbench .cw-options-line input { margin: 0; accent-color: var(--cw-brand); }
+  #ry-closure-workbench .cw-options-line label:has(input:checked) { border-color: var(--cw-brand); background: var(--cw-soft); color: var(--cw-brand); }
+  #ry-closure-workbench .cw-custom { align-items: stretch; margin-bottom: 10px; }
+  #ry-closure-workbench .cw-custom label { min-width: 0; font-size: 13px; }
+  #ry-closure-workbench .cw-custom input { display: block; width: 100%; min-height: 34px; margin-top: 4px; padding: 3px 6px; }
+  #ry-closure-workbench .cw-summary { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 5px; background: var(--cw-soft); }
+  #ry-closure-workbench .cw-summary .cw-muted { font-size: 12px; }
+  #ry-closure-workbench .cw-effect { margin-top: 9px; padding: 7px 9px; border-radius: 5px; background: var(--cw-warn-bg); color: var(--cw-warn); }
+  #ry-closure-workbench .cw-error { margin-top: 7px; color: var(--cw-error); }
+  #ry-closure-workbench .cw-dialog-footer { justify-content: flex-end; margin-top: 12px; }
+  #ry-closure-workbench .cw-toast { position: absolute; z-index: 2; top: 11px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 20px); padding: 7px 12px; border: 1px solid var(--cw-line); border-radius: 5px; background: var(--cw-ok-bg); color: var(--cw-ok); text-align: center; pointer-events: none; }
+  @media (max-width: 730px) {
+    #ry-closure-workbench .cw-rail { flex-basis: 141px; }
+    #ry-closure-workbench .cw-main { padding-inline: 13px; }
+  }
+  @media (max-width: 560px) {
+    #ry-closure-workbench .cw-app { flex-direction: column; min-height: 592px; }
+    #ry-closure-workbench .cw-rail { flex: 0 0 auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+    #ry-closure-workbench .cw-brand { margin: 0 5px 0 0; }
+    #ry-closure-workbench .cw-rail .cw-nav:not(.cw-nav-active) { display: none; }
+    #ry-closure-workbench .cw-list :is(th, td) { padding-inline: 4px; }
+    #ry-closure-workbench .cw-account { gap: 4px; }
+    #ry-closure-workbench .cw-overlay { padding-top: 66px; }
+  }
+  @media (pointer: coarse) {
+    #ry-closure-workbench button, #ry-closure-workbench .cw-list .cw-flat,
+    #ry-closure-workbench .cw-options-line label { min-height: 44px; }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ry-closure-workbench');
+  const get = (selector) => root.querySelector(selector);
+  const now = Date.parse('2026-12-07T14:00:00+08:00');
+  const todayEnd = Date.parse('2026-12-08T00:00:00+08:00');
+  const labels = { '15': '暂停 15 分钟', '30': '暂停 30 分钟', '60': '暂停 60 分钟', today: '今日停止接单', custom: '自定义时段' };
+  const initial = () => [{ id: 1, mode: 'custom', start: Date.parse('2026-12-07T15:00:00+08:00'), end: Date.parse('2026-12-07T15:30:00+08:00') }];
+  let entries = initial();
+  let dialogMode = '';
+  let pendingId = null;
+  let returnFocus = null;
+  let toastTimer;
+  const overlay = get('[data-overlay]');
+  const dialog = get('.cw-dialog');
+  const confirm = get('[data-confirm]');
+  const toast = get('[data-toast]');
+  const startInput = get('#cw-start');
+  const endInput = get('#cw-end');
+
+  function timeParts(value) {
+    const local = new Date(value + 8 * 3600000).toISOString();
+    return { date: Number(local.slice(5, 7)) + '月' + Number(local.slice(8, 10)) + '日', time: local.slice(11, 16) };
+  }
+
+  function intervalText(start, end) {
+    const from = timeParts(start);
+    const to = timeParts(end);
+    return from.date + ' ' + from.time + ' – ' + (from.date === to.date ? '' : to.date + ' ') + to.time;
+  }
+
+  function sorted(rows) {
+    return [...rows].sort((a, b) => a.start - b.start || a.id - b.id);
+  }
+
+  function activeUntil(rows) {
+    let end = now;
+    for (const row of sorted(rows)) {
+      if (row.start > end) break;
+      end = Math.max(end, row.end);
+    }
+    return end;
+  }
+
+  function rowMarkup(row) {
+    const active = row.start <= now;
+    return '<tr data-row="' + row.id + '">' +
+      '<td>' + labels[row.mode] + '</td><td class="cw-time">' + intervalText(row.start, row.end) + '</td>' +
+      '<td><span class="cw-tag" data-tone="' + (active ? 'paused' : 'pending') + '">' + (active ? '生效中' : '待生效') + '</span></td>' +
+      '<td><button type="button" class="cw-flat" aria-label="撤销 ' + intervalText(row.start, row.end) +
+      ' 的暂停" data-revoke="' + row.id + '">撤销</button></td></tr>';
+  }
+
+  function render() {
+    const end = activeUntil(entries);
+    const paused = end > now;
+    const status = get('[data-status]');
+    status.dataset.tone = paused ? 'paused' : 'open';
+    status.textContent = paused ? '暂停接单' : '正常接单';
+    const next = sorted(entries).find((row) => row.start > now);
+    const local = timeParts(paused ? end : (next?.start ?? now));
+    const time = (local.date === timeParts(now).date ? '' : local.date + ' ') + local.time;
+    const withinHours = local.time >= '07:30' && local.time < '21:30';
+    get('[data-state-note]').textContent = paused
+      ? '预计 ' + time + (withinHours ? ' 恢复接单' : ' 暂停结束')
+      : next ? '下一次暂停 ' + time + ' 开始' : '暂无计划暂停';
+    get('[data-count]').textContent = entries.length + ' 条有效记录';
+    get('[data-rows]').innerHTML = sorted(entries).map(rowMarkup).join('');
+    get('[data-empty]').hidden = entries.length > 0;
+  }
+
+  function draftInterval() {
+    const mode = get('input[name="cw-mode"]:checked').value;
+    if (mode === 'today') return { mode, start: now, end: todayEnd };
+    if (mode === 'custom') {
+      return {
+        mode,
+        start: Date.parse(startInput.value + '+08:00'),
+        end: Date.parse(endInput.value + '+08:00'),
+      };
+    }
+    return { mode, start: now, end: now + Number(mode) * 60000 };
+  }
+
+  function updateDraft() {
+    const draft = draftInterval();
+    const custom = draft.mode === 'custom';
+    get('[data-custom]').hidden = !custom;
+    get('[data-preview-label]').textContent = custom ? '生效时段' : '预计生效时段';
+    const valid = Number.isFinite(draft.start) && draft.start >= now && draft.end > draft.start;
+    get('[data-preview]').textContent = valid ? intervalText(draft.start, draft.end) : '请选择有效的开始和结束时间';
+    const error = get('[data-error]');
+    error.hidden = valid;
+    error.textContent = valid ? '' : '开始时间须为当前时间或之后，结束时间须晚于开始时间。';
+    confirm.disabled = !valid;
+    return valid ? draft : null;
+  }
+
+  function openDialog(kind, trigger, id = null) {
+    if (dialogMode) return;
+    dialogMode = kind;
+    returnFocus = trigger;
+    pendingId = id;
+    const create = kind === 'create';
+    get('[data-title]').textContent = create ? '暂停线上接单' : '撤销这条暂停？';
+    confirm.textContent = create ? '确认暂停' : '确认撤销';
+    confirm.disabled = false;
+    get('[data-create-body]').hidden = !create;
+    get('[data-revoke-body]').hidden = create;
+    if (create) {
+      get('input[name="cw-mode"][value="30"]').checked = true;
+      startInput.value = '2026-12-07T15:00';
+      endInput.value = '2026-12-07T15:30';
+      updateDraft();
+    } else {
+      const row = entries.find((entry) => entry.id === id);
+      get('[data-revoke-mode]').textContent = labels[row.mode];
+      get('[data-revoke-time]').textContent = intervalText(row.start, row.end);
+      const otherActive = activeUntil(entries.filter((entry) => entry.id !== id)) > now;
+      get('[data-revoke-effect]').textContent = otherActive
+        ? '还有其他暂停正在生效。撤销这条后，线上接单仍处于暂停。'
+        : row.start <= now ? '撤销后，当前恢复线上接单。其他计划暂停照常生效。'
+        : '撤销后，该时段将按门店原有的营业和预约规则接单。';
+    }
+    toast.hidden = true;
+    overlay.hidden = false;
+    get('.cw-desk').inert = true;
+    get('.cw-rail').inert = true;
+    get('.cw-close').focus({ preventScroll: true });
+  }
+
+  function closeDialog(restoreFocus) {
+    if (!dialogMode) return;
+    overlay.hidden = true;
+    get('.cw-desk').inert = false;
+    get('.cw-rail').inert = false;
+    dialogMode = '';
+    pendingId = null;
+    if (restoreFocus) returnFocus?.focus({ preventScroll: true });
+    returnFocus = null;
+  }
+
+  function feedback(message) {
+    window.clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.hidden = false;
+    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2600);
+  }
+
+  function applyDialog() {
+    let message;
+    if (dialogMode === 'create') {
+      const draft = updateDraft();
+      if (!draft) return;
+      const id = Math.max(0, ...entries.map((row) => row.id)) + 1;
+      entries = [...entries, { id, ...draft }];
+      message = draft.start > now ? '已添加计划暂停' : '暂停已设置';
+    } else if (dialogMode === 'revoke') {
+      const wasPaused = activeUntil(entries) > now;
+      entries = entries.filter((row) => row.id !== pendingId);
+      const stillPaused = activeUntil(entries) > now;
+      message = stillPaused ? '已撤销这条暂停，当前仍暂停接单'
+        : wasPaused ? '已撤销暂停，已恢复接单' : '已撤销计划暂停';
+    } else return;
+    closeDialog(false);
+    render();
+    feedback(message);
+    get('[data-manage]').focus({ preventScroll: true });
+  }
+
+  root.addEventListener('change', (event) => {
+    if (dialogMode === 'create' &&
+      (event.target.name === 'cw-mode' || event.target === startInput || event.target === endInput)) updateDraft();
+  });
+  for (const input of [startInput, endInput]) input.addEventListener('input', updateDraft);
+  root.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled) return;
+    if (button.matches('[data-reset]')) {
+      closeDialog(false);
+      window.clearTimeout(toastTimer);
+      toast.hidden = true;
+      entries = initial();
+      render();
+    } else if (button.matches('[data-manage]')) {
+      openDialog('create', button);
+    } else if (button.matches('[data-revoke]')) {
+      openDialog('revoke', button, Number(button.dataset.revoke));
+    } else if (button.matches('[data-close]')) {
+      closeDialog(true);
+    } else if (button === confirm) {
+      applyDialog();
+    }
+  });
+  root.addEventListener('keydown', (event) => {
+    if (!dialogMode) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeDialog(true);
+    }
+    if (event.key !== 'Tab' || !dialog.contains(document.activeElement)) return;
+    const controls = [...dialog.querySelectorAll('button:not(:disabled), input')].filter((control) => !control.closest('[hidden]'));
+    if (event.shiftKey && document.activeElement === controls[0]) {
+      event.preventDefault();
+      controls.at(-1).focus();
+    } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
+      event.preventDefault();
+      controls[0].focus();
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

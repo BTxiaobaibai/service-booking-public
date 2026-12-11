@@ -1,0 +1,157 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#264751",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#264751",
+        "backgroundColorTop": "#264751",
+        "backgroundColorBottom": "#f7f5ef",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/services/index",
+      "style": {
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#faf8f2",
+        "backgroundColor": "#faf8f2",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/services/detail",
+      "style": {
+        "navigationBarTitleText": "项目详情"
+      }
+    },
+    {
+      "path": "pages/booking/confirm",
+      "style": {
+        "navigationBarTitleText": "确认预约",
+        "navigationBarBackgroundColor": "#faf8f2"
+      }
+    },
+    {
+      "path": "pages/booking/detail",
+      "style": {
+        "navigationBarTitleText": "预约详情",
+        "navigationBarBackgroundColor": "#faf8f2"
+      }
+    },
+    {
+      "path": "pages/staff/workbench",
+      "style": {
+        "navigationBarTitleText": "运营工作台",
+        "navigationBarBackgroundColor": "#faf8f2",
+        "backgroundColor": "#faf8f2",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/staff/restrictions",
+      "style": {
+        "navigationBarTitleText": "提前解除限制",
+        "navigationBarBackgroundColor": "#faf8f2",
+        "backgroundColor": "#faf8f2"
+      }
+    },
+    {
+      "path": "pages/staff/booking",
+      "style": {
+        "navigationBarTitleText": "预约详情",
+        "navigationBarBackgroundColor": "#faf8f2",
+        "backgroundColor": "#faf8f2"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationBarBackgroundColor": "#f7f5ef"
+      }
+    },
+    {
+      "path": "pages/profile/settings",
+      "style": {
+        "navigationBarTitleText": "个人资料",
+        "navigationBarBackgroundColor": "#f7f5ef"
+      }
+    },
+    {
+      "path": "pages/profile/privacy",
+      "style": {
+        "navigationBarTitleText": "账号与隐私",
+        "navigationBarBackgroundColor": "#faf8f2",
+        "backgroundColor": "#faf8f2"
+      }
+    },
+    {
+      "path": "pages/profile/account-closure",
+      "style": {
+        "navigationBarTitleText": "注销账号",
+        "navigationBarBackgroundColor": "#faf8f2",
+        "backgroundColor": "#faf8f2",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/profile/appointments",
+      "style": {
+        "navigationBarTitleText": "我的预约",
+        "navigationBarBackgroundColor": "#faf8f2",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/store/index",
+      "style": {
+        "navigationBarTitleText": "门店详情",
+        "navigationBarBackgroundColor": "#faf8f2",
+        "backgroundColor": "#faf8f2"
+      }
+    },
+    {
+      "path": "pages/legal/index",
+      "style": {
+        "navigationBarTitleText": "账号与隐私"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f7f5ef"
+  },
+  "tabBar": {
+    // #ifdef MP-WEIXIN
+    "custom": true,
+    // #endif
+    "color": "#64777a",
+    "selectedColor": "#14505d",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/services/index",
+        "text": "服务项目",
+        "iconPath": "static/tabbar/services.png",
+        "selectedIconPath": "static/tabbar/services-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/profile.png",
+        "selectedIconPath": "static/tabbar/profile-active.png"
+      }
+    ]
+  }
+}

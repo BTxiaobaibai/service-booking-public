@@ -1,0 +1,10 @@
+# 测试 ECS 的一次性维护任务，实例名选择数据库备份、证书归档或数据清理。
+[Unit]
+Description=Service Booking test maintenance (%i)
+After=mysql.service
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -B /usr/local/libexec/service-booking/maintenance.py %i
+TimeoutStartSec=16min

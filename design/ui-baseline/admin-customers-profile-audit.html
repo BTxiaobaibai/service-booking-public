@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<!-- PC 顾客档案、本人资料与操作日志的已确认交互留档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · 顾客档案、个人资料与操作日志</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { margin: 0; padding: 12px; }</style>
+</head>
+<body>
+<div id="ry-admin-closeout">
+  <div class="demo-bar"><button type="button" class="ctl" data-action="reset-demo"><i data-lucide="rotate-ccw" aria-hidden="true"></i>重置演示</button></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="后台导航">
+      <div class="brand"><img src="../../apps/admin/src/assets/brand-logo.png" alt="" width="44" height="44"><span><strong>若瑶安康堂</strong><small>管理后台</small></span></div>
+      <nav class="side-nav">
+        <span class="nav-item"><i data-lucide="layout-dashboard" aria-hidden="true"></i>工作台</span>
+        <span class="nav-item"><i data-lucide="notebook-tabs" aria-hidden="true"></i>预约管理</span>
+        <span class="nav-item"><i data-lucide="store" aria-hidden="true"></i>门店管理</span>
+        <span class="nav-item"><i data-lucide="layers" aria-hidden="true"></i>服务项目</span>
+        <span class="nav-item"><i data-lucide="users-round" aria-hidden="true"></i>账号管理</span>
+        <button type="button" class="nav-item" data-sidenav="customers" data-page="customers"><i data-lucide="contact-round" aria-hidden="true"></i>顾客档案</button>
+        <button type="button" class="nav-item" data-sidenav="logs" data-page="logs"><i data-lucide="clipboard-list" aria-hidden="true"></i>操作日志</button>
+        <span class="nav-item"><i data-lucide="shield-check" aria-hidden="true"></i>账号安全</span>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <nav class="crumbs" aria-label="当前位置"><span>工作台</span><span aria-hidden="true">/</span><strong data-current-page>顾客档案</strong></nav>
+        <details class="user-menu">
+          <summary class="user-trigger"><span class="avatar small" data-avatar aria-hidden="true">门</span><span data-user-name>门店管理</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <div class="user-dropdown"><button type="button" data-page="profile">个人资料</button></div>
+        </details>
+      </header>
+      <nav class="work-tabs" aria-label="后台页面">
+        <span>工作台</span>
+        <button type="button" data-worktab="customers" data-page="customers">顾客档案</button>
+        <button type="button" data-worktab="profile" data-page="profile">个人资料</button>
+        <button type="button" data-worktab="logs" data-page="logs">操作日志</button>
+      </nav>
+
+      <main class="main-content">
+        <section data-view="customers" aria-label="顾客档案">
+          <div data-customers-list>
+            <h1>顾客档案</h1>
+            <div class="filters">
+              <label class="field search-field"><span>顾客搜索</span><input type="search" data-customer-query maxlength="50" placeholder="昵称或 #顾客编号" autocomplete="off"></label>
+              <div class="actions"><button type="button" class="ctl primary" data-action="search-customers">搜索</button><button type="button" class="ctl" data-action="clear-customers">重置</button></div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table customer-table">
+                <thead><tr><th scope="col">顾客编号</th><th scope="col">微信昵称</th><th scope="col">预约联系电话</th><th scope="col" class="align-right">操作</th></tr></thead>
+                <tbody data-customer-rows></tbody>
+              </table>
+            </div>
+            <div class="pager" data-customer-total aria-live="polite"></div>
+          </div>
+
+          <div data-customer-detail hidden>
+            <div class="heading-row">
+              <button type="button" class="text-link" data-action="customer-back"><i data-lucide="chevron-left" aria-hidden="true"></i>返回列表</button>
+              <h1>顾客详情</h1>
+            </div>
+            <dl class="customer-meta">
+              <div><dt>微信昵称</dt><dd data-detail-name></dd></div>
+              <div><dt>顾客编号</dt><dd class="numbers" data-detail-id></dd></div>
+              <div><dt>预约联系电话</dt><dd data-detail-phone></dd></div>
+            </dl>
+            <div class="detail-tabs" role="group" aria-label="顾客详情内容">
+              <button type="button" data-detail-tab="bookings" aria-pressed="true">预约历史</button>
+              <button type="button" data-detail-tab="restrictions" aria-pressed="false">限制记录</button>
+            </div>
+            <div data-history="bookings">
+              <div class="history-tools"><label class="inline-field">预约结果
+                <select data-booking-filter><option value="all">全部</option><option value="done">已完成</option><option value="cancelled">正常取消</option><option value="late">临期取消</option><option value="missed">爽约</option></select>
+              </label></div>
+              <div class="table-scroll">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">预约编号</th><th scope="col">服务项目</th><th scope="col">到店时间</th><th scope="col">结果</th><th scope="col" class="align-right">操作</th></tr></thead>
+                  <tbody data-booking-rows></tbody>
+                </table>
+              </div>
+              <div class="pager" data-booking-total aria-live="polite"></div>
+            </div>
+            <div data-history="restrictions" hidden>
+              <div class="table-scroll">
+                <table class="data-table restriction-table">
+                  <thead><tr><th scope="col">触发原因</th><th scope="col">生效时间</th><th scope="col">原到期时间</th><th scope="col">当前状态</th></tr></thead>
+                  <tbody data-restriction-rows></tbody>
+                </table>
+              </div>
+              <div class="pager" data-restriction-total aria-live="polite"></div>
+            </div>
+          </div>
+          <div data-booking-view hidden>
+            <div class="heading-row">
+              <button type="button" class="text-link" data-action="booking-back">‹ 返回顾客档案</button>
+              <h1>预约详情</h1>
+            </div>
+            <dl class="customer-meta">
+              <div><dt>预约编号</dt><dd data-view-booking-id></dd></div>
+              <div><dt>服务项目</dt><dd data-view-booking-name></dd></div>
+              <div><dt>到店时间</dt><dd data-view-booking-time></dd></div>
+              <div><dt>预约状态</dt><dd data-view-booking-status></dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section data-view="profile" aria-label="个人资料" hidden>
+          <h1>个人资料</h1>
+          <dl class="profile-list">
+            <div><dt>头像</dt><dd><span class="avatar large" data-avatar aria-label="本人头像">门</span></dd><button type="button" class="ctl" data-action="edit-avatar">更换头像</button></div>
+            <div><dt>显示名称</dt><dd data-saved-name>门店管理</dd><button type="button" class="ctl" data-action="edit-name">修改</button></div>
+            <div><dt>登录账号</dt><dd>ruoyao</dd></div>
+            <div><dt>账号角色</dt><dd><span class="tag brand-tone">管理员</span></dd></div>
+          </dl>
+        </section>
+
+        <section data-view="logs" aria-label="操作日志" hidden>
+          <h1>操作日志</h1>
+          <div class="filters">
+            <label class="field"><span>日期</span><input type="date" data-log-date></label>
+            <label class="field narrow"><span>事件类型</span><select data-log-type><option value="all">全部</option><option value="login">登录</option><option value="account">账号与权限</option><option value="booking">预约与接单</option></select></label>
+            <label class="field narrow"><span>结果</span><select data-log-result><option value="all">全部</option><option value="success">成功</option><option value="denied">未通过</option><option value="throttled">已限流</option></select></label>
+            <div class="actions"><button type="button" class="ctl primary" data-action="search-logs">查询</button><button type="button" class="ctl" data-action="clear-logs">重置</button></div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table audit-table">
+              <thead><tr><th scope="col">时间（北京时间）</th><th scope="col">操作</th><th scope="col">操作人</th><th scope="col">操作对象</th><th scope="col">结果</th></tr></thead>
+              <tbody data-log-rows></tbody>
+            </table>
+          </div>
+          <nav class="pager" aria-label="操作日志分页">
+            <span data-log-total aria-live="polite"></span>
+            <select data-log-size aria-label="每页条数"><option value="5">5 条/页</option><option value="10" selected>10 条/页</option><option value="20">20 条/页</option></select>
+            <button type="button" class="ctl square" data-action="log-prev" aria-label="上一页">‹</button>
+            <span class="page-number" aria-current="page" data-log-page>1</span>
+            <button type="button" class="ctl square" data-action="log-next" aria-label="下一页">›</button>
+          </nav>
+        </section>
+      </main>
+    </div>
+    <div class="toast" role="status" data-toast hidden><i data-lucide="circle-check" aria-hidden="true"></i><span data-toast-text></span></div>
+  </div>
+
+  <dialog class="modal" data-modal aria-labelledby="ry-closeout-modal-title">
+    <header class="modal-head"><h2 id="ry-closeout-modal-title"></h2><button type="button" class="close-button" data-action="close-modal" aria-label="关闭弹框">×</button></header>
+    <div class="modal-body">
+      <div data-modal-panel="name" hidden>
+        <label class="field"><span>显示名称</span><input type="text" data-name-input maxlength="50" placeholder="请输入显示名称" autocomplete="off"></label>
+      </div>
+      <div data-modal-panel="avatar" hidden>
+        <div class="avatar-picker">
+          <span class="avatar large" data-avatar-draft aria-label="头像预览"></span>
+          <div><button type="button" class="ctl" data-action="choose-avatar">选择图片</button><p class="field-note">JPG、PNG、WebP，最大 5 MB</p></div>
+        </div>
+        <input type="file" data-avatar-input accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <p class="field-error" data-modal-error role="alert" hidden></p>
+    </div>
+    <footer class="modal-foot">
+      <button type="button" class="ctl" data-action="close-modal" data-modal-close>取消</button>
+      <button type="button" class="ctl primary" data-action="save-profile" data-modal-save>保存</button>
+    </footer>
+  </dialog>
+</div>
+
+<style>
+  #ry-admin-closeout {
+    color-scheme: light dark;
+    --paper: light-dark(#f7f5ef, #162628);
+    --panel: light-dark(#fffefa, #1b2d30);
+    --field-fill: light-dark(#fff, #20353a);
+    --text: light-dark(#243c43, #edf3ef);
+    --heading: light-dark(#0c303b, #f4f6ef);
+    --muted: light-dark(#556b6e, #b2c4c5);
+    --line: light-dark(#e1e8e4, #3b5558);
+    --input-line: light-dark(#d1dcda, #587172);
+    --sidebar: light-dark(#0c2d39, #0b232b);
+    --sidebar-text: #e2eceb;
+    --sidebar-active: light-dark(#245664, #28606a);
+    --primary: light-dark(#14505d, #266a79);
+    --primary-hover: light-dark(#1d6472, #2c7889);
+    --link: light-dark(#14505d, #b1dde1);
+    --soft: light-dark(#eaf1f1, #294447);
+    --head: light-dark(#eff3f0, #24393b);
+    --green: light-dark(#2c6350, #a5dbbd);
+    --green-bg: light-dark(#eaf4ed, #25423a);
+    --amber: light-dark(#805017, #efc988);
+    --amber-bg: light-dark(#fbf1df, #4b3c29);
+    --red: light-dark(#9e3c33, #ffb2a8);
+    --red-bg: light-dark(#fdf2ed, #48332e);
+    color: var(--text);
+    font: 14px/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  #ry-admin-closeout *, #ry-admin-closeout *::before, #ry-admin-closeout *::after { box-sizing: border-box; }
+  #ry-admin-closeout [hidden] { display: none !important; }
+  #ry-admin-closeout h1, #ry-admin-closeout h2, #ry-admin-closeout p, #ry-admin-closeout dl, #ry-admin-closeout dd { margin: 0; }
+  #ry-admin-closeout h1 { color: var(--heading); font-size: 24px; line-height: 1.35; font-weight: 650; }
+  #ry-admin-closeout h2 { color: var(--heading); font-size: 19px; line-height: 1.35; font-weight: 650; }
+  #ry-admin-closeout button, #ry-admin-closeout select, #ry-admin-closeout input { font: inherit; }
+  #ry-admin-closeout button, #ry-admin-closeout summary, #ry-admin-closeout select { cursor: var(--cursor-interaction, pointer); }
+  #ry-admin-closeout button:disabled { cursor: default; opacity: .45; }
+  #ry-admin-closeout :is(button, summary):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  #ry-admin-closeout :is(svg, i[data-lucide]) { width: 16px; height: 16px; flex: none; }
+  #ry-admin-closeout i[data-lucide] { display: inline-grid; place-items: center; font-style: normal; line-height: 1; }
+  #ry-admin-closeout i[data-lucide="rotate-ccw"]::before { content: '↺'; }
+  #ry-admin-closeout i[data-lucide="layout-dashboard"]::before { content: '▦'; }
+  #ry-admin-closeout i[data-lucide="notebook-tabs"]::before { content: '▤'; }
+  #ry-admin-closeout i[data-lucide="store"]::before { content: '▣'; }
+  #ry-admin-closeout i[data-lucide="layers"]::before { content: '▥'; }
+  #ry-admin-closeout i[data-lucide="users-round"]::before { content: '♧'; }
+  #ry-admin-closeout i[data-lucide="contact-round"]::before { content: '♙'; }
+  #ry-admin-closeout i[data-lucide="clipboard-list"]::before { content: '☷'; }
+  #ry-admin-closeout i[data-lucide="shield-check"]::before { content: '◇'; }
+  #ry-admin-closeout i[data-lucide="chevron-down"]::before { content: '⌄'; }
+  #ry-admin-closeout i[data-lucide="chevron-left"]::before { content: '‹'; }
+  #ry-admin-closeout i[data-lucide="circle-check"]::before { content: '✓'; }
+  #ry-admin-closeout .demo-bar { padding-bottom: 9px; }
+  #ry-admin-closeout .app-shell { position: relative; display: flex; min-height: 570px; background: var(--paper); }
+  #ry-admin-closeout .sidebar { background: var(--sidebar); color: var(--sidebar-text); flex: 0 0 178px; min-width: 0; }
+  #ry-admin-closeout .brand { display: flex; gap: 9px; align-items: center; min-height: 74px; padding: 10px 12px; border-bottom: 1px solid #2a4751; white-space: nowrap; }
+  #ry-admin-closeout .brand img { display: block; flex: none; object-fit: contain; }
+  #ry-admin-closeout .brand strong, #ry-admin-closeout .brand small { display: block; }
+  #ry-admin-closeout .brand strong { font-size: 16px; color: #fffaf0; }
+  #ry-admin-closeout .brand small { font-size: 12px; color: #bdcccf; }
+  #ry-admin-closeout .side-nav { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; }
+  #ry-admin-closeout .nav-item { display: flex; gap: 9px; align-items: center; min-height: 40px; padding: 0 10px; white-space: nowrap; text-align: left; border: 0; border-radius: 5px; background: transparent; color: inherit; }
+  #ry-admin-closeout button.nav-item:hover, #ry-admin-closeout .nav-item[aria-current="page"] { background: var(--sidebar-active); color: #fff; }
+  #ry-admin-closeout .workspace { flex: 1; min-width: 0; }
+  #ry-admin-closeout .topbar, #ry-admin-closeout .work-tabs { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  #ry-admin-closeout .topbar { min-height: 46px; justify-content: space-between; position: relative; z-index: 2; }
+  #ry-admin-closeout .crumbs, #ry-admin-closeout .user-trigger { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  #ry-admin-closeout .crumbs { color: var(--muted); }
+  #ry-admin-closeout .crumbs strong { color: var(--heading); font-weight: 600; }
+  #ry-admin-closeout .user-menu { position: relative; }
+  #ry-admin-closeout .user-trigger { padding: 3px; list-style: none; }
+  #ry-admin-closeout .user-trigger::-webkit-details-marker { display: none; }
+  #ry-admin-closeout .user-trigger [data-user-name] { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #ry-admin-closeout .user-dropdown { position: absolute; z-index: 3; top: calc(100% + 6px); right: 0; padding: 5px 0; min-width: 112px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 8px 20px #092f3b20; }
+  #ry-admin-closeout .user-dropdown button { width: 100%; padding: 7px 12px; border: 0; background: transparent; color: var(--text); text-align: left; white-space: nowrap; }
+  #ry-admin-closeout .user-dropdown button:hover { background: var(--soft); }
+  #ry-admin-closeout .work-tabs { min-height: 35px; gap: 5px; flex-wrap: wrap; padding-block: 4px; }
+  #ry-admin-closeout .work-tabs > * { padding: 3px 8px; border: 1px solid var(--input-line); border-radius: 3px; font-size: 12px; background: var(--panel); color: var(--text); white-space: nowrap; }
+  #ry-admin-closeout .work-tabs [aria-current="page"] { color: #fff; background: var(--primary); border-color: var(--primary); }
+  #ry-admin-closeout .work-tabs [aria-current="page"]::before { display: inline-block; content: ''; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+  #ry-admin-closeout .main-content { padding: 18px 20px 22px; }
+  #ry-admin-closeout .filters { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px 12px; margin: 14px 0 12px; }
+  #ry-admin-closeout .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 13px; }
+  #ry-admin-closeout .field input, #ry-admin-closeout .field select, #ry-admin-closeout .inline-field select, #ry-admin-closeout .pager select { min-height: 33px; padding: 4px 8px; border: 1px solid var(--input-line); border-radius: 4px; color: var(--text); background: var(--field-fill); }
+  #ry-admin-closeout .field input, #ry-admin-closeout .field select { width: 100%; min-width: 0; }
+  #ry-admin-closeout .field input::placeholder { color: var(--muted); }
+  #ry-admin-closeout .field input:focus, #ry-admin-closeout select:focus { outline: 1px solid var(--link); outline-offset: 0; }
+  #ry-admin-closeout .field input[type="date"] { min-width: 136px; }
+  #ry-admin-closeout .search-field { flex: 1 1 204px; max-width: 270px; }
+  #ry-admin-closeout .narrow { width: 122px; }
+  #ry-admin-closeout .actions { display: flex; gap: 8px; align-items: center; }
+  #ry-admin-closeout .ctl { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 33px; padding: 4px 11px; border-radius: 4px; border: 1px solid var(--input-line); background: var(--field-fill); color: var(--text); white-space: nowrap; font-size: 13px; }
+  #ry-admin-closeout .ctl:hover:not(:disabled) { border-color: var(--link); background: var(--soft); color: var(--link); }
+  #ry-admin-closeout .ctl.primary { color: #fff; border-color: var(--primary); background: var(--primary); }
+  #ry-admin-closeout .ctl.primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  #ry-admin-closeout .ctl.square { padding: 0; min-width: 30px; min-height: 30px; font-size: 17px; }
+  #ry-admin-closeout .table-scroll { min-width: 0; overflow-x: auto; background: var(--panel); }
+  #ry-admin-closeout .data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+  #ry-admin-closeout .customer-table { min-width: 430px; }
+  #ry-admin-closeout .history-table, #ry-admin-closeout .restriction-table { min-width: 548px; }
+  #ry-admin-closeout .audit-table { min-width: 565px; }
+  #ry-admin-closeout .data-table :is(th, td) { padding: 9px 11px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #ry-admin-closeout .audit-table :is(th, td) { padding-block: 6px; }
+  #ry-admin-closeout .data-table th { color: var(--heading); background: var(--head); font-weight: 600; }
+  #ry-admin-closeout .data-table tbody tr:hover { background: var(--paper); }
+  #ry-admin-closeout .data-table .align-right { text-align: right; }
+  #ry-admin-closeout .data-table .empty-line { height: 92px; text-align: center; color: var(--muted); }
+  #ry-admin-closeout .numbers { font-variant-numeric: tabular-nums; }
+  #ry-admin-closeout .text-link { display: inline-flex; gap: 3px; align-items: center; padding: 2px 0; background: transparent; border: 0; border-radius: 2px; color: var(--link); font-size: 13px; white-space: nowrap; }
+  #ry-admin-closeout .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #ry-admin-closeout .pager { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 12px; color: var(--muted); font-size: 13px; }
+  #ry-admin-closeout .pager select { min-height: 30px; }
+  #ry-admin-closeout .page-number { display: grid; place-items: center; min-width: 30px; min-height: 30px; padding: 0 5px; border-radius: 4px; color: #fff; background: var(--primary); }
+  #ry-admin-closeout .heading-row { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; }
+  #ry-admin-closeout .customer-meta { display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 13px 14px; margin-top: 14px; background: var(--soft); border-radius: 5px; }
+  #ry-admin-closeout .customer-meta div { min-width: 100px; }
+  #ry-admin-closeout .customer-meta dt, #ry-admin-closeout .field-note { color: var(--muted); font-size: 12px; }
+  #ry-admin-closeout .customer-meta dd { margin-top: 3px; color: var(--heading); font-weight: 600; }
+  #ry-admin-closeout .detail-tabs { display: flex; gap: 18px; margin: 12px 0 10px; border-bottom: 1px solid var(--line); }
+  #ry-admin-closeout .detail-tabs button { padding: 8px 2px; border: 0; border-bottom: 2px solid transparent; color: var(--muted); background: transparent; }
+  #ry-admin-closeout .detail-tabs [aria-pressed="true"] { color: var(--link); border-color: var(--primary); font-weight: 600; }
+  #ry-admin-closeout .history-tools { margin: 8px 0; }
+  #ry-admin-closeout .inline-field { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; }
+  #ry-admin-closeout .inline-field select { min-width: 108px; }
+  #ry-admin-closeout .tag { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 3px; color: var(--muted); background: var(--head); font-size: 12px; white-space: nowrap; }
+  #ry-admin-closeout .tag.brand-tone { color: var(--link); background: var(--soft); }
+  #ry-admin-closeout .tag.success { color: var(--green); background: var(--green-bg); }
+  #ry-admin-closeout .tag.warning { color: var(--amber); background: var(--amber-bg); }
+  #ry-admin-closeout .tag.danger { color: var(--red); background: var(--red-bg); }
+  #ry-admin-closeout .profile-list { max-width: 610px; margin-top: 13px; }
+  #ry-admin-closeout .profile-list > div { display: flex; gap: 10px 13px; align-items: center; min-height: 57px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #ry-admin-closeout .profile-list dt { flex: 0 0 82px; color: var(--muted); }
+  #ry-admin-closeout .profile-list dd { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  #ry-admin-closeout .avatar { display: inline-grid; place-items: center; flex: none; overflow: hidden; background: var(--soft); border-radius: 50%; color: var(--link); }
+  #ry-admin-closeout .avatar.small { width: 26px; height: 26px; font-size: 12px; }
+  #ry-admin-closeout .avatar.large { width: 52px; height: 52px; font-size: 21px; }
+  #ry-admin-closeout .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  #ry-admin-closeout .avatar-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
+  #ry-admin-closeout .avatar-picker .field-note { margin-top: 4px; }
+  #ry-admin-closeout .toast { position: absolute; z-index: 4; top: 55px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100% - 16px); padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--green-bg); color: var(--green); box-shadow: 0 5px 18px #001b1615; }
+  #ry-admin-closeout .modal { width: min(438px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 20px); padding: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--text); box-shadow: 0 16px 52px #001a283b; }
+  #ry-admin-closeout .modal::backdrop { background: #041f2b69; }
+  #ry-admin-closeout .modal-head, #ry-admin-closeout .modal-foot { display: flex; align-items: center; gap: 8px; padding: 12px 16px; }
+  #ry-admin-closeout .modal-head { justify-content: space-between; border-bottom: 1px solid var(--line); }
+  #ry-admin-closeout .modal-foot { justify-content: flex-end; border-top: 1px solid var(--line); }
+  #ry-admin-closeout .modal-body { padding: 15px 16px; }
+  #ry-admin-closeout .modal-record > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  #ry-admin-closeout .modal-record dt { color: var(--muted); }
+  #ry-admin-closeout .close-button { width: 29px; height: 29px; background: transparent; color: var(--muted); border: 0; border-radius: 4px; }
+  #ry-admin-closeout .close-button:hover { background: var(--soft); }
+  #ry-admin-closeout .field-error { color: var(--red); font-size: 13px; margin-top: 7px; }
+  @media (max-width: 720px) {
+    #ry-admin-closeout .sidebar { flex-basis: 142px; }
+    #ry-admin-closeout .brand { gap: 7px; padding-inline: 8px; }
+    #ry-admin-closeout .brand img { width: 35px; height: 35px; }
+    #ry-admin-closeout .brand strong { font-size: 14px; }
+    #ry-admin-closeout .main-content { padding-inline: 12px; }
+  }
+  @media (max-width: 540px) {
+    #ry-admin-closeout .app-shell { display: block; }
+    #ry-admin-closeout .sidebar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 51px; }
+    #ry-admin-closeout .brand { min-height: 51px; border-bottom: 0; }
+    #ry-admin-closeout .brand small, #ry-admin-closeout .side-nav > span { display: none; }
+    #ry-admin-closeout .side-nav { flex-direction: row; gap: 2px; align-items: center; padding: 4px; }
+    #ry-admin-closeout .nav-item { min-height: 34px; gap: 4px; padding: 0 7px; }
+    #ry-admin-closeout .topbar, #ry-admin-closeout .work-tabs { padding-inline: 9px; }
+    #ry-admin-closeout .profile-list dt { flex-basis: 70px; }
+    #ry-admin-closeout h1 { font-size: 20px; }
+  }
+  @media (pointer: coarse) {
+    #ry-admin-closeout .ctl, #ry-admin-closeout .text-link, #ry-admin-closeout .work-tabs button { min-height: 44px; }
+    #ry-admin-closeout .field input { font-size: 16px; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('ry-admin-closeout');
+    if (!root) return;
+    const find = (selector) => root.querySelector(selector);
+    const all = (selector) => [...root.querySelectorAll(selector)];
+    const names = { customers: '顾客档案', profile: '个人资料', logs: '操作日志' };
+    const bookingResults = {
+      done: ['已完成', 'success'], cancelled: ['正常取消', ''], late: ['临期取消', 'warning'], missed: ['爽约', 'danger'],
+    };
+    const logResults = {
+      success: ['成功', 'success'], denied: ['未通过', 'danger'], throttled: ['已限流', 'warning'],
+    };
+    const guests = [
+      { id: 208, name: '小白白', phone: '138****4820' },
+      { id: 212, name: '小白', phone: '137****1635' },
+      { id: 219, name: '拾光', phone: '139****6731' },
+      { id: 226, name: '木槿', phone: '136****5264' },
+      { id: 231, name: '微信用户', phone: '' },
+    ];
+    const history = {
+      208: [
+        { id: 1042, name: '肩颈舒缓', time: '2026-12-07 13:30', result: 'missed' },
+        { id: 1026, name: '艾草温养', time: '2026-12-04 17:00', result: 'late' },
+        { id: 996, name: '肩颈舒缓', time: '2026-11-30 15:30', result: 'done' },
+        { id: 974, name: '经络放松', time: '2026-11-26 11:00', result: 'cancelled' },
+      ],
+      212: [
+        { id: 1033, name: '经络放松', time: '2026-12-06 10:30', result: 'done' },
+        { id: 1020, name: '肩颈舒缓', time: '2026-12-03 14:00', result: 'missed' },
+        { id: 1009, name: '艾草温养', time: '2026-12-02 11:00', result: 'late' },
+        { id: 998, name: '肩颈舒缓', time: '2026-11-30 16:00', result: 'cancelled' },
+      ],
+      219: [{ id: 1012, name: '艾草温养', time: '2026-12-02 14:30', result: 'done' }],
+    };
+    const restrictions = {
+      208: [
+        { source: '爽约', start: '2026-12-07 14:00', end: '2026-12-14 14:00', result: '生效中', tone: 'warning' },
+        { source: '临期取消', start: '2026-10-21 13:10', end: '2026-10-28 13:10', result: '提前解除', tone: '' },
+      ],
+      212: [{ source: '爽约', start: '2026-12-03 14:30', end: '2026-12-10 14:30', result: '提前解除', tone: '' }],
+    };
+    const logs = [
+      { at: '2026-12-07 16:28:32', type: 'booking', action: '重置预约违规计次', actor: '#1', target: '顾客 #219', result: 'success' },
+      { at: '2026-12-07 16:12:45', type: 'account', action: '更新账号权限', actor: '#1', target: '账号 #212', result: 'success' },
+      { at: '2026-12-07 16:02:04', type: 'login', action: '后台登录', actor: '#104', target: '账号 #104', result: 'denied' },
+      { at: '2026-12-07 15:59:19', type: 'login', action: '后台登录', actor: '—', target: '—', result: 'denied' },
+      { at: '2026-12-07 15:42:06', type: 'booking', action: '撤销接单暂停', actor: '#104', target: '暂停记录 #36', result: 'success' },
+      { at: '2026-12-07 15:28:12', type: 'booking', action: '暂停接单', actor: '#104', target: '暂停记录 #36', result: 'success' },
+      { at: '2026-12-06 17:33:20', type: 'login', action: '后台登录', actor: '#118', target: '账号 #118', result: 'throttled' },
+      { at: '2026-12-06 17:00:26', type: 'account', action: '重置账号密码', actor: '#1', target: '账号 #118', result: 'success' },
+      { at: '2026-12-06 14:10:05', type: 'booking', action: '提前解除预约限制', actor: '#104', target: '顾客 #212', result: 'success' },
+      { at: '2026-12-06 13:35:10', type: 'login', action: '后台登录', actor: '#104', target: '账号 #104', result: 'success' },
+      { at: '2026-12-05 09:10:15', type: 'account', action: '创建运营账号', actor: '#1', target: '账号 #118', result: 'success' },
+    ];
+
+    const modal = find('[data-modal]');
+    const bookedSearch = find('[data-customer-query]');
+    const logDate = find('[data-log-date]');
+    const logType = find('[data-log-type]');
+    const logResult = find('[data-log-result]');
+    const logSize = find('[data-log-size]');
+    const nameInput = find('[data-name-input]');
+    const avatarInput = find('[data-avatar-input]');
+    const saveButton = find('[data-modal-save]');
+    let state = initialState();
+    let modalMode = '';
+    let avatarUrl = '';
+    let draftAvatar = '';
+    let lastFocus;
+    let toastTimer;
+
+    function initialState() {
+      return { page: 'customers', guestId: null, query: '', detail: 'bookings', bookingFilter: 'all',
+        nickname: '门店管理', logFilters: { date: '', type: 'all', result: 'all' }, logPage: 1, logSize: 10 };
+    }
+
+    function text(selector, value) {
+      find(selector).textContent = value;
+    }
+
+    function tag(label, tone) {
+      return `<span class="tag ${tone}">${label}</span>`;
+    }
+
+    function empty(columns, label) {
+      return `<tr><td class="empty-line" colspan="${columns}">${label}</td></tr>`;
+    }
+
+    function renderNavigation() {
+      text('[data-current-page]', names[state.page]);
+      all('[data-view]').forEach((section) => { section.hidden = section.dataset.view !== state.page; });
+      all('[data-sidenav], [data-worktab]').forEach((button) => {
+        if (button.dataset.page === state.page) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+    }
+
+    function renderCustomers() {
+      find('[data-booking-view]').hidden = true;
+      const guest = guests.find((item) => item.id === state.guestId);
+      find('[data-customers-list]').hidden = Boolean(guest);
+      find('[data-customer-detail]').hidden = !guest;
+      if (!guest) {
+        const query = state.query.toLocaleLowerCase();
+        const rows = guests.filter((item) => query.startsWith('#')
+          ? query.slice(1) === String(item.id)
+          : item.name.toLocaleLowerCase().includes(query));
+        find('[data-customer-rows]').innerHTML = rows.length ? rows.map((item) => `
+          <tr>
+            <td class="numbers">#${item.id}</td><td>${item.name}</td><td>${item.phone || '—'}</td>
+            <td class="align-right"><button type="button" class="text-link" data-guest="${item.id}" aria-label="查看档案 ${item.name} #${item.id}">查看档案</button></td>
+          </tr>`).join('') : empty(4, '没有符合条件的顾客');
+        text('[data-customer-total]', '共 ' + rows.length + ' 条');
+        return;
+      }
+
+      text('[data-detail-name]', guest.name);
+      text('[data-detail-id]', '#' + guest.id);
+      text('[data-detail-phone]', guest.phone || '未设置');
+      all('[data-detail-tab]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.detailTab === state.detail)));
+      all('[data-history]').forEach((section) => { section.hidden = section.dataset.history !== state.detail; });
+      find('[data-booking-filter]').value = state.bookingFilter;
+      const bookings = (history[guest.id] || []).filter((item) => state.bookingFilter === 'all' || item.result === state.bookingFilter);
+      find('[data-booking-rows]').innerHTML = bookings.length ? bookings.map((item) => `
+        <tr>
+          <td class="numbers">#${item.id}</td><td>${item.name}</td><td class="numbers">${item.time}</td>
+          <td>${tag(...bookingResults[item.result])}</td>
+          <td class="align-right"><button type="button" class="text-link" data-booking="${item.id}" aria-label="查看预约 #${item.id}">查看预约</button></td>
+        </tr>`).join('') : empty(5, '暂无符合条件的预约');
+      text('[data-booking-total]', '共 ' + bookings.length + ' 条');
+      const limits = restrictions[guest.id] || [];
+      find('[data-restriction-rows]').innerHTML = limits.length ? limits.map((item) => `
+        <tr><td>${item.source}</td><td class="numbers">${item.start}</td><td class="numbers">${item.end}</td><td>${tag(item.result, item.tone)}</td></tr>
+      `).join('') : empty(4, '暂无预约限制记录');
+      text('[data-restriction-total]', '共 ' + limits.length + ' 条');
+    }
+
+    function setAvatar(element, url) {
+      element.replaceChildren();
+      if (!url) {
+        element.textContent = [...state.nickname][0] || '管';
+        return;
+      }
+      const image = document.createElement('img');
+      image.src = url;
+      image.alt = '';
+      element.append(image);
+    }
+
+    function renderProfile() {
+      text('[data-user-name]', state.nickname);
+      text('[data-saved-name]', state.nickname);
+      all('[data-avatar]').forEach((element) => setAvatar(element, avatarUrl));
+    }
+
+    function renderLogs() {
+      const filters = state.logFilters;
+      const rows = logs.filter((item) => (
+        (!filters.date || item.at.startsWith(filters.date))
+        && (filters.type === 'all' || item.type === filters.type)
+        && (filters.result === 'all' || item.result === filters.result)
+      ));
+      const pageCount = Math.max(1, Math.ceil(rows.length / state.logSize));
+      state.logPage = Math.min(pageCount, Math.max(1, state.logPage));
+      const first = (state.logPage - 1) * state.logSize;
+      const page = rows.slice(first, first + state.logSize);
+      find('[data-log-rows]').innerHTML = page.length ? page.map((item) => `
+        <tr><td class="numbers">${item.at}</td><td>${item.action}</td><td class="numbers">${item.actor}</td><td>${item.target}</td><td>${tag(...logResults[item.result])}</td></tr>
+      `).join('') : empty(5, '没有符合条件的日志');
+      text('[data-log-total]', '共 ' + rows.length + ' 条');
+      text('[data-log-page]', state.logPage);
+      find('[data-action="log-prev"]').disabled = state.logPage <= 1;
+      find('[data-action="log-next"]').disabled = state.logPage >= pageCount;
+    }
+
+    function syncFilters() {
+      bookedSearch.value = state.query;
+      logDate.value = state.logFilters.date;
+      logType.value = state.logFilters.type;
+      logResult.value = state.logFilters.result;
+      logSize.value = state.logSize;
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      text('[data-toast-text]', message);
+      find('[data-toast]').hidden = false;
+      toastTimer = setTimeout(() => { find('[data-toast]').hidden = true; }, 2800);
+    }
+
+    function renderAll() {
+      syncFilters();
+      renderNavigation();
+      renderCustomers();
+      renderProfile();
+      renderLogs();
+    }
+
+    function customerSearch(reset) {
+      state.query = reset ? '' : bookedSearch.value.trim();
+      bookedSearch.value = state.query;
+      renderCustomers();
+    }
+
+    function applyLogSearch(reset) {
+      if (reset) {
+        state.logFilters = initialState().logFilters;
+        syncFilters();
+      } else {
+        state.logFilters = { date: logDate.value, type: logType.value, result: logResult.value };
+      }
+      state.logPage = 1;
+      renderLogs();
+    }
+
+    function modalError(error = '') {
+      text('[data-modal-error]', error);
+      find('[data-modal-error]').hidden = !error;
+    }
+
+    function openModal(mode, trigger) {
+      modalMode = mode;
+      lastFocus = trigger;
+      all('[data-modal-panel]').forEach((panel) => { panel.hidden = panel.dataset.modalPanel !== mode; });
+      text('#ry-closeout-modal-title', { name: '修改显示名称', avatar: '更换头像' }[mode]);
+      modalError();
+      saveButton.disabled = mode === 'avatar';
+      saveButton.textContent = mode === 'avatar' ? '保存头像' : '保存';
+      if (mode === 'name') {
+        nameInput.value = state.nickname;
+      } else {
+        setAvatar(find('[data-avatar-draft]'), avatarUrl);
+      }
+      modal.showModal();
+      (mode === 'name' ? nameInput : find('[data-modal-close]')).focus();
+    }
+
+    function closeModal() {
+      modalMode = '';
+      if (draftAvatar) URL.revokeObjectURL(draftAvatar);
+      draftAvatar = '';
+      avatarInput.value = '';
+      nameInput.value = '';
+      if (modal.open) modal.close();
+      if (lastFocus?.isConnected) lastFocus.focus();
+      lastFocus = null;
+    }
+
+    function applyProfile() {
+      if (modalMode === 'name') {
+        const nickname = nameInput.value.trim();
+        if (!nickname || [...nickname].length > 50) {
+          modalError('请输入 1 至 50 个字符的显示名称。');
+          nameInput.focus();
+          return;
+        }
+        state.nickname = nickname;
+        showToast('显示名称已保存');
+      } else if (modalMode === 'avatar' && draftAvatar) {
+        if (avatarUrl) URL.revokeObjectURL(avatarUrl);
+        avatarUrl = draftAvatar;
+        draftAvatar = '';
+        showToast('头像已更新');
+      } else {
+        return;
+      }
+      closeModal();
+      renderProfile();
+    }
+
+    const actions = {
+      'reset-demo'() {
+        closeModal();
+        if (avatarUrl) URL.revokeObjectURL(avatarUrl);
+        avatarUrl = '';
+        state = initialState();
+        find('.user-menu').open = false;
+        clearTimeout(toastTimer);
+        find('[data-toast]').hidden = true;
+        renderAll();
+      },
+      'search-customers'() { customerSearch(false); },
+      'clear-customers'() { customerSearch(true); },
+      'booking-back'() { renderCustomers(); },
+      'customer-back'() { state.guestId = null; renderCustomers(); },
+      'search-logs'() { applyLogSearch(false); },
+      'clear-logs'() { applyLogSearch(true); },
+      'log-prev'() { state.logPage--; renderLogs(); },
+      'log-next'() { state.logPage++; renderLogs(); },
+      'edit-name'(button) { openModal('name', button); },
+      'edit-avatar'(button) { openModal('avatar', button); },
+      'choose-avatar'() { avatarInput.click(); },
+      'close-modal': closeModal,
+      'save-profile': applyProfile,
+    };
+
+    root.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button || button.disabled) return;
+      const data = button.dataset;
+      if (data.page && Object.hasOwn(names, data.page)) {
+        state.page = data.page;
+        find('.user-menu').open = false;
+        renderNavigation();
+        renderCustomers();
+      } else if (data.guest) {
+        state.guestId = Number(data.guest);
+        state.detail = 'bookings';
+        state.bookingFilter = 'all';
+        renderCustomers();
+      } else if (data.detailTab) {
+        state.detail = data.detailTab;
+        renderCustomers();
+      } else if (data.booking) {
+        const booking = (history[state.guestId] || []).find((item) => item.id === Number(data.booking));
+        if (booking) {
+          find('[data-customer-detail]').hidden = true;
+          find('[data-booking-view]').hidden = false;
+          text('[data-view-booking-id]', '#' + booking.id);
+          text('[data-view-booking-name]', booking.name);
+          text('[data-view-booking-time]', booking.time);
+          text('[data-view-booking-status]', bookingResults[booking.result][0]);
+          find('[data-action="booking-back"]').focus();
+        }
+      } else if (Object.hasOwn(actions, data.action)) {
+        actions[data.action](button);
+      }
+    });
+
+    bookedSearch.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) customerSearch(false);
+    });
+    find('[data-booking-filter]').addEventListener('change', (event) => {
+      state.bookingFilter = event.target.value;
+      renderCustomers();
+    });
+    logSize.addEventListener('change', () => {
+      state.logSize = Number(logSize.value);
+      state.logPage = 1;
+      renderLogs();
+    });
+    nameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) applyProfile();
+    });
+    nameInput.addEventListener('input', () => modalError());
+    avatarInput.addEventListener('change', () => {
+      const file = avatarInput.files[0];
+      if (!file) return;
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        modalError('请选择 5 MB 以内的 JPG、PNG 或 WebP 图片。');
+        avatarInput.value = '';
+        return;
+      }
+      if (draftAvatar) URL.revokeObjectURL(draftAvatar);
+      draftAvatar = URL.createObjectURL(file);
+      setAvatar(find('[data-avatar-draft]'), draftAvatar);
+      saveButton.disabled = false;
+      modalError();
+    });
+    modal.addEventListener('cancel', (event) => { event.preventDefault(); closeModal(); });
+
+    renderAll();
+  })();
+</script>
+</body>
+</html>

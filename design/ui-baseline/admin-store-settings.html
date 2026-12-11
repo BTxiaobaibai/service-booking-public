@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<!-- PC 门店资料和预约规则的已确认交互留档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · PC 门店管理</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { margin: 0; padding: 12px; }</style>
+</head>
+<body>
+<div id="ry-store-settings-demo">
+  <div class="preview-bar"><span>后台交互预览</span><button type="button" data-reset>重置演示</button></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><img class="brand-icon" src="brand-logo.webp" alt=""><span class="brand-text"><strong>若瑶安康堂</strong><small>管理后台</small></span></div>
+      <nav aria-label="后台菜单">
+        <button type="button" data-route="work"><span aria-hidden="true">▦</span>工作台</button>
+        <span class="nav-item"><span aria-hidden="true">▤</span>预约管理</span>
+        <button type="button" data-route="store" aria-current="page"><span aria-hidden="true">▣</span>门店管理</button>
+        <span class="nav-item"><span aria-hidden="true">◇</span>账号安全</span>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="app-header">
+        <div class="breadcrumbs">
+          <button type="button" data-route="work">工作台</button>
+          <span data-crumb aria-hidden="true">/</span><strong data-crumb>门店管理</strong>
+        </div>
+        <span class="account"><span class="account-avatar" aria-hidden="true">管</span>管理员</span>
+      </header>
+      <div class="page-bar" aria-label="页面标签">
+        <button type="button" data-route="work">工作台</button>
+        <button type="button" data-route="store" aria-current="page">门店管理</button>
+      </div>
+      <section class="page work-page" data-page="work" hidden>
+        <h1>工作台</h1>
+        <div class="work-entry">
+          <div><h2>门店设置</h2><p>维护门店展示资料与线上预约规则。</p></div>
+          <button type="button" class="primary" data-route="store">门店管理</button>
+        </div>
+      </section>
+      <section class="page" data-page="store">
+        <h1>门店管理</h1>
+        <div class="content">
+          <nav class="settings-tabs" aria-label="门店设置">
+            <button type="button" data-tab="profile" aria-current="true" aria-controls="ry-store-profile">门店资料<span data-dot="profile" hidden></span></button>
+            <button type="button" data-tab="rules" aria-controls="ry-store-rules">预约规则<span data-dot="rules" hidden></span></button>
+          </nav>
+          <div id="ry-store-profile" data-panel="profile">
+            <div data-preview="profile">
+              <div class="section">
+                <div class="section-title"><h2>基本资料</h2><button type="button" class="primary" data-edit="profile" aria-label="修改门店资料">修改</button></div>
+                <dl class="read-fields">
+                  <div><dt>门店名称</dt><dd data-value="name"></dd></div>
+                  <div><dt>营业时间</dt><dd data-value="hours"></dd></div>
+                  <div><dt>门店电话</dt><dd data-value="phone"></dd></div>
+                  <div><dt>门店微信</dt><dd data-value="wechat_contact"></dd></div>
+                  <div class="read-wide"><dt>门店地址</dt><dd data-value="address"></dd></div>
+                  <div class="read-wide"><dt>门店介绍</dt><dd data-value="introduction"></dd></div>
+                  <div><dt>经度</dt><dd data-value="longitude"></dd></div>
+                  <div><dt>纬度</dt><dd data-value="latitude"></dd></div>
+                </dl>
+              </div>
+              <div class="section">
+                <h2>门店图片</h2>
+                <dl class="picture-groups">
+                  <div><dt>Logo</dt><dd data-image-preview="logo"></dd></div>
+                  <div><dt>门头照片</dt><dd data-image-preview="exterior"></dd></div>
+                  <div><dt>店内环境</dt><dd data-image-preview="environment"></dd></div>
+                  <div><dt>门店资质</dt><dd data-image-preview="certificate"></dd></div>
+                  <div><dt>门店海报</dt><dd data-image-preview="poster"></dd></div>
+                </dl>
+              </div>
+            </div>
+          <form data-form="profile" hidden>
+            <div class="section">
+              <h2>修改门店资料</h2>
+              <div class="fields">
+                <label class="field"><span>门店名称 <span class="required">*</span></span><input type="text" name="name" maxlength="100" required></label>
+                <div class="field" role="group" aria-labelledby="ry-store-hours-label"><span id="ry-store-hours-label">营业时间 <span class="required">*</span></span>
+                  <span class="hours"><input type="time" name="open_time" aria-label="开门时间" step="900" required><span>至</span><input type="time" name="close_time" aria-label="关门时间" step="900" required></span>
+                </div>
+                <label class="field"><span>门店电话</span><input type="tel" name="phone" maxlength="32" placeholder="填写公开联系电话"></label>
+                <label class="field"><span>门店微信</span><input type="text" name="wechat_contact" maxlength="100" placeholder="填写公开微信联系方式"></label>
+                <label class="field full"><span>门店地址</span><input type="text" name="address" maxlength="255"></label>
+                <label class="field full"><span>门店介绍</span><textarea name="introduction" rows="2" maxlength="10000"></textarea></label>
+                <details class="full coordinates">
+                  <summary>地图坐标</summary>
+                  <div class="fields">
+                    <label class="field"><span>经度</span><input type="number" name="longitude" step="any" min="-180" max="180" placeholder="−180 至 180"></label>
+                    <label class="field"><span>纬度</span><input type="number" name="latitude" step="any" min="-90" max="90" placeholder="−90 至 90"></label>
+                  </div>
+                  <small>经纬度需同时填写或清空。</small>
+                </details>
+              </div>
+            </div>
+            <div class="section gallery">
+              <div class="section-title"><h2>门店图片</h2><button type="button" data-upload><span aria-hidden="true">＋</span> <span data-upload-label>上传图片</span></button></div>
+              <nav class="groups" aria-label="图片分组">
+                <button type="button" data-group="logo">Logo</button>
+                <button type="button" data-group="exterior" aria-pressed="true">门头照片</button>
+                <button type="button" data-group="environment">店内环境</button>
+                <button type="button" data-group="certificate">门店资质</button>
+                <button type="button" data-group="poster">门店海报</button>
+              </nav>
+              <div class="upload-options" data-upload-menu hidden>
+                <button type="button" class="primary" data-sample>使用示例图片</button>
+                <button type="button" data-local>从电脑选择</button>
+                <button type="button" class="plain" data-close-upload>取消</button>
+                <input type="file" data-file accept="image/jpeg,image/png,image/webp" aria-label="选择图片" hidden>
+              </div>
+              <ol class="images" data-images aria-label="当前分组的图片顺序"></ol>
+              <p class="gallery-note" data-gallery-note>所见顺序即小程序展示顺序。保存资料后生效。</p>
+            </div>
+            <div class="footer">
+              <div data-message="profile" class="save-message" role="status"></div>
+              <div class="footer-actions"><button type="button" data-cancel="profile">取消</button><button class="primary" type="button" data-save="profile">保存资料</button></div>
+            </div>
+          </form>
+          </div>
+          <div id="ry-store-rules" data-panel="rules" hidden>
+            <div data-preview="rules">
+              <div class="section">
+                <div class="section-title"><h2>可约设置</h2><button type="button" class="primary" data-edit="rules" aria-label="修改预约规则">修改</button></div>
+                <div class="rules-example" data-example aria-live="polite" hidden></div>
+                <dl class="read-fields read-rules">
+                  <div><dt>可提前预约天数</dt><dd data-value="booking_days_ahead" data-unit="天"></dd></div>
+                  <div><dt>最少提前时间</dt><dd data-value="booking_min_advance_minutes" data-unit="分钟"></dd></div>
+                  <div><dt>开始时间间隔</dt><dd data-value="booking_slot_minutes" data-unit="分钟"></dd></div>
+                  <div><dt>同时预约容量</dt><dd data-value="booking_capacity" data-unit="笔"></dd></div>
+                  <div><dt>服务后缓冲</dt><dd data-value="booking_buffer_minutes" data-unit="分钟"></dd></div>
+                </dl>
+              </div>
+              <div class="section">
+                <h2>取消、改约与限制</h2>
+                <dl class="read-fields read-rules">
+                  <div><dt>临期取消界限</dt><dd data-value="late_cancel_threshold_minutes" data-unit="分钟"></dd></div>
+                  <div><dt>每笔可改约次数</dt><dd data-value="max_reschedules" data-unit="次"></dd></div>
+                  <div><dt>违规统计窗口</dt><dd data-value="booking_violation_window_days" data-unit="天"></dd></div>
+                  <div><dt>触发限制次数</dt><dd data-value="booking_violation_count_threshold" data-unit="次"></dd></div>
+                  <div><dt>预约限制时长</dt><dd data-value="booking_restriction_days" data-unit="天"></dd></div>
+                </dl>
+              </div>
+            </div>
+          <form data-form="rules" hidden>
+            <div class="rules-notice">
+              <span class="info-icon" aria-hidden="true">i</span>
+              <div><strong>规则生效范围</strong><p>保存后，新选时、新预约和改约按新规则校验。新发生的临期取消和爽约按新规则处理，已确认的预约与已生成的限制保留。</p></div>
+            </div>
+            <div class="section">
+              <h2>可约设置</h2>
+              <div class="fields rule-fields">
+                <label class="field"><span>可提前预约天数</span><span class="with-unit"><input type="number" name="booking_days_ahead" min="0" max="30" required><span>天</span></span><small>填 0 表示仅开放当天</small></label>
+                <label class="field"><span>最少提前时间</span><span class="with-unit"><input type="number" name="booking_min_advance_minutes" min="0" max="2147483647" required><span>分钟</span></span><small>以提交预约的时间为准</small></label>
+                <label class="field"><span>开始时间间隔</span><select name="booking_slot_minutes"><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="45">45 分钟</option><option value="60">60 分钟</option></select></label>
+                <label class="field"><span>同时预约容量</span><span class="with-unit"><input type="number" name="booking_capacity" min="1" max="100" required><span>笔</span></span></label>
+                <label class="field"><span>服务后缓冲</span><span class="with-unit"><input type="number" name="booking_buffer_minutes" min="0" max="120" step="15" required><span>分钟</span></span><small>按 15 分钟递增</small></label>
+              </div>
+            </div>
+            <div class="section">
+              <h2>取消、改约与限制</h2>
+              <div class="fields rule-fields">
+                <label class="field"><span>临期取消界限</span><span class="with-unit"><input type="number" name="late_cancel_threshold_minutes" min="0" max="2147483647" required><span>分钟</span></span><small>填 0 表示开始前均为正常取消</small></label>
+                <label class="field"><span>每笔可改约次数</span><select name="max_reschedules"><option value="0">0 次 · 关闭改约</option><option value="1">1 次</option></select></label>
+                <label class="field"><span>违规统计窗口</span><span class="with-unit"><input type="number" name="booking_violation_window_days" min="1" max="36500" required><span>天</span></span></label>
+                <label class="field"><span>触发限制次数</span><span class="with-unit"><input type="number" name="booking_violation_count_threshold" min="1" max="2147483647" required><span>次</span></span></label>
+                <label class="field"><span>预约限制时长</span><span class="with-unit"><input type="number" name="booking_restriction_days" min="1" max="36500" required><span>天</span></span></label>
+              </div>
+            </div>
+            <div class="footer">
+              <div data-message="rules" class="save-message" role="status"></div>
+              <div class="footer-actions"><button type="button" data-cancel="rules">取消</button><button class="primary" type="button" data-save="rules">保存规则</button></div>
+            </div>
+          </form>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="toast" role="status" data-toast></div>
+  </div>
+</div>
+
+<style>
+  #ry-store-settings-demo {
+    --page: light-dark(#f7f5ef, #142427);
+    --panel: light-dark(#fffdf9, #1a2b2e);
+    --text: light-dark(#202c2f, #f2f0e9);
+    --strong: light-dark(#0c2e39, #f2f0e9);
+    --muted: light-dark(#53676b, #b0c3c4);
+    --line: light-dark(#dce4e1, #3a5355);
+    --field-line: light-dark(#cdd9d7, #546b6d);
+    --brand: light-dark(#14505d, #226573);
+    --link-text: light-dark(#14505d, #b1d9df);
+    --tint: light-dark(#eaf2f1, #243f42);
+    --green: light-dark(#276753, #a3ddc7);
+    --red: light-dark(#a13c35, #ffb1aa);
+    color: var(--text);
+    font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  }
+  #ry-store-settings-demo * { box-sizing: border-box; }
+  #ry-store-settings-demo [hidden] { display: none !important; }
+  #ry-store-settings-demo h1, #ry-store-settings-demo h2, #ry-store-settings-demo p { margin: 0; }
+  #ry-store-settings-demo button, #ry-store-settings-demo input, #ry-store-settings-demo textarea, #ry-store-settings-demo select { font: inherit; }
+  #ry-store-settings-demo button {
+    padding: 6px 12px; min-height: 34px; border: 1px solid var(--field-line); border-radius: 4px;
+    background: var(--panel); color: var(--text); cursor: var(--cursor-interaction, pointer);
+  }
+  #ry-store-settings-demo button:hover:not(:disabled) { background: var(--tint); }
+  #ry-store-settings-demo button:disabled { opacity: .48; cursor: default; }
+  #ry-store-settings-demo button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  #ry-store-settings-demo button.primary:hover { background: #206572; }
+  #ry-store-settings-demo .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 12px; color: var(--muted); font-size: 12px; }
+  #ry-store-settings-demo .preview-bar button { min-height: 30px; padding: 4px 11px; }
+  #ry-store-settings-demo .app { position: relative; display: flex; align-items: stretch; min-width: 0; min-height: 710px; background: var(--page); border: 1px solid var(--line); }
+  #ry-store-settings-demo .sidebar { flex: 0 0 164px; color: #dce9eb; background: light-dark(#0d2e3a, #0b222d); }
+  #ry-store-settings-demo .brand { display: flex; align-items: center; gap: 8px; min-height: 66px; padding: 10px 11px; border-bottom: 1px solid #ffffff24; }
+  #ry-store-settings-demo .brand-icon, #ry-store-settings-demo .account-avatar {
+    display: inline-flex; flex: none; align-items: center; justify-content: center; border-radius: 50%;
+  }
+  #ry-store-settings-demo .brand-icon { width: 34px; height: 34px; color: #ead7a4; object-fit: contain; }
+  #ry-store-settings-demo .brand-text { display: flex; flex-direction: column; color: #fbfaf5; }
+  #ry-store-settings-demo .brand-text strong { white-space: nowrap; font-size: 15px; }
+  #ry-store-settings-demo .brand-text small { color: #ccd9da; }
+  #ry-store-settings-demo .sidebar nav { display: flex; flex-direction: column; gap: 3px; padding: 10px 7px; }
+  #ry-store-settings-demo .sidebar button, #ry-store-settings-demo .sidebar .nav-item {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px; min-height: 36px; text-align: left; border: 0; color: inherit; background: transparent;
+  }
+  #ry-store-settings-demo .sidebar button:hover, #ry-store-settings-demo .sidebar button[aria-current] { background: #245b65; color: #fff; }
+  #ry-store-settings-demo .workspace { flex: 1; min-width: 0; }
+  #ry-store-settings-demo .app-header, #ry-store-settings-demo .page-bar {
+    display: flex; align-items: center; padding: 7px 16px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  #ry-store-settings-demo .app-header { justify-content: space-between; gap: 12px; min-height: 44px; }
+  #ry-store-settings-demo .breadcrumbs, #ry-store-settings-demo .account { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  #ry-store-settings-demo .breadcrumbs button { border: 0; padding: 0 2px; min-height: 25px; color: var(--link-text); }
+  #ry-store-settings-demo .breadcrumbs strong { color: var(--strong); font-weight: 600; }
+  #ry-store-settings-demo .account { white-space: nowrap; }
+  #ry-store-settings-demo .account-avatar { width: 24px; height: 24px; color: var(--link-text); background: var(--tint); }
+  #ry-store-settings-demo .page-bar { gap: 6px; padding-block: 5px; }
+  #ry-store-settings-demo .page-bar button { min-height: 24px; padding: 1px 9px; font-size: 12px; }
+  #ry-store-settings-demo .page-bar button[aria-current] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  #ry-store-settings-demo .page { padding: 19px 20px 24px; }
+  #ry-store-settings-demo h1 { color: var(--strong); font-size: 23px; margin-bottom: 14px; }
+  #ry-store-settings-demo h2 { color: var(--strong); font-size: 16px; }
+  #ry-store-settings-demo .content, #ry-store-settings-demo .work-entry { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; }
+  #ry-store-settings-demo .work-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+  #ry-store-settings-demo .work-entry p { margin-top: 4px; color: var(--muted); }
+  #ry-store-settings-demo .settings-tabs { display: flex; gap: 8px; padding-inline: 16px; border-bottom: 1px solid var(--line); }
+  #ry-store-settings-demo .settings-tabs button {
+    display: flex; align-items: center; gap: 6px; min-height: 43px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--muted);
+  }
+  #ry-store-settings-demo .settings-tabs button[aria-current] { color: var(--link-text); border-bottom-color: currentColor; font-weight: 600; }
+  #ry-store-settings-demo [data-dot] { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: light-dark(#94662e, #edc483); }
+  #ry-store-settings-demo .section { padding: 15px 16px; }
+  #ry-store-settings-demo .section + .section { border-top: 1px solid var(--line); }
+  #ry-store-settings-demo .section h2 { margin-bottom: 11px; }
+  #ry-store-settings-demo .fields { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-start; }
+  #ry-store-settings-demo .field { display: flex; flex: 1 1 calc((100% - 16px) / 2); flex-direction: column; gap: 4px; min-width: 0; }
+  #ry-store-settings-demo .rule-fields .field { flex: 0 1 calc((100% - 32px) / 3); }
+  #ry-store-settings-demo .full { flex-basis: 100%; min-width: 0; }
+  #ry-store-settings-demo .field > span:first-child { font-size: 13px; }
+  #ry-store-settings-demo .required { color: var(--red); }
+  #ry-store-settings-demo input, #ry-store-settings-demo textarea, #ry-store-settings-demo select {
+    width: 100%; min-width: 0; min-height: 34px; border: 1px solid var(--field-line); border-radius: 4px;
+    background: var(--panel); color: var(--text); padding: 5px 8px;
+  }
+  #ry-store-settings-demo textarea { resize: vertical; }
+  #ry-store-settings-demo .hours, #ry-store-settings-demo .with-unit { display: flex; align-items: center; gap: 8px; }
+  #ry-store-settings-demo .hours input { flex: 1 1 0; }
+  #ry-store-settings-demo .hours > span, #ry-store-settings-demo .with-unit > span { flex: none; color: var(--muted); font-size: 12px; }
+  #ry-store-settings-demo .coordinates summary { color: var(--link-text); font-size: 13px; cursor: var(--cursor-interaction, pointer); }
+  #ry-store-settings-demo .coordinates .fields { margin-block: 8px 4px; }
+  #ry-store-settings-demo .fields small { color: var(--muted); font-size: 12px; }
+  #ry-store-settings-demo .section-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
+  #ry-store-settings-demo .section-title h2 { margin: 0; }
+  #ry-store-settings-demo .section-title button:not(.primary) { color: var(--link-text); }
+  #ry-store-settings-demo .read-fields, #ry-store-settings-demo .picture-groups { margin: 0; }
+  #ry-store-settings-demo .read-fields { display: flex; flex-wrap: wrap; }
+  #ry-store-settings-demo .read-fields > div, #ry-store-settings-demo .picture-groups > div {
+    display: flex; align-items: flex-start; gap: 10px; min-width: 0; border-top: 1px solid var(--line); padding: 9px 8px;
+  }
+  #ry-store-settings-demo .read-fields > div { flex: 0 0 50%; }
+  #ry-store-settings-demo .read-fields > .read-wide { flex-basis: 100%; }
+  #ry-store-settings-demo .read-rules > div { flex-basis: 33.333%; }
+  #ry-store-settings-demo .read-fields dt, #ry-store-settings-demo .picture-groups dt { flex: 0 0 68px; color: var(--muted); font-size: 13px; }
+  #ry-store-settings-demo .read-rules dt { flex-basis: 9em; }
+  #ry-store-settings-demo .read-fields dd, #ry-store-settings-demo .picture-groups dd { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  #ry-store-settings-demo .read-fields dd { white-space: pre-wrap; font-weight: 500; }
+  #ry-store-settings-demo .picture-groups dd { min-height: 20px; }
+  #ry-store-settings-demo .picture-strip { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  #ry-store-settings-demo .picture-strip li { width: 86px; font-size: 12px; }
+  #ry-store-settings-demo .picture-strip .thumb { width: 86px; height: 52px; margin-bottom: 3px; }
+  #ry-store-settings-demo .groups { display: flex; gap: 5px; flex-wrap: wrap; }
+  #ry-store-settings-demo .groups button { min-height: 29px; padding: 3px 10px; font-size: 12px; }
+  #ry-store-settings-demo .groups button[aria-pressed="true"] { background: var(--tint); color: var(--link-text); border-color: var(--link-text); }
+  #ry-store-settings-demo .upload-options { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 0; }
+  #ry-store-settings-demo .images { margin: 6px 0; padding: 0; list-style: none; }
+  #ry-store-settings-demo .image-row {
+    display: flex; align-items: center; gap: 9px; min-width: 0; padding: 7px 0; border-bottom: 1px solid var(--line);
+  }
+  #ry-store-settings-demo .image-row .order { width: 20px; flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  #ry-store-settings-demo .thumb { position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: 54px; height: 37px; overflow: hidden; border-radius: 4px; }
+  #ry-store-settings-demo .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  #ry-store-settings-demo .thumb-front { background: linear-gradient(90deg, #b8aaa0 20%, #dbd1c2 20% 79%, #b8aaa0 79%); }
+  #ry-store-settings-demo .thumb-angle { background: linear-gradient(130deg, #b6b7a4 27%, #6b746a 27% 68%, #ae9377 68%); }
+  #ry-store-settings-demo .thumb-added { background: linear-gradient(155deg, #d6bd9a 32%, #9c7755 32% 73%, #c9a684 73%); }
+  #ry-store-settings-demo .thumb-front::after, #ry-store-settings-demo .thumb-angle::after, #ry-store-settings-demo .thumb-added::after {
+    content: ""; position: absolute; width: 53%; height: 62%; bottom: 0; border: 2px solid #433e36; border-top-width: 6px;
+    background: repeating-linear-gradient(90deg, #3b5250 0 7px, #ad9d84 7px 9px);
+  }
+  #ry-store-settings-demo .thumb-logo { background: #143c46; color: #ecd4a0; font-size: 17px; }
+  #ry-store-settings-demo .thumb-other { background: var(--tint); color: var(--link-text); }
+  #ry-store-settings-demo .image-row .image-name { flex: 1; min-width: 92px; overflow-wrap: anywhere; }
+  #ry-store-settings-demo .image-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px; }
+  #ry-store-settings-demo .image-actions button, #ry-store-settings-demo button.plain { border-color: transparent; color: var(--link-text); }
+  #ry-store-settings-demo .image-actions button { min-height: 28px; padding: 2px 6px; font-size: 12px; }
+  #ry-store-settings-demo .image-actions button[data-action="remove"] { color: var(--red); }
+  #ry-store-settings-demo .gallery-note, #ry-store-settings-demo .empty { color: var(--muted); font-size: 12px; }
+  #ry-store-settings-demo .empty { padding: 14px 0; }
+  #ry-store-settings-demo .rules-notice, #ry-store-settings-demo .rules-example {
+    display: flex; gap: 8px; margin: 14px 16px 0; padding: 9px 11px; border: 1px solid var(--line);
+    border-radius: 4px; background: var(--tint); color: var(--strong); font-size: 13px;
+  }
+  #ry-store-settings-demo .rules-notice p { margin-top: 2px; color: var(--muted); }
+  #ry-store-settings-demo .info-icon { flex: none; width: 17px; height: 17px; line-height: 15px; text-align: center; border: 1px solid currentColor; border-radius: 50%; color: var(--link-text); }
+  #ry-store-settings-demo .rules-example { margin: 0 0 10px; color: var(--link-text); }
+  #ry-store-settings-demo .footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line);
+  }
+  #ry-store-settings-demo .footer button { flex: none; }
+  #ry-store-settings-demo .footer-actions { display: flex; gap: 8px; flex: none; }
+  #ry-store-settings-demo .save-message { color: var(--muted); font-size: 12px; }
+  #ry-store-settings-demo .save-message[data-kind="success"] { color: var(--green); }
+  #ry-store-settings-demo .save-message[data-kind="error"] { color: var(--red); }
+  #ry-store-settings-demo .toast {
+    position: absolute; z-index: 1; top: 8px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px);
+    border-radius: 4px; padding: 6px 12px; border: 1px solid var(--line); background: var(--tint); color: var(--green); font-size: 13px; pointer-events: none;
+  }
+  #ry-store-settings-demo .toast:empty { padding: 0; border: 0; }
+  @media (max-width: 735px) {
+    #ry-store-settings-demo .sidebar { flex-basis: 126px; }
+    #ry-store-settings-demo .brand { gap: 5px; padding-inline: 7px; }
+    #ry-store-settings-demo .brand-icon { width: 29px; height: 29px; }
+    #ry-store-settings-demo .brand-text strong { font-size: 13px; }
+    #ry-store-settings-demo .page { padding: 14px 12px; }
+    #ry-store-settings-demo .read-rules > div { flex-basis: 50%; }
+  }
+  @media (max-width: 560px) {
+    #ry-store-settings-demo .app { flex-direction: column; }
+    #ry-store-settings-demo .sidebar { flex-basis: auto; }
+    #ry-store-settings-demo .brand { min-height: 45px; padding: 6px 12px; }
+    #ry-store-settings-demo .brand-text { flex-direction: row; gap: 6px; align-items: center; }
+    #ry-store-settings-demo .sidebar nav { flex-direction: row; flex-wrap: wrap; padding: 5px; gap: 0; }
+    #ry-store-settings-demo .sidebar nav > * { flex: 1 1 auto; justify-content: center; padding-inline: 4px; font-size: 12px; white-space: nowrap; }
+    #ry-store-settings-demo .sidebar nav > * > span { display: none; }
+    #ry-store-settings-demo .field { flex-basis: 100%; }
+    #ry-store-settings-demo .read-fields > div { flex-basis: 100%; }
+    #ry-store-settings-demo .rule-fields .field { flex-basis: calc((100% - 16px) / 2); }
+    #ry-store-settings-demo .image-row { flex-wrap: wrap; }
+    #ry-store-settings-demo .image-actions { flex-basis: 100%; }
+    #ry-store-settings-demo .account { font-size: 11px; }
+  }
+  @media (pointer: coarse) {
+    #ry-store-settings-demo button, #ry-store-settings-demo input:not([type="file"]), #ry-store-settings-demo select { min-height: 44px !important; }
+    #ry-store-settings-demo input, #ry-store-settings-demo textarea, #ry-store-settings-demo select { font-size: 16px; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('ry-store-settings-demo');
+    const profile = root.querySelector('[data-form="profile"]');
+    const rules = root.querySelector('[data-form="rules"]');
+    const groups = [...root.querySelectorAll('[data-group]')];
+    const list = root.querySelector('[data-images]');
+    const toast = root.querySelector('[data-toast]');
+    const fileInput = root.querySelector('[data-file]');
+    const uploadMenu = root.querySelector('[data-upload-menu]');
+    const uploadButton = root.querySelector('[data-upload]');
+    const example = root.querySelector('[data-example]');
+    const originalProfile = {
+      name: '若瑶安康堂', phone: '', wechat_contact: '',
+      address: '门店地址示例 · 示例镇', introduction: '提供非医疗性质的养生服务。',
+      open_time: '07:30', close_time: '21:30', longitude: '', latitude: ''
+    };
+    const originalRules = {
+      booking_days_ahead: '3', booking_min_advance_minutes: '120', booking_slot_minutes: '15',
+      booking_capacity: '2', booking_buffer_minutes: '15', late_cancel_threshold_minutes: '120',
+      max_reschedules: '1', booking_violation_window_days: '30', booking_violation_count_threshold: '2',
+      booking_restriction_days: '7'
+    };
+    const originalImages = [
+      { id: 1, group: 'logo', name: '门店 Logo', art: 'logo' },
+      { id: 2, group: 'exterior', name: '门店正面', art: 'front' },
+      { id: 3, group: 'exterior', name: '入口近景', art: 'angle' },
+      { id: 4, group: 'environment', name: '接待区', art: 'other' }
+    ];
+    let route, tab, group, images, savedImages, savedProfile, savedRules, nextId, toastTimer;
+    let uploadVersion = 0;
+    let pendingReads = 0;
+
+    function values(form) {
+      return Object.fromEntries(new FormData(form));
+    }
+
+    function fillForm(form, saved) {
+      for (const [name, value] of Object.entries(saved)) form.elements[name].value = value;
+    }
+
+    function notify(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 2800);
+    }
+
+    function setStatus(section, message, kind = '') {
+      const status = root.querySelector('[data-message="' + section + '"]');
+      status.textContent = message;
+      status.dataset.kind = kind;
+    }
+
+    function setDot(section, isDirty) {
+      const dot = root.querySelector('[data-dot="' + section + '"]');
+      dot.hidden = !isDirty;
+      dot.parentElement.setAttribute('aria-label', dot.parentElement.textContent.trim() + (isDirty ? '，有未保存修改' : ''));
+    }
+
+    function setCurrent(items, current, key, value = 'true') {
+      for (const item of items) {
+        if (item.dataset[key] === current) item.setAttribute('aria-current', value);
+        else item.removeAttribute('aria-current');
+      }
+    }
+
+    function showRoute(nextRoute) {
+      route = nextRoute;
+      for (const page of root.querySelectorAll('[data-page]')) page.hidden = page.dataset.page !== route;
+      for (const crumb of root.querySelectorAll('[data-crumb]')) crumb.hidden = route !== 'store';
+      setCurrent(root.querySelectorAll('.sidebar [data-route], .page-bar [data-route]'), route, 'route', 'page');
+    }
+
+    function showTab(nextTab) {
+      tab = nextTab;
+      for (const panel of root.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== tab;
+      setCurrent(root.querySelectorAll('[data-tab]'), tab, 'tab');
+      showMode(tab, false);
+    }
+
+    function showMode(section, isEditing) {
+      root.querySelector('[data-preview="' + section + '"]').hidden = isEditing;
+      root.querySelector('[data-form="' + section + '"]').hidden = !isEditing;
+    }
+
+    function returnToPreview(section) {
+      showMode(section, false);
+      root.querySelector('[data-edit="' + section + '"]').focus();
+    }
+
+    function renderValues(section, saved) {
+      const preview = root.querySelector('[data-preview="' + section + '"]');
+      for (const field of preview.querySelectorAll('[data-value]')) {
+        const value = saved[field.dataset.value] ?? '';
+        const unit = field.dataset.unit;
+        field.textContent = value !== '' && unit ? value + ' ' + unit : value;
+      }
+    }
+
+    function renderProfilePreview() {
+      const hours = [savedProfile.open_time, savedProfile.close_time].filter(Boolean).join('–');
+      renderValues('profile', { ...savedProfile, hours });
+      for (const field of root.querySelectorAll('[data-image-preview]')) {
+        field.replaceChildren();
+        const items = savedImages.filter(image => image.group === field.dataset.imagePreview);
+        if (!items.length) continue;
+        const strip = document.createElement('ol');
+        strip.className = 'picture-strip';
+        for (const item of items) {
+          const image = document.createElement('li');
+          image.append(createThumbnail(item), item.name);
+          strip.append(image);
+        }
+        field.append(strip);
+      }
+    }
+
+    function updateDirty(section) {
+      const isProfile = section === 'profile';
+      const saved = isProfile ? savedProfile : savedRules;
+      const fieldsChanged = Object.entries(values(isProfile ? profile : rules)).some(([name, value]) => value !== saved[name]);
+      const picturesChanged = isProfile && (images.length !== savedImages.length || images.some((image, index) => image !== savedImages[index]));
+      const changed = fieldsChanged || picturesChanged;
+      setDot(section, changed);
+      setStatus(section, changed ? '有未保存修改' : '');
+    }
+
+    function closeUpload() {
+      uploadMenu.hidden = true;
+      uploadButton.setAttribute('aria-expanded', 'false');
+    }
+
+    function createThumbnail(item) {
+      const thumb = document.createElement('span');
+      thumb.className = 'thumb thumb-' + (item.src ? 'other' : item.art);
+      thumb.setAttribute('aria-hidden', 'true');
+      if (item.src) {
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = '';
+        thumb.append(img);
+      } else if (item.art === 'logo') thumb.textContent = '若';
+      else if (item.art === 'other') thumb.textContent = '▧';
+      return thumb;
+    }
+
+    function renderImages() {
+      for (const item of groups) item.setAttribute('aria-pressed', String(item.dataset.group === group));
+      const current = images.filter(image => image.group === group);
+      const hasLogo = group === 'logo' && current.length > 0;
+      root.querySelector('[data-upload-label]').textContent = hasLogo ? '更换 Logo' : '上传图片';
+      root.querySelector('[data-gallery-note]').textContent = group === 'logo'
+        ? 'Logo 保留一张，保存资料后生效。' : '所见顺序即小程序展示顺序。保存资料后生效。';
+      list.replaceChildren();
+      if (!current.length) {
+        const empty = document.createElement('li');
+        empty.className = 'empty';
+        empty.textContent = '这个分组还没有图片。';
+        list.append(empty);
+      }
+      current.forEach((item, index) => {
+        const row = document.createElement('li');
+        row.className = 'image-row';
+        const order = document.createElement('span');
+        order.className = 'order';
+        order.textContent = String(index + 1).padStart(2, '0');
+        const name = document.createElement('span');
+        name.className = 'image-name';
+        name.textContent = item.name;
+        const actions = document.createElement('div');
+        actions.className = 'image-actions';
+        function action(label, id, disabled, handler) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.action = id;
+          button.dataset.image = item.id;
+          button.textContent = label;
+          button.setAttribute('aria-label', label + ' ' + item.name);
+          button.disabled = disabled;
+          button.addEventListener('click', handler);
+          actions.append(button);
+        }
+        if (group !== 'logo') {
+          action('前移', 'up', index === 0, () => moveImage(item, current[index - 1], 'up'));
+          action('后移', 'down', index === current.length - 1, () => moveImage(item, current[index + 1], 'down'));
+        }
+        action('移除', 'remove', false, () => {
+          images = images.filter(image => image.id !== item.id);
+          renderImages();
+          updateDirty('profile');
+          uploadButton.focus();
+        });
+        row.append(order, createThumbnail(item), name, actions);
+        list.append(row);
+      });
+    }
+
+    function moveImage(item, neighbor, direction) {
+      if (!neighbor) return;
+      const from = images.indexOf(item);
+      const to = images.indexOf(neighbor);
+      images[from] = neighbor;
+      images[to] = item;
+      renderImages();
+      const row = list.querySelector('[data-image="' + item.id + '"]').closest('li');
+      const next = row.querySelector('[data-action="' + direction + '"]:not(:disabled)') || row.querySelector('button:not(:disabled)');
+      next.focus();
+      updateDirty('profile');
+    }
+
+    function addImage(targetGroup, name, source) {
+      if (targetGroup === 'logo') images = images.filter(image => image.group !== 'logo');
+      images.push({ id: nextId++, group: targetGroup, name, art: targetGroup === 'logo' ? 'logo' : 'added', src: source });
+      closeUpload();
+      renderImages();
+      updateDirty('profile');
+      notify('图片已加入，保存资料后生效。');
+    }
+
+    function restoreProfileDraft() {
+      uploadVersion++;
+      pendingReads = 0;
+      images = [...savedImages];
+      closeUpload();
+      profile.querySelector('details').open = false;
+      fileInput.value = '';
+      fillForm(profile, savedProfile);
+      renderImages();
+      updateDirty('profile');
+    }
+
+    function reset() {
+      nextId = 5;
+      group = 'exterior';
+      savedImages = [...originalImages];
+      savedProfile = { ...originalProfile };
+      savedRules = { ...originalRules };
+      restoreProfileDraft();
+      fillForm(rules, savedRules);
+      updateDirty('rules');
+      renderProfilePreview();
+      renderValues('rules', savedRules);
+      example.hidden = true;
+      example.textContent = '';
+      clearTimeout(toastTimer);
+      toast.textContent = '';
+      showRoute('store');
+      showTab('profile');
+    }
+
+    for (const link of root.querySelectorAll('[data-route]')) link.addEventListener('click', () => {
+      showRoute(link.dataset.route);
+      if (route === 'store') showTab('profile');
+    });
+    for (const item of root.querySelectorAll('[data-tab]')) item.addEventListener('click', () => {
+      showTab(item.dataset.tab);
+    });
+    for (const edit of root.querySelectorAll('[data-edit]')) edit.addEventListener('click', () => {
+      const section = edit.dataset.edit;
+      showMode(section, true);
+      root.querySelector('[data-form="' + section + '"] input').focus();
+    });
+    root.querySelector('[data-cancel="profile"]').addEventListener('click', () => {
+      restoreProfileDraft();
+      returnToPreview('profile');
+    });
+    root.querySelector('[data-cancel="rules"]').addEventListener('click', () => {
+      fillForm(rules, savedRules);
+      updateDirty('rules');
+      returnToPreview('rules');
+    });
+    for (const item of groups) item.addEventListener('click', () => {
+      group = item.dataset.group;
+      closeUpload();
+      renderImages();
+    });
+    uploadButton.addEventListener('click', () => {
+      uploadMenu.hidden = !uploadMenu.hidden;
+      uploadButton.setAttribute('aria-expanded', String(!uploadMenu.hidden));
+    });
+    root.querySelector('[data-close-upload]').addEventListener('click', () => { closeUpload(); uploadButton.focus(); });
+    root.querySelector('[data-sample]').addEventListener('click', () => {
+      addImage(group, group === 'logo' ? '示例 Logo' : '示例图片 ' + (nextId - 4));
+      uploadButton.focus();
+    });
+    root.querySelector('[data-local]').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      fileInput.value = '';
+      if (!file) return;
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        setStatus('profile', '请选择 5 MB 以内的 JPG、PNG 或 WebP 图片。', 'error');
+        return;
+      }
+      const version = uploadVersion;
+      const targetGroup = group;
+      const reader = new FileReader();
+      pendingReads++;
+      reader.addEventListener('load', () => {
+        if (version !== uploadVersion) return;
+        pendingReads--;
+        addImage(targetGroup, file.name, reader.result);
+      });
+      reader.addEventListener('error', () => {
+        if (version !== uploadVersion) return;
+        pendingReads--;
+        setStatus('profile', '图片读取失败，请重新选择。', 'error');
+      });
+      reader.readAsDataURL(file);
+    });
+    profile.addEventListener('input', () => updateDirty('profile'));
+    rules.addEventListener('input', () => updateDirty('rules'));
+    function saveProfile() {
+      if (pendingReads > 0) {
+        setStatus('profile', '图片正在读取，请稍候。');
+        return;
+      }
+      if (!profile.reportValidity()) return;
+      const draft = values(profile);
+      if (!draft.name.trim() || draft.open_time >= draft.close_time || Boolean(draft.longitude) !== Boolean(draft.latitude)) {
+        setStatus('profile', !draft.name.trim() ? '请填写门店名称。' :
+          draft.open_time >= draft.close_time ? '关门时间需要晚于开门时间。' : '经纬度需同时填写或清空。', 'error');
+        return;
+      }
+      savedProfile = draft;
+      savedImages = [...images];
+      closeUpload();
+      updateDirty('profile');
+      renderProfilePreview();
+      returnToPreview('profile');
+      notify('门店资料已保存。');
+    }
+    function saveRules() {
+      if (!rules.reportValidity()) return;
+      const draft = values(rules);
+      const previousCapacity = savedRules.booking_capacity;
+      savedRules = draft;
+      updateDirty('rules');
+      renderValues('rules', savedRules);
+      if (draft.booking_capacity !== previousCapacity) {
+        example.hidden = false;
+        example.textContent = '规则已生效。同时预约容量由 ' + previousCapacity + ' 笔调为 ' + draft.booking_capacity + ' 笔。';
+        if (previousCapacity === '2' && draft.booking_capacity === '1') {
+          example.textContent += '例如，14:00 已有的两笔仍保留，该时段暂停新增预约。';
+        }
+      } else {
+        example.hidden = false;
+        example.textContent = '规则已生效。新选时、新预约和改约按当前规则校验。';
+      }
+      returnToPreview('rules');
+      notify('预约规则已保存，新请求按新规则校验。');
+    }
+    for (const [form, save] of [[profile, saveProfile], [rules, saveRules]]) {
+      form.querySelector('[data-save]').addEventListener('click', save);
+      form.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' || event.isComposing || !event.target.matches('input:not([type="file"])')) return;
+        event.preventDefault();
+        save();
+      });
+    }
+    uploadMenu.id = 'ry-store-upload-menu';
+    uploadButton.setAttribute('aria-controls', uploadMenu.id);
+    root.querySelector('[data-reset]').addEventListener('click', () => {
+      reset();
+    });
+    reset();
+  })();
+</script>
+</body>
+</html>

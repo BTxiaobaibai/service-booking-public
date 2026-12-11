@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 · 门店信任优先</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>
+    .home-preview { max-width: 408px; min-width: 0; margin: 12px auto 24px; border: 1px solid #d5dfdb; border-radius: 22px; overflow: hidden; }
+    .home-hero { color: #fff; background: linear-gradient(180deg, var(--brand-home-hero-start) 48%, var(--brand-home-hero-end)); overflow: hidden; }
+    .home-nav { display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 17px; background: var(--brand-home-hero-start); font-size: 12px; font-weight: 600; }
+    .home-capsule { border: 1px solid #ffffff4f; border-radius: 999px; padding: 5px 11px; letter-spacing: 2px; }
+    .home-gallery { position: relative; display: flex; align-items: center; justify-content: center; min-height: 187px; background: linear-gradient(180deg, var(--brand-home-hero-start), #092f3b00 23%, var(--brand-home-hero-start)), linear-gradient(122deg, #557075, #879084); }
+    .home-gallery[data-photo="1"] { background: linear-gradient(180deg, var(--brand-home-hero-start), #092f3b00 23%, var(--brand-home-hero-start)), linear-gradient(122deg, #586f6d, #9d8970); }
+    .home-photo-label { color: #fff; font-size: 13px; padding-bottom: 26px; }
+    .home-dots { position: absolute; inset: auto 17px 37px auto; display: flex; gap: 2px; }
+    .home-dots button { min-width: 20px; min-height: 24px; border: 0; padding: 6px; background: transparent; cursor: pointer; }
+    .home-dots button::after { display: block; height: 5px; border-radius: 3px; background: #ffffff69; content: ""; }
+    .home-dots button[aria-pressed="true"]::after { background: #fff; }
+    .home-summary { position: relative; margin: -22px 15px 0; padding: 12px 0 14px; }
+    .home-brand-link { display: flex; align-items: center; gap: 9px; min-height: 65px; padding: 6px 0 10px; color: #fff; text-decoration: none; }
+    .home-brand-link img { width: 45px; height: 45px; border-radius: 50%; margin-left: auto; }
+    .home-brand-link strong { display: block; font-size: 24px; }
+    .home-brand-link small { display: block; margin-top: 4px; font-size: 14px; color: #ddd7c4; }
+    .home-brand-link .home-detail-label { display: block; margin-top: 5px; font-size: 14px; color: #fff2d1; }
+    .home-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 11px 0; margin-top: 5px; border-top: 1px solid #ffffff35; }
+    .home-facts div { padding-left: 10px; font-size: 13px; }
+    .home-facts div:first-child { padding-left: 0; }
+    .home-facts div + div { border-left: 1px solid #ffffff35; }
+    .home-facts strong { display: block; margin-top: 4px; color: #fff; font-size: 16px; }
+    .home-facts div:first-child strong { color: #bceada; }
+    .home-contacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .home-contacts span { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; border: 1px solid #ffffff30; border-radius: 9px; background: #ffffff10; font-size: 13px; white-space: nowrap; }
+    .home-contact-icon { display: block; flex-shrink: 0; border: 1px solid currentColor; }
+    .home-contact-phone { width: 8px; height: 13px; border-radius: 2px; }
+    .home-contact-map { width: 10px; height: 10px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+    .home-contact-wechat { width: 12px; height: 9px; border-radius: 4px; }
+    .home-booking { display: block; margin-bottom: 16px; padding: 10px 12px; border: 1px solid #bac7c1; border-radius: 12px; background: var(--brand-catalog-bg); color: var(--brand-text); text-decoration: none; }
+    .home-booking-heading, .home-booking-body { display: flex; align-items: center; gap: 10px; }
+    .home-booking-heading { justify-content: space-between; margin-bottom: 8px; color: var(--brand-deep); font-size: 13px; font-weight: 650; }
+    .home-booking-status, .home-booking-arrow { flex-shrink: 0; color: var(--brand-primary); }
+    .home-booking-status { padding: 2px 6px; border-radius: 5px; background: var(--brand-soft); }
+    .home-booking-cover { display: grid; width: 35%; max-width: 105px; aspect-ratio: 4 / 3; flex: none; place-items: center; border-radius: 8px; background: var(--brand-soft); color: var(--brand-muted); font-size: 13px; }
+    .home-booking-copy { min-width: 0; flex: 1; }
+    .home-booking-copy strong { display: block; overflow: hidden; font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
+    .home-booking-copy small { display: block; margin-top: 2px; color: var(--brand-muted); font-size: 13px; }
+    .home-booking-copy .home-booking-time { color: var(--brand-primary); font-variant-numeric: tabular-nums; }
+    .home-content { padding: 16px 13px; background: var(--brand-bg); }
+    .home-content header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .home-content h1 { margin: 0; font-size: 18px; }
+    .home-content header a { color: var(--brand-primary); font-size: 14px; text-decoration: none; }
+    .home-service { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; color: var(--brand-text); text-decoration: none; }
+    .home-service + .home-service { margin-top: 16px; }
+    .home-service + .home-service::before { position: absolute; inset: -8px 0 auto; height: 1px; background: var(--brand-line); content: ""; pointer-events: none; }
+    .home-service-image { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 7px; background: var(--brand-soft); color: var(--brand-muted); font-size: 13px; }
+    .home-service-copy { display: grid; align-content: center; gap: 6px; min-width: 0; min-height: 0; overflow: hidden; contain: size; padding-right: 12px; }
+    .home-service-name, .home-service-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+    .home-service-name { -webkit-line-clamp: 2; }
+    .home-service-description { -webkit-line-clamp: 1; }
+    .home-service-name { font-size: 14px; line-height: 1.25; }
+    .home-service-description, .home-service-duration { color: var(--brand-muted); font-size: 13px; line-height: 1.3; }
+    .home-service-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 7px; }
+    .home-service-price { color: var(--brand-primary); font-size: 16px; }
+    .home-service-arrow { position: absolute; right: 0; top: 50%; color: var(--brand-primary); font-size: 16px; transform: translateY(-50%); }
+    .home-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 50px; padding: 7px 0; border-top: 1px solid var(--brand-line); background: #fff; }
+    .home-tabs a, .home-tabs span { display: grid; justify-items: center; align-content: center; gap: 4px; color: var(--brand-muted); font-size: 13px; line-height: 16px; text-decoration: none; }
+    .home-tabs [aria-current="page"] { color: var(--brand-primary); font-size: 14px; font-weight: 700; }
+    .home-tabs img { width: 24px; height: 24px; }
+  </style>
+</head>
+<body>
+  <!-- 首页留档使用纯色图位与示例内容。小程序显示后台配置的公开图片和门店资料。 -->
+  <article class="home-preview" aria-label="首页 · 门店信任优先">
+    <div class="home-hero">
+      <div class="home-nav" aria-hidden="true">
+        <span>9:41</span>
+        <span class="home-capsule">•••　◉</span>
+      </div>
+      <div class="home-gallery" aria-label="门店外观轮播" data-photo="0">
+        <span class="home-photo-label" aria-live="polite">门店外观示意图 1</span>
+        <div class="home-dots">
+          <button type="button" aria-label="第 1 张" aria-pressed="true"></button>
+          <button type="button" aria-label="第 2 张" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="home-summary">
+        <a class="home-brand-link" href="02-store-detail.html">
+          <div><strong>若瑶安康堂</strong><small>日常养生服务 · 到店体验</small><span class="home-detail-label">门店详情 ›</span></div>
+          <img src="brand-logo.webp" alt="">
+        </a>
+        <div class="home-facts">
+          <div>线上接单<strong>正常接单</strong></div>
+          <div>营业时间<strong>07:30—21:30</strong></div>
+        </div>
+        <div class="home-contacts" aria-label="门店联系入口">
+          <span><i class="home-contact-icon home-contact-phone" aria-hidden="true"></i>拨打电话</span>
+          <span><i class="home-contact-icon home-contact-map" aria-hidden="true"></i>地图导航</span>
+          <span><i class="home-contact-icon home-contact-wechat" aria-hidden="true"></i>微信联系</span>
+        </div>
+      </div>
+    </div>
+    <section class="home-content" aria-labelledby="home-services-title">
+      <!-- 已登录且存在已确认预约时出现。 -->
+      <a class="home-booking" href="05-appointment-flow.html">
+        <div class="home-booking-heading"><span>最近预约</span><span class="home-booking-status">已预约</span></div>
+        <div class="home-booking-body">
+          <div class="home-booking-cover" aria-hidden="true">项目封面</div>
+          <div class="home-booking-copy"><strong>肩背舒缓</strong><small>12月3日 周四</small><small class="home-booking-time">15:15–16:00</small></div>
+          <span class="home-booking-arrow" aria-hidden="true">›</span>
+        </div>
+      </a>
+      <header><h1 id="home-services-title">养生单项</h1><a href="04-service-tabs.html">查看全部 ›</a></header>
+      <div class="home-services">
+        <a class="home-service" href="04-service-tabs.html#project-11-home">
+          <div class="home-service-image" aria-hidden="true">暂无图片</div>
+          <div class="home-service-copy">
+            <strong class="home-service-name">肩背舒缓</strong><span class="home-service-description">肩颈与背部放松</span>
+            <div class="home-service-meta"><strong class="home-service-price">¥89</strong><span class="home-service-duration">45 分钟</span></div>
+          </div>
+          <span class="home-service-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="home-service" href="04-service-tabs.html#project-41-home">
+          <div class="home-service-image" aria-hidden="true">暂无图片</div>
+          <div class="home-service-copy">
+            <strong class="home-service-name">足部放松</strong><span class="home-service-description">温热足浴</span>
+            <div class="home-service-meta"><strong class="home-service-price">¥69</strong><span class="home-service-duration">30 分钟</span></div>
+          </div>
+          <span class="home-service-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+    <nav class="home-tabs" aria-label="底部导航">
+      <span aria-current="page"><img src="../../apps/client/src/static/tabbar/home-active.png" alt="">首页</span>
+      <a href="04-service-tabs.html"><img src="../../apps/client/src/static/tabbar/services.png" alt="">服务项目</a>
+      <a href="09-profile.html"><img src="../../apps/client/src/static/tabbar/profile.png" alt="">我的</a>
+    </nav>
+  </article>
+  <script>
+    const gallery = document.querySelector('.home-gallery');
+    const photoLabel = gallery.querySelector('.home-photo-label');
+    const dots = [...gallery.querySelectorAll('button')];
+    let initialTouchX = 0;
+
+    function displayPhoto(index) {
+      gallery.dataset.photo = index;
+      photoLabel.textContent = '门店外观示意图 ' + (index + 1);
+      dots.forEach((dot, dotIndex) => dot.setAttribute('aria-pressed', String(index === dotIndex)));
+    }
+
+    dots.forEach((dot, index) => dot.addEventListener('click', () => displayPhoto(index)));
+    gallery.addEventListener('touchstart', (event) => {
+      initialTouchX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    gallery.addEventListener('touchend', (event) => {
+      const distance = event.changedTouches[0].clientX - initialTouchX;
+      if (Math.abs(distance) < 40) return;
+      const currentIndex = Number(gallery.dataset.photo);
+      const nextIndex = (currentIndex + Math.sign(-distance) + dots.length) % dots.length;
+      displayPhoto(nextIndex);
+    }, { passive: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<!-- PC 账号与权限管理的已确认交互留档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · PC 账号与权限管理</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { margin: 0; padding: 12px; }</style>
+</head>
+<body>
+<div id="ry-admin-account-management">
+  <div class="demo-actions">
+    <button class="button" type="button" data-reset-demo><i data-lucide="rotate-ccw" aria-hidden="true"></i>重置演示</button>
+  </div>
+  <div class="app">
+    <aside class="sidebar" aria-label="后台导航">
+      <div class="brand">
+        <img src="data:image/webp;base64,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" alt="" width="44" height="44">
+        <span class="brand-text"><strong>若瑶安康堂</strong><small>管理后台</small></span>
+      </div>
+      <nav class="side-nav">
+        <span class="nav-row" data-tooltip="工作台"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>工作台</span></span>
+        <details>
+          <summary class="nav-row" data-tooltip="预约管理"><i data-lucide="notebook-tabs" aria-hidden="true"></i><span>预约管理</span><i class="side-arrow" data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <span class="sub-row">预约列表</span><span class="sub-row">预约限制</span>
+        </details>
+        <span class="nav-row" data-tooltip="门店管理"><i data-lucide="store" aria-hidden="true"></i><span>门店管理</span></span>
+        <details>
+          <summary class="nav-row" data-tooltip="服务项目"><i data-lucide="layers" aria-hidden="true"></i><span>服务项目</span><i class="side-arrow" data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <span class="sub-row">项目列表</span><span class="sub-row">分类管理</span>
+        </details>
+        <span class="nav-row is-active" aria-current="page" data-tooltip="账号管理"><i data-lucide="users-round" aria-hidden="true"></i><span>账号管理</span></span>
+        <span class="nav-row" data-tooltip="账号安全"><i data-lucide="shield-check" aria-hidden="true"></i><span>账号安全</span></span>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button sidebar-toggle" type="button" aria-label="收起侧栏" aria-expanded="true" data-toggle-sidebar><i data-lucide="menu" aria-hidden="true"></i></button>
+        <nav class="crumbs" aria-label="当前位置"><span>工作台</span><span class="slash" aria-hidden="true">/</span><strong aria-current="page">账号管理</strong></nav>
+        <div class="operator" aria-label="当前账号 ruoyao，管理员"><span class="avatar" aria-hidden="true">管</span><span>ruoyao</span><i data-lucide="chevron-down" aria-hidden="true"></i></div>
+      </header>
+      <div class="page-tabs" aria-label="打开的页面"><span>工作台</span><span class="active-tab" aria-current="page"><span class="tab-dot" aria-hidden="true"></span>账号管理</span></div>
+      <main class="page">
+        <h1>账号管理</h1>
+        <form class="filters" data-filters role="search" novalidate>
+          <label class="field search-field"><span>账号搜索</span>
+            <span class="search-box"><i data-lucide="search" aria-hidden="true"></i><input type="search" placeholder="昵称或 #账号编号" name="account_query" maxlength="50" autocomplete="off"></span>
+          </label>
+          <label class="field filter-field"><span>登录方式</span>
+            <span class="select-wrap"><select name="login_type"><option value="all">全部</option><option value="wechat">微信账号</option><option value="password">后台账号</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></span>
+          </label>
+          <div class="filter-actions">
+            <button class="button primary" type="button" data-apply-filters>搜索</button>
+            <button class="button" type="button" data-reset-filters>重置</button>
+          </div>
+          <p class="filter-error" data-filter-error role="alert" hidden></p>
+        </form>
+        <div class="table-toolbar"><button class="button primary soft" type="button" data-create><i data-lucide="plus" aria-hidden="true"></i>新增运营账号</button></div>
+        <div class="table-shell" role="region" aria-label="账号列表">
+          <table class="account-table">
+            <thead><tr><th scope="col">编号</th><th scope="col">昵称</th><th scope="col">后台登录名</th><th scope="col">登录方式</th><th scope="col">角色</th><th scope="col">状态</th><th scope="col">改密状态</th><th scope="col" class="actions-heading">操作</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="muted" data-total aria-live="polite"></span>
+          <label class="select-wrap size-wrap"><select data-page-size aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></label>
+          <nav class="pager" aria-label="账号分页">
+            <button class="icon-button" type="button" data-page-prev aria-label="上一页"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+            <span data-page-current class="current-page" aria-current="page">1</span>
+            <button class="icon-button" type="button" data-page-next aria-label="下一页"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+          </nav>
+          <form data-page-jump class="page-jump">
+            <label>前往 <input type="number" min="1" value="1" aria-label="前往页码"> 页</label>
+          </form>
+        </div>
+      </main>
+    </div>
+    <div class="notice" data-notice role="status" hidden><i data-lucide="circle-check" aria-hidden="true"></i><span data-notice-text></span></div>
+    <dialog class="account-dialog" data-dialog aria-labelledby="ry-account-dialog-title">
+      <form data-dialog-form novalidate autocomplete="off">
+        <header class="dialog-header">
+          <h2 id="ry-account-dialog-title"></h2>
+          <button class="icon-button" type="button" data-close-dialog aria-label="关闭弹框"><i data-lucide="x" aria-hidden="true"></i></button>
+        </header>
+        <div class="dialog-body">
+          <div class="target" data-dialog-target hidden><span class="muted">操作账号</span><strong data-dialog-recipient></strong></div>
+          <p class="dialog-help" data-dialog-help></p>
+          <div class="dialog-fields" data-dialog-fields></div>
+          <p class="form-error" role="alert" data-dialog-error hidden></p>
+        </div>
+        <footer class="dialog-footer">
+          <button class="button" type="button" data-cancel-dialog>取消</button>
+          <button class="button primary" type="button" data-dialog-confirm></button>
+        </footer>
+      </form>
+    </dialog>
+  </div>
+</div>
+
+<style>
+  #ry-admin-account-management {
+    color-scheme: light dark;
+    --paper: light-dark(#f7f5ef, #162628);
+    --panel: light-dark(#fffefa, #1b2d30);
+    --field: light-dark(#ffffff, #20353a);
+    --text: light-dark(#243c43, #e8eeeb);
+    --heading: light-dark(#0c303b, #f0f4ef);
+    --muted: light-dark(#556b6e, #abc0c3);
+    --line: light-dark(#e1e8e4, #3b5558);
+    --input-line: light-dark(#d1dcda, #506b6d);
+    --sidebar: light-dark(#0c2d39, #0b232b);
+    --sidebar-text: #e2eceb;
+    --sidebar-line: #2a4751;
+    --sidebar-active: light-dark(#245664, #28606a);
+    --primary: light-dark(#14505d, #266a79);
+    --primary-hover: light-dark(#1e6472, #2c7889);
+    --link: light-dark(#14505d, #b1dde1);
+    --soft: light-dark(#eaf1f1, #2a454a);
+    --table-head: light-dark(#eff3f0, #24393b);
+    --green: light-dark(#2c6350, #a5dbbd);
+    --green-bg: light-dark(#eaf4ed, #25423a);
+    --amber: light-dark(#805017, #efc988);
+    --amber-bg: light-dark(#fbf1df, #4b3c29);
+    --danger: light-dark(#9e3c33, #ffb2a8);
+    --danger-fill: light-dark(#a63f36, #9a473e);
+    --danger-bg: light-dark(#fdf2ed, #48332e);
+    color: var(--text);
+    font: 14px/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  #ry-admin-account-management *, #ry-admin-account-management *::before, #ry-admin-account-management *::after { box-sizing: border-box; }
+  #ry-admin-account-management [hidden] { display: none !important; }
+  #ry-admin-account-management button, #ry-admin-account-management input, #ry-admin-account-management select { font: inherit; }
+  #ry-admin-account-management button, #ry-admin-account-management select { cursor: var(--cursor-interaction, pointer); }
+  #ry-admin-account-management button:disabled { cursor: default; opacity: .45; }
+  #ry-admin-account-management button:focus-visible, #ry-admin-account-management summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  #ry-admin-account-management svg, #ry-admin-account-management i[data-lucide] { display: block; width: 16px; height: 16px; flex: none; }
+  #ry-admin-account-management i[data-lucide] { font-style: normal; text-align: center; line-height: 16px; }
+  #ry-admin-account-management i[data-lucide="rotate-ccw"]::before { content: '↺'; }
+  #ry-admin-account-management i[data-lucide="menu"]::before { content: '☰'; }
+  #ry-admin-account-management i[data-lucide="chevron-down"]::before { content: '⌄'; }
+  #ry-admin-account-management i[data-lucide="chevron-left"]::before { content: '‹'; }
+  #ry-admin-account-management i[data-lucide="chevron-right"]::before { content: '›'; }
+  #ry-admin-account-management i[data-lucide="x"]::before { content: '×'; }
+  #ry-admin-account-management i[data-lucide="plus"]::before { content: '+'; }
+  #ry-admin-account-management i[data-lucide="search"]::before { content: '⌕'; }
+  #ry-admin-account-management i[data-lucide="circle-check"]::before { content: '✓'; }
+  #ry-admin-account-management i[data-lucide="layout-dashboard"]::before { content: '▦'; }
+  #ry-admin-account-management i[data-lucide="notebook-tabs"]::before { content: '▤'; }
+  #ry-admin-account-management i[data-lucide="store"]::before { content: '▣'; }
+  #ry-admin-account-management i[data-lucide="layers"]::before { content: '▥'; }
+  #ry-admin-account-management i[data-lucide="users-round"]::before { content: '♧'; }
+  #ry-admin-account-management i[data-lucide="shield-check"]::before { content: '◇'; }
+  #ry-admin-account-management h1, #ry-admin-account-management h2, #ry-admin-account-management p { margin: 0; }
+  #ry-admin-account-management .demo-actions { display: flex; justify-content: flex-start; padding-block: 0 9px; }
+  #ry-admin-account-management .app { display: flex; position: relative; min-height: 570px; background: var(--paper); }
+  #ry-admin-account-management .sidebar { flex: 0 0 178px; min-width: 0; background: var(--sidebar); color: var(--sidebar-text); }
+  #ry-admin-account-management .brand { display: flex; align-items: center; gap: 9px; min-height: 74px; padding: 10px 12px; border-bottom: 1px solid var(--sidebar-line); white-space: nowrap; }
+  #ry-admin-account-management .brand img { display: block; flex: none; object-fit: contain; }
+  #ry-admin-account-management .brand-text strong, #ry-admin-account-management .brand-text small { display: block; }
+  #ry-admin-account-management .brand-text strong { color: #fffaf0; font-size: 16px; font-weight: 650; }
+  #ry-admin-account-management .brand-text small { color: #bdcccf; font-size: 12px; }
+  #ry-admin-account-management .side-nav { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; }
+  #ry-admin-account-management .nav-row { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 5px; white-space: nowrap; }
+  #ry-admin-account-management summary.nav-row { list-style: none; cursor: var(--cursor-interaction, pointer); }
+  #ry-admin-account-management summary.nav-row::-webkit-details-marker { display: none; }
+  #ry-admin-account-management .side-arrow { margin-left: auto; opacity: .65; }
+  #ry-admin-account-management details[open] .side-arrow { transform: rotate(180deg); }
+  #ry-admin-account-management .sub-row { display: block; padding: 7px 10px 7px 36px; color: #c1d1d4; font-size: 13px; }
+  #ry-admin-account-management .nav-row.is-active { background: var(--sidebar-active); color: #fff; }
+  #ry-admin-account-management .workspace { min-width: 0; flex: 1; }
+  #ry-admin-account-management .topbar, #ry-admin-account-management .page-tabs { display: flex; align-items: center; gap: 12px; padding-inline: 15px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  #ry-admin-account-management .topbar { min-height: 47px; }
+  #ry-admin-account-management .crumbs, #ry-admin-account-management .operator { display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; }
+  #ry-admin-account-management .crumbs { color: var(--muted); }
+  #ry-admin-account-management .crumbs strong { color: var(--heading); font-weight: 600; }
+  #ry-admin-account-management .slash { color: var(--muted); opacity: .65; }
+  #ry-admin-account-management .operator { margin-left: auto; }
+  #ry-admin-account-management .operator > :is(svg, i) { width: 12px; height: 12px; }
+  #ry-admin-account-management .avatar { display: grid; place-items: center; width: 26px; height: 26px; background: var(--soft); border-radius: 50%; color: var(--link); font-size: 12px; }
+  #ry-admin-account-management .page-tabs { min-height: 35px; gap: 5px; font-size: 12px; }
+  #ry-admin-account-management .page-tabs > span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; line-height: 18px; border: 1px solid var(--input-line); border-radius: 3px; }
+  #ry-admin-account-management .page-tabs .active-tab { border-color: var(--primary); background: var(--primary); color: #fff; }
+  #ry-admin-account-management .tab-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  #ry-admin-account-management .page { padding: 18px 20px 22px; }
+  #ry-admin-account-management h1 { color: var(--heading); font-size: 24px; line-height: 1.35; font-weight: 650; }
+  #ry-admin-account-management h2 { color: var(--heading); font-size: 19px; line-height: 1.4; font-weight: 650; }
+  #ry-admin-account-management .filters { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+  #ry-admin-account-management .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  #ry-admin-account-management .field > span:first-child { font-size: 13px; color: var(--text); }
+  #ry-admin-account-management .search-field { flex: 1 1 205px; max-width: 278px; }
+  #ry-admin-account-management .filter-field { width: 136px; }
+  #ry-admin-account-management .search-box, #ry-admin-account-management .select-wrap { position: relative; display: flex; align-items: center; min-width: 0; }
+  #ry-admin-account-management input, #ry-admin-account-management select {
+    appearance: none; width: 100%; min-height: 33px; padding: 4px 9px;
+    color: var(--text); background: var(--field); border: 1px solid var(--input-line); border-radius: 4px; outline: none;
+  }
+  #ry-admin-account-management input:focus, #ry-admin-account-management select:focus { border-color: var(--link); box-shadow: 0 0 0 1px var(--link); }
+  #ry-admin-account-management input::placeholder { color: var(--muted); }
+  #ry-admin-account-management .search-box input { padding-left: 31px; }
+  #ry-admin-account-management .select-wrap select { padding-right: 25px; }
+  #ry-admin-account-management .search-box > :is(svg, i), #ry-admin-account-management .select-wrap > :is(svg, i) { position: absolute; pointer-events: none; color: var(--muted); }
+  #ry-admin-account-management .search-box > :is(svg, i) { left: 9px; }
+  #ry-admin-account-management .select-wrap > :is(svg, i) { right: 8px; width: 13px; height: 13px; }
+  #ry-admin-account-management .filter-actions, #ry-admin-account-management .table-toolbar { display: flex; align-items: center; gap: 8px; }
+  #ry-admin-account-management .table-toolbar { margin-block: 14px 8px; }
+  #ry-admin-account-management .button, #ry-admin-account-management .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 33px; padding: 4px 11px; border: 1px solid var(--input-line); border-radius: 4px; background: var(--field); color: var(--text); white-space: nowrap; font-size: 13px; }
+  #ry-admin-account-management .button:hover, #ry-admin-account-management .icon-button:hover:not(:disabled) { background: var(--soft); color: var(--link); }
+  #ry-admin-account-management .button.primary { border-color: var(--primary); background: var(--primary); color: #fff; }
+  #ry-admin-account-management .button.primary:hover { background: var(--primary-hover); color: #fff; }
+  #ry-admin-account-management .button.primary.soft { border-color: var(--input-line); color: var(--link); background: var(--soft); }
+  #ry-admin-account-management .button.primary.soft:hover { border-color: var(--link); }
+  #ry-admin-account-management .button.danger { border-color: var(--danger-fill); background: var(--danger-fill); color: #fff; }
+  #ry-admin-account-management .button.danger:hover { filter: brightness(1.1); color: #fff; }
+  #ry-admin-account-management .icon-button { width: 30px; min-height: 30px; padding: 0; }
+  #ry-admin-account-management .sidebar-toggle, #ry-admin-account-management .dialog-header .icon-button { border-color: transparent; background: transparent; }
+  #ry-admin-account-management .table-shell { overflow-x: auto; background: var(--panel); }
+  #ry-admin-account-management .account-table { width: 100%; min-width: 665px; border-collapse: collapse; font-size: 13px; text-align: left; }
+  #ry-admin-account-management .account-table th, #ry-admin-account-management .account-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+  #ry-admin-account-management .account-table th { background: var(--table-head); color: var(--heading); font-weight: 600; }
+  #ry-admin-account-management .account-table tbody tr:hover { background: var(--paper); }
+  #ry-admin-account-management .account-table .actions-heading, #ry-admin-account-management .row-actions { text-align: right; }
+  #ry-admin-account-management .account-table .row-actions { width: 190px; }
+  #ry-admin-account-management .account-table .row-actions .muted { font-size: 12px; }
+  #ry-admin-account-management .account-table .no-results { height: 96px; text-align: center; }
+  #ry-admin-account-management .account-table .name-cell { max-width: 136px; overflow: hidden; text-overflow: ellipsis; }
+  #ry-admin-account-management .id-cell { font-variant-numeric: tabular-nums; }
+  #ry-admin-account-management .badge { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 3px; font-size: 12px; line-height: 1.6; color: var(--muted); background: var(--table-head); }
+  #ry-admin-account-management .badge + .badge { margin-left: 4px; }
+  #ry-admin-account-management .badge.brand-tone { color: var(--link); background: var(--soft); }
+  #ry-admin-account-management .badge.ok { color: var(--green); background: var(--green-bg); }
+  #ry-admin-account-management .badge.warn { color: var(--amber); background: var(--amber-bg); }
+  #ry-admin-account-management .badge.off { color: var(--danger); background: var(--danger-bg); }
+  #ry-admin-account-management .action-link { padding: 2px 0; border: 0; border-radius: 2px; color: var(--link); background: transparent; font-size: 12.5px; }
+  #ry-admin-account-management .action-link + .action-link { margin-left: 8px; }
+  #ry-admin-account-management .action-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #ry-admin-account-management .action-link.danger-text { color: var(--danger); }
+  #ry-admin-account-management .muted { color: var(--muted); }
+  #ry-admin-account-management .pagination, #ry-admin-account-management .pager { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+  #ry-admin-account-management .pagination { margin-top: 12px; }
+  #ry-admin-account-management .pager { gap: 4px; }
+  #ry-admin-account-management .current-page { display: grid; min-width: 30px; min-height: 30px; place-items: center; border-radius: 4px; color: #fff; background: var(--primary); }
+  #ry-admin-account-management .size-wrap select { min-height: 30px; }
+  #ry-admin-account-management .page-jump { margin: 0; }
+  #ry-admin-account-management .page-jump input { width: 42px; min-height: 30px; padding: 2px 4px; text-align: center; appearance: textfield; }
+  #ry-admin-account-management .page-jump input::-webkit-inner-spin-button { appearance: none; }
+  #ry-admin-account-management .notice { position: absolute; z-index: 3; top: 55px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; max-width: calc(100% - 20px); padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--green-bg); color: var(--green); box-shadow: 0 4px 16px #001b1612; }
+  #ry-admin-account-management .account-dialog { width: min(460px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 20px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--text); box-shadow: 0 16px 52px #001a283b; }
+  #ry-admin-account-management .account-dialog::backdrop { background: #041f2b69; }
+  #ry-admin-account-management .dialog-header, #ry-admin-account-management .dialog-footer { display: flex; align-items: center; gap: 8px; padding: 13px 17px; }
+  #ry-admin-account-management .dialog-header { justify-content: space-between; border-bottom: 1px solid var(--line); }
+  #ry-admin-account-management .dialog-footer { justify-content: flex-end; border-top: 1px solid var(--line); }
+  #ry-admin-account-management .dialog-body { padding: 14px 17px 16px; }
+  #ry-admin-account-management .target { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 8px 10px; margin-bottom: 10px; border-radius: 4px; background: var(--soft); font-size: 13px; }
+  #ry-admin-account-management .target strong { color: var(--heading); overflow-wrap: anywhere; font-weight: 600; }
+  #ry-admin-account-management .dialog-help { color: var(--muted); font-size: 13px; }
+  #ry-admin-account-management .dialog-help:empty, #ry-admin-account-management .dialog-fields:empty { display: none; }
+  #ry-admin-account-management .dialog-fields { display: grid; gap: 10px; margin-top: 12px; }
+  #ry-admin-account-management .dialog-help:empty + .dialog-fields { margin-top: 0; }
+  #ry-admin-account-management .dialog-fields small { color: var(--muted); font-size: 12px; }
+  #ry-admin-account-management .filter-error, #ry-admin-account-management .form-error { color: var(--danger); font-size: 13px; }
+  #ry-admin-account-management .filter-error { width: 100%; }
+  #ry-admin-account-management .form-error { margin-top: 8px; }
+  #ry-admin-account-management .app.is-collapsed .sidebar { flex-basis: 56px; }
+  #ry-admin-account-management .app.is-collapsed .brand { padding-inline: 6px; }
+  #ry-admin-account-management .app.is-collapsed .brand-text, #ry-admin-account-management .app.is-collapsed .nav-row span, #ry-admin-account-management .app.is-collapsed .side-arrow, #ry-admin-account-management .app.is-collapsed .sub-row { display: none; }
+  #ry-admin-account-management .app.is-collapsed .nav-row { justify-content: center; padding: 0; }
+  @media (max-width: 800px) {
+    #ry-admin-account-management .sidebar { flex-basis: 144px; }
+    #ry-admin-account-management .brand { padding-inline: 8px; gap: 6px; }
+    #ry-admin-account-management .brand img { width: 36px; height: 36px; }
+    #ry-admin-account-management .brand-text strong { font-size: 14px; }
+    #ry-admin-account-management .page { padding-inline: 12px; }
+  }
+  @media (max-width: 660px) {
+    #ry-admin-account-management .app:not(.is-expanded) .sidebar { flex-basis: 50px; }
+    #ry-admin-account-management .app:not(.is-expanded) .brand { padding-inline: 7px; }
+    #ry-admin-account-management .app:not(.is-expanded) .brand-text, #ry-admin-account-management .app:not(.is-expanded) .nav-row span, #ry-admin-account-management .app:not(.is-expanded) .side-arrow, #ry-admin-account-management .app:not(.is-expanded) .sub-row { display: none; }
+    #ry-admin-account-management .app:not(.is-expanded) .nav-row { justify-content: center; padding: 0; }
+    #ry-admin-account-management .topbar, #ry-admin-account-management .page-tabs { padding-inline: 8px; gap: 5px; }
+    #ry-admin-account-management .crumbs, #ry-admin-account-management .operator { gap: 4px; }
+    #ry-admin-account-management .operator > :is(svg, i) { display: none; }
+  }
+  @media (max-width: 420px) {
+    #ry-admin-account-management .app.is-expanded .crumbs > span, #ry-admin-account-management .app.is-expanded .operator > span:not(.avatar) { display: none; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('ry-admin-account-management');
+    if (!root) return;
+    const find = (selector) => root.querySelector(selector);
+    const filterForm = find('[data-filters]');
+    const queryInput = filterForm.elements.namedItem('account_query');
+    const typeInput = filterForm.elements.namedItem('login_type');
+    const filterError = find('[data-filter-error]');
+    const rows = find('[data-rows]');
+    const notice = find('[data-notice]');
+    const dialog = find('[data-dialog]');
+    const dialogForm = find('[data-dialog-form]');
+    const dialogFields = find('[data-dialog-fields]');
+    const dialogError = find('[data-dialog-error]');
+    const pageSize = find('[data-page-size]');
+    const pageJump = find('[data-page-jump]');
+
+    const seed = [
+      { id: 1, nickname: '门店管理', username: 'ruoyao', wechat: false, role: 'admin', active: true, mustChange: false },
+      { id: 104, nickname: '前台小周', username: 'front_desk', wechat: false, role: 'operator', active: true, mustChange: false },
+      { id: 118, nickname: '', username: 'store_ops', wechat: false, role: 'operator', active: false, mustChange: true },
+      { id: 208, nickname: '小白白', username: '', wechat: true, role: 'customer', active: true, mustChange: false },
+      { id: 212, nickname: '小白', username: '', wechat: true, role: 'operator', active: true, mustChange: false },
+      { id: 219, nickname: '208', username: '', wechat: true, role: 'customer', active: true, mustChange: false },
+      { id: 226, nickname: '木槿', username: '', wechat: true, role: 'customer', active: false, mustChange: false },
+    ];
+    const roleLabels = { admin: '管理员', operator: '运营', customer: '顾客' };
+    const loginTypes = ['all', 'wechat', 'password'];
+    const pageSizes = [10, 20, 50];
+    const actions = {
+      create: ['新增运营账号', '账号首次登录后须先修改临时密码。', '创建账号'],
+      grant: ['授权运营', '账号将获得运营权限，已有会话将失效。', '确认授权'],
+      revoke: ['撤销运营权限', '账号将失去运营权限，已有会话将失效。', '确认撤权'],
+      disable: ['停用账号', '账号将无法登录，当前会话立即失效。已有预约与业务记录保留。', '确认停用'],
+      enable: ['启用账号', '账号可按当前角色和已设置的登录方式重新登录。', '确认启用'],
+      reset: ['重置密码', '旧密码和已有会话将失效，目标账号下次登录须先修改临时密码。', '确认重置'],
+    };
+    let state = freshState();
+    let modal = null;
+    let lastTrigger = null;
+    let noticeTimer;
+    let filterResultCount = seed.length;
+
+    function freshState() {
+      return { accounts: seed.map((account) => ({ ...account })), query: '', type: 'all', page: 1, size: 10 };
+    }
+
+    function escapeHtml(value) {
+      const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(value).replace(/[&<>"']/g, (character) => entities[character]);
+    }
+
+    function filteredAccounts() {
+      const query = state.query.toLocaleLowerCase();
+      return state.accounts.filter((account) => {
+        if (state.type === 'wechat' && !account.wechat) return false;
+        if (state.type === 'password' && !account.username) return false;
+        if (query.startsWith('#')) return account.id === Number(query.slice(1));
+        return account.nickname.toLocaleLowerCase().includes(query);
+      });
+    }
+
+    function actionButton(key, account, label, danger = false) {
+      const target = account.nickname || account.username;
+      return `<button class="action-link${danger ? ' danger-text' : ''}" type="button" data-action="${key}" data-id="${account.id}" aria-label="${label} ${escapeHtml(target)} #${account.id}">${label}</button>`;
+    }
+
+    function accountRow(account) {
+      const roleTone = account.role === 'customer' ? '' : ' brand-tone';
+      const status = account.active ? '<span class="badge ok">已启用</span>' : '<span class="badge off">已停用</span>';
+      const settings = account.mustChange ? '<span class="badge warn">待改密</span>' : '<span class="muted">无需改密</span>';
+      const dash = '<span class="muted">—</span>';
+      const loginMethods = [
+        account.wechat ? '<span class="badge brand-tone">微信</span>' : '',
+        account.username ? '<span class="badge">后台</span>' : '',
+      ].join('') || dash;
+
+      let operations = '<span class="muted">管理员保护</span>';
+      if (account.role !== 'admin') {
+        const roleAction = account.role === 'operator'
+          ? actionButton('revoke', account, '撤销运营')
+          : actionButton('grant', account, '授权运营');
+        const statusAction = account.active
+          ? actionButton('disable', account, '停用', true)
+          : actionButton('enable', account, '启用');
+        const passwordAction = account.username ? actionButton('reset', account, '重置密码') : '';
+        operations = roleAction + statusAction + passwordAction;
+      }
+
+      return `<tr data-account-id="${account.id}">
+        <td class="id-cell">#${account.id}</td>
+        <td class="name-cell">${account.nickname ? escapeHtml(account.nickname) : dash}</td>
+        <td class="name-cell">${account.username ? escapeHtml(account.username) : dash}</td>
+        <td>${loginMethods}</td>
+        <td><span class="badge${roleTone}">${roleLabels[account.role]}</span></td>
+        <td>${status}</td>
+        <td>${account.username ? settings : dash}</td>
+        <td class="row-actions">${operations}</td>
+      </tr>`;
+    }
+
+    function render() {
+      const accounts = filteredAccounts();
+      filterResultCount = accounts.length;
+      const totalPages = Math.max(1, Math.ceil(accounts.length / state.size));
+      state.page = Math.max(1, Math.min(state.page, totalPages));
+      const start = (state.page - 1) * state.size;
+      rows.innerHTML = accounts.length
+        ? accounts.slice(start, start + state.size).map(accountRow).join('')
+        : '<tr><td class="no-results muted" colspan="8">没有符合条件的账号</td></tr>';
+      find('[data-total]').textContent = `共 ${accounts.length} 条`;
+      find('[data-page-current]').textContent = state.page;
+      find('[data-page-prev]').disabled = state.page === 1;
+      find('[data-page-next]').disabled = state.page === totalPages;
+      pageJump.querySelector('input').value = state.page;
+      pageJump.querySelector('input').max = totalPages;
+      pageSize.value = state.size;
+    }
+
+    function syncFilters() {
+      queryInput.value = state.query;
+      typeInput.value = state.type;
+      filterError.hidden = true;
+    }
+
+    function showNotice(message) {
+      clearTimeout(noticeTimer);
+      find('[data-notice-text]').textContent = message;
+      notice.hidden = false;
+      noticeTimer = setTimeout(() => { notice.hidden = true; }, 3200);
+    }
+
+    const passwordField = `<label class="field"><span>临时密码</span><input name="temporary_password" type="password" autocomplete="new-password" maxlength="128" placeholder="请输入临时密码"><small>15–128 个字符</small></label>`;
+    const createFields = `<label class="field"><span>后台登录名</span><input name="username" autocomplete="off" maxlength="32" placeholder="如 front_desk_2"><small>3–32 位字母、数字或下划线</small></label>${passwordField}`;
+    const resetFields = `<label class="field"><span>管理员当前密码</span><input name="admin_password" type="password" autocomplete="off" placeholder="请输入演示密码"><small>演示中请使用虚构密码</small></label>${passwordField}`;
+
+    function openDialog(key, account, trigger) {
+      const [title, description, confirmLabel] = actions[key];
+      modal = { key, id: account?.id ?? null };
+      lastTrigger = trigger;
+      find('#ry-account-dialog-title').textContent = title;
+      find('[data-dialog-target]').hidden = !account;
+      find('[data-dialog-recipient]').textContent = account
+        ? `#${account.id} · ${account.nickname || account.username}`
+        : '';
+      let help = description;
+      if (key === 'grant' && account.wechat) help += '重新登录小程序后可进入运营工作台。';
+      if (key === 'revoke' && account.wechat) help += '账号启用时，重新登录后可继续使用顾客功能。';
+      if (key === 'revoke' && account.username) help += '撤权后无法进入 PC 后台。';
+      find('[data-dialog-help]').textContent = help;
+      dialogFields.innerHTML = key === 'create' ? createFields : key === 'reset' ? resetFields : '';
+      dialogError.hidden = true;
+      const confirm = find('[data-dialog-confirm]');
+      confirm.textContent = confirmLabel;
+      confirm.classList.toggle('danger', key === 'disable' || key === 'revoke');
+      dialog.showModal();
+      (dialogFields.querySelector('input') || find('[data-cancel-dialog]')).focus();
+    }
+
+    function closeDialog() {
+      if (dialog.open) dialog.close();
+      modal = null;
+      dialogForm.reset();
+      dialogFields.replaceChildren();
+      dialogError.hidden = true;
+    }
+
+    function reportFormError(message, input) {
+      dialogError.textContent = message;
+      dialogError.hidden = false;
+      input.focus();
+      return false;
+    }
+
+    function validatePassword(input) {
+      const length = [...input.value].length;
+      if (length < 15 || length > 128) return reportFormError('临时密码须为 15–128 个字符。', input);
+      return true;
+    }
+
+    function createAccount() {
+      const usernameInput = dialogForm.elements.namedItem('username');
+      const passwordInput = dialogForm.elements.namedItem('temporary_password');
+      const username = usernameInput.value.trim().toLowerCase();
+      if (!/^[a-z0-9_]{3,32}$/.test(username)) return reportFormError('登录名须为 3–32 位字母、数字或下划线。', usernameInput);
+      if (state.accounts.some((account) => account.username === username)) return reportFormError('这个登录名已被使用。', usernameInput);
+      if (!validatePassword(passwordInput)) return false;
+      const id = Math.max(...state.accounts.map((account) => account.id)) + 1;
+      state.accounts.push({ id, nickname: '', username, wechat: false, role: 'operator', active: true, mustChange: true });
+      state.query = '';
+      state.type = 'password';
+      state.page = Math.ceil(filteredAccounts().length / state.size);
+      syncFilters();
+      showNotice(`已创建运营账号 #${id}`);
+      return true;
+    }
+
+    function updateAccount(key, account) {
+      if (key === 'grant') {
+        account.role = 'operator';
+        showNotice('已授予运营权限');
+      } else if (key === 'revoke') {
+        account.role = 'customer';
+        showNotice('已撤销运营权限');
+      } else if (key === 'disable') {
+        account.active = false;
+        showNotice('账号已停用');
+      } else if (key === 'enable') {
+        account.active = true;
+        showNotice('账号已启用');
+      } else if (key === 'reset') {
+        const adminPassword = dialogForm.elements.namedItem('admin_password');
+        if (!adminPassword.value) return reportFormError('请输入管理员当前密码。', adminPassword);
+        if (!validatePassword(dialogForm.elements.namedItem('temporary_password'))) return false;
+        account.mustChange = true;
+        showNotice('密码已重置，目标账号下次登录须先改密');
+      }
+      return true;
+    }
+
+    function applyFilters() {
+      const query = queryInput.value.trim();
+      if (query.startsWith('#') && !/^#[1-9][0-9]{0,9}$/.test(query)) {
+        filterError.textContent = '请输入 # 加账号编号，例如 #208。';
+        filterError.hidden = false;
+        queryInput.focus();
+        return;
+      }
+      state.query = query;
+      state.type = typeInput.value;
+      state.page = 1;
+      syncFilters();
+      render();
+
+    }
+
+    filterForm.addEventListener('submit', (event) => event.preventDefault());
+    queryInput.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      applyFilters();
+    });
+    find('[data-apply-filters]').addEventListener('click', applyFilters);
+    typeInput.addEventListener('change', () => {
+      state.type = typeInput.value;
+      state.page = 1;
+      render();
+
+    });
+    find('[data-reset-filters]').addEventListener('click', () => {
+      state.query = '';
+      state.type = 'all';
+      state.page = 1;
+      syncFilters();
+      render();
+
+    });
+    find('[data-reset-demo]').addEventListener('click', () => {
+      state = freshState();
+      setSidebar(!viewport.matches, viewport.matches);
+      root.querySelectorAll('.side-nav details').forEach((item) => { item.open = false; });
+      closeDialog();
+      clearTimeout(noticeTimer);
+      notice.hidden = true;
+      syncFilters();
+      render();
+
+    });
+    pageSize.addEventListener('change', () => {
+      state.size = Number(pageSize.value);
+      state.page = 1;
+      render();
+
+    });
+    find('[data-page-prev]').addEventListener('click', () => changePage(state.page - 1));
+    find('[data-page-next]').addEventListener('click', () => changePage(state.page + 1));
+    pageJump.addEventListener('submit', (event) => event.preventDefault());
+    pageJump.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      const value = pageJump.querySelector('input').valueAsNumber;
+      if (Number.isInteger(value)) changePage(value);
+    });
+    function changePage(value) {
+      state.page = value;
+      render();
+
+    }
+
+    const app = find('.app');
+    const toggle = find('[data-toggle-sidebar]');
+    const viewport = window.matchMedia('(max-width: 660px)');
+    function setSidebar(expanded, narrow) {
+      app.classList.toggle('is-expanded', narrow && expanded);
+      app.classList.toggle('is-collapsed', !narrow && !expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.setAttribute('aria-label', expanded ? '收起侧栏' : '展开侧栏');
+    }
+    setSidebar(!viewport.matches, viewport.matches);
+    viewport.addEventListener('change', (event) => setSidebar(!event.matches, event.matches));
+    toggle.addEventListener('click', () => setSidebar(toggle.getAttribute('aria-expanded') !== 'true', viewport.matches));
+    find('[data-create]').addEventListener('click', (event) => openDialog('create', null, event.currentTarget));
+    rows.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const account = state.accounts.find((item) => item.id === Number(button.dataset.id));
+      if (account && account.role !== 'admin') openDialog(button.dataset.action, account, button);
+    });
+    find('[data-close-dialog]').addEventListener('click', closeDialog);
+    find('[data-cancel-dialog]').addEventListener('click', closeDialog);
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeDialog();
+    });
+    dialog.addEventListener('close', () => {
+      if (lastTrigger?.isConnected) lastTrigger.focus();
+      lastTrigger = null;
+    });
+    function confirmAction() {
+      if (!modal) return;
+      if (modal.key === 'create') {
+        if (!createAccount()) return;
+      } else {
+        const account = state.accounts.find((item) => item.id === modal.id);
+        if (!account || !updateAccount(modal.key, account)) return;
+      }
+      const rowId = modal.id;
+      closeDialog();
+      render();
+      lastTrigger = rowId ? root.querySelector(`[data-account-id="${rowId}"] button`) : find('[data-create]');
+
+    }
+    dialogForm.addEventListener('submit', (event) => event.preventDefault());
+    find('[data-dialog-confirm]').addEventListener('click', confirmAction);
+    dialogFields.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      confirmAction();
+    });
+
+    syncFilters();
+    render();
+
+
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- 02 号门店详情留档，使用示意内容展示米白信息行和后续图片区。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>门店详情 · 已确认视觉留档</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>
+    .store-detail-preview { --brand-muted: #52686a; }
+    .store-detail-preview .phone { margin: 0 auto; }
+    .store-detail-preview .phone, .store-detail-preview .status, .store-detail-preview .appbar { background: var(--brand-catalog-bg) !important; }
+    .store-detail-preview .status { display: flex; justify-content: space-between; }
+    .store-detail-preview .appbar { display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; }
+    .store-detail-preview .appbar strong { text-align: center; }
+    .store-detail-preview .scroll { padding: 0 0 12px !important; }
+    .cover { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--brand-line); background: var(--brand-soft); }
+    .cover-caption { position: absolute; z-index: 1; inset: auto 10px 22px; display: flex; justify-content: space-between; gap: 8px; }
+    .cover-caption span { padding: 4px 7px; border-radius: 8px; background: #24312875; color: #fff; font-size: 13px; }
+    .store-paper { padding: 0 14px 8px; background: var(--brand-catalog-bg); }
+    .store-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 13px; }
+    .store-head h2 { margin: 0; color: var(--brand-deep); font-size: 22px; font-weight: 700; line-height: 1.2; }
+    .store-head p { margin: 4px 0 0; color: var(--brand-muted); font-size: 14px; line-height: 1.4; }
+    .store-logo { width: 43px; height: 43px; flex: none; border: 1px solid var(--brand-line); border-radius: 50%; }
+    .store-info { border-top: 1px solid var(--brand-line); }
+    .info-row { display: grid; grid-template-columns: 27px minmax(0, 1fr) auto; min-height: 52px; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--brand-line); }
+    .info-label { display: block; margin-bottom: 2px; color: var(--brand-muted); font-size: 13px; }
+    .info-value { margin: 0; color: var(--brand-text); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+    .info-actions { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .info-action { color: var(--brand-primary); font-size: 14px; }
+    .info-action--primary { font-weight: 700; }
+    .info-action--quiet { color: var(--brand-muted); }
+    .info-chevron { margin-left: 2px; font-size: 14px; }
+    .info-icon-holder { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 7px; background: var(--brand-soft); }
+    .info-icon { position: relative; display: block; justify-self: center; color: var(--brand-primary); border: 1.4px solid currentColor; }
+    .info-icon::after { position: absolute; content: ""; }
+    .info-icon--location { width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: translateY(-1px) rotate(-45deg); }
+    .info-icon--location::after { inset: 3px; border-radius: 50%; background: currentColor; }
+    .info-icon--time { width: 14px; height: 14px; border-radius: 50%; }
+    .info-icon--time::after { top: 2px; left: 5px; width: 4px; height: 5px; border-bottom: 1px solid; border-left: 1px solid; }
+    .info-icon--phone { width: 9px; height: 14px; border-radius: 2px; }
+    .info-icon--phone::after { right: 1px; bottom: 2px; left: 1px; height: 1px; background: currentColor; }
+    .info-icon--wechat { width: 14px; height: 11px; border-radius: 4px; }
+    .info-icon--wechat::after { bottom: -3px; left: 1px; width: 3px; height: 3px; border-left: 1px solid; transform: rotate(30deg); }
+    .store-section { padding: 13px 0; }
+    .store-section h3 { display: flex; align-items: center; gap: 11px; margin: 0 0 7px; color: var(--brand-deep); font-size: 18px; }
+    .store-section h3::after { min-width: 18px; height: 1px; flex: 1; background: var(--brand-line); content: ""; }
+    .store-section p { margin: 0; color: var(--brand-text); font-size: 14px; line-height: 1.6; }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .store-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--brand-soft); color: var(--brand-muted); font-size: 13px; }
+    .qual { display: flex; align-items: center; gap: 7px; padding: 7px 0; border-bottom: 1px solid var(--brand-line); font-size: 13px; }
+    .qual:last-child { border-bottom: 0; }
+    .seal { display: grid; width: 28px; height: 34px; place-items: center; border-radius: 5px; background: #eadfce; color: #745840; }
+    .poster-link { color: var(--brand-primary); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="brand-baseline-record">
+    <strong>已确认视觉留档 · 2026-11-26</strong>
+    <h1>门店详情</h1>
+    <p>独立门店详情页采用浅米白正文，4:3 外观轮播等比铺满并居中裁切，联系动作放在对应信息行。</p>
+    <p>图片、门店资料和联系操作仅作布局示意。</p>
+  </header>
+  <main>
+    <div class="brand-screen-grid">
+      <section class="brand-screen-case store-detail-preview" data-screen="1">
+        <div class="phone">
+          <div class="status" aria-hidden="true"><span>9:41</span><span>● ◒</span></div>
+          <div class="appbar"><span aria-hidden="true">‹</span><strong>门店详情</strong><span aria-hidden="true">···</span></div>
+          <div class="scroll">
+            <div class="cover" aria-label="门店外观轮播示意">
+              <div class="cover-caption"><span>门店外观主图</span><span>1 / 6</span></div>
+            </div>
+            <div class="store-paper">
+              <header class="store-head">
+                <div><h2>若瑶安康堂</h2><p>非医疗性质的养生服务</p></div>
+                <img class="store-logo" src="brand-logo.webp" alt="">
+              </header>
+              <div class="store-info" aria-label="门店信息">
+                <div class="info-row">
+                  <span class="info-icon-holder" aria-hidden="true"><i class="info-icon info-icon--location"></i></span>
+                  <div><span class="info-label">门店地址</span><p class="info-value">示例省示例市示例镇</p></div>
+                  <div class="info-actions">
+                    <span class="info-action info-action--quiet">复制</span>
+                    <span class="info-action info-action--primary">导航<span class="info-chevron" aria-hidden="true">›</span></span>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <span class="info-icon-holder" aria-hidden="true"><i class="info-icon info-icon--time"></i></span>
+                  <div><span class="info-label">营业时间</span><p class="info-value">07:30—21:30</p></div>
+                </div>
+                <div class="info-row">
+                  <span class="info-icon-holder" aria-hidden="true"><i class="info-icon info-icon--phone"></i></span>
+                  <div><span class="info-label">联系电话</span><p class="info-value">138 •••• 0000</p></div>
+                  <div class="info-actions"><span class="info-action">拨打<span class="info-chevron" aria-hidden="true">›</span></span></div>
+                </div>
+                <div class="info-row">
+                  <span class="info-icon-holder" aria-hidden="true"><i class="info-icon info-icon--wechat"></i></span>
+                  <div><span class="info-label">门店微信</span><p class="info-value">ruoyao_demo</p></div>
+                  <div class="info-actions"><span class="info-action">复制<span class="info-chevron" aria-hidden="true">›</span></span></div>
+                </div>
+              </div>
+              <section class="store-section">
+                <h3>关于门店</h3>
+                <p>展示门店故事、经营理念和实际服务内容。描述由后台维护，可以分段编辑。</p>
+              </section>
+              <section class="store-section">
+                <h3>门店环境</h3>
+                <div class="photo-grid"><div class="store-photo">前厅</div><div class="store-photo">服务房间</div></div>
+              </section>
+              <section class="store-section">
+                <h3>资质公示</h3>
+                <div class="qual"><span class="seal">执照</span><span><strong>营业执照</strong><br>公开脱敏图示意</span></div>
+                <div class="qual"><span class="seal">证明</span><span><strong>健康证明</strong><br>公开脱敏图示意</span></div>
+              </section>
+              <section class="store-section">
+                <h3>门店介绍图片</h3>
+                <a class="poster-link" href="03-store-detail-posters.html">查看宣传海报布局留档 ›</a>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

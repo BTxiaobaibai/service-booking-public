@@ -1,0 +1,46 @@
+.tab-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: #fff;
+  box-shadow: 0 -1px #e4e9e5;
+}
+
+.tab-bar__item {
+  display: flex;
+  height: 50px;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #64777a;
+  font-size: var(--font-size-caption, 26rpx);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.tab-bar__item::after {
+  border: none;
+}
+
+.tab-bar__item--selected {
+  color: #14505d;
+  font-size: var(--font-size-body, 28rpx);
+  font-weight: 700;
+}
+
+.tab-bar__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}

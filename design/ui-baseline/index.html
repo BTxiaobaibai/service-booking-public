@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>若瑶安康堂视觉基线</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f7f5ef; color: #243c43; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    main { max-width: 1320px; margin: 0 auto; padding: 42px 28px 64px; }
+    header { margin-bottom: 28px; }
+    h1 { margin: 0 0 10px; font-size: 30px; }
+    header p { max-width: 850px; margin: 0; color: #6f7b73; line-height: 1.8; }
+    .meta { display: inline-flex; margin-top: 14px; padding: 7px 11px; border-radius: 999px; background: #eaf1f1; color: #14505d; font-size: 13px; }
+    .change-note { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #eaf1f1; color: #243c43; font-size: 13px; line-height: 1.8; }
+    .change-note a { color: #14505d; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    article { overflow: hidden; border: 1px solid #dce4dd; border-radius: 18px; background: #fff; box-shadow: 0 10px 26px rgba(37, 52, 42, .08); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 18px 20px 16px; border-bottom: 1px solid #e7ece8; }
+    .card-head h2 { margin: 0 0 6px; font-size: 18px; }
+    .card-head p { margin: 0; color: #748078; font-size: 13px; line-height: 1.6; }
+    .number { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; background: #eaf1f1; color: #14505d; font-weight: 700; }
+    iframe { display: block; width: 100%; height: 620px; border: 0; background: #f3f5f3; }
+    .open { display: block; padding: 12px 20px; border-top: 1px solid #e7ece8; color: #14505d; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .open:hover { background: #f3f7f3; }
+    footer { margin-top: 28px; padding: 18px 20px; border-radius: 14px; background: #eaf1f1; color: #64777a; line-height: 1.8; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } iframe { height: 560px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>若瑶安康堂视觉基线</h1>
+    <p>本目录是从浏览器临时设计会话中提取的持久化HTML留档，用于后续UI实现、内容迁移和视觉复核。业务规则以PRD和UI布局基线文档为准，HTML负责记录已确认的视觉方向。</p>
+    <span class="meta">最近更新：2026-12-07 · 小程序与 PC 后台</span>
+    <div class="change-note">首页、门店详情和服务项目可在留档中串联查看。预约与个人资料按已确认规则示意，当前小程序的「我的」仍为骨架。科普和反馈为后续版本参考。</div>
+  </header>
+
+  <section aria-labelledby="admin-baseline-title">
+    <article style="margin-bottom: 22px">
+      <div class="card-head"><div><h2 id="admin-baseline-title">PC 后台基础</h2><p>登录、改密、工作台、账号安全、预约列表和详情运营操作的已确认交互。</p></div></div>
+      <a class="open" href="admin-foundation.html">打开 PC 后台基础留档</a>
+      <a class="open" href="admin-booking-list.html">打开 PC 预约列表留档</a>
+      <a class="open" href="admin-booking-operations.html">打开 PC 预约详情留档</a>
+      <a class="open" href="admin-booking-cancellation.html">打开 PC 取消与告知留档</a>
+      <a class="open" href="admin-booking-no-show.html">打开 PC 爽约留档</a>
+      <a class="open" href="admin-booking-restriction-release.html">打开 PC 提前解除预约限制留档</a>
+      <a class="open" href="admin-workbench-booking-closures.html">打开 PC 暂停与恢复接单留档</a>
+      <a class="open" href="admin-store-settings.html">打开 PC 门店资料与预约规则留档</a>
+      <a class="open" href="admin-service-catalog.html">打开 PC 项目与分类管理留档</a>
+      <a class="open" href="admin-account-management.html">打开 PC 账号与权限管理留档</a>
+      <a class="open" href="admin-booking-violation-reset.html">打开 PC 顾客预约违规计次重置留档</a>
+      <a class="open" href="admin-customers-profile-audit.html">打开 PC 顾客档案、个人资料和操作日志留档</a>
+    </article>
+  </section>
+
+  <section class="grid">
+    <article>
+      <div class="card-head"><div><h2>首页：门店信任优先</h2><p>深青轮播连贯过渡到门店信息。两项养生推荐使用等宽图文，可打开项目详情。</p></div><span class="number">01</span></div>
+      <iframe src="01-home-trust-first.html" title="首页视觉方向"></iframe>
+      <a class="open" href="01-home-trust-first.html">单独打开首页留档</a>
+    </article>
+
+    <article>
+      <div class="card-head"><div><h2>门店详情</h2><p>外观轮播渐入米白，地址、营业时间、电话与微信按行展示，联系操作紧邻对应信息。</p></div><span class="number">02</span></div>
+      <iframe src="02-store-detail.html" title="门店详情视觉方向"></iframe>
+      <a class="open" href="02-store-detail.html">单独打开门店详情留档</a>
+    </article>
+
+    <article>
+      <div class="card-head"><div><h2>详情页宣传海报</h2><p>承接门店详情的基础信息与资质，多张海报按原比例连续呈现。</p></div><span class="number">03</span></div>
+      <iframe src="03-store-detail-posters.html" title="门店宣传海报布局"></iframe>
+      <a class="open" href="03-store-detail-posters.html">单独打开海报布局留档</a>
+    </article>
+
+    <article>
+      <div class="card-head"><div><h2>服务项目与养生详情</h2><p>双页签切换，左右分类联动。养生进入独立详情，生活服务展示价目与到店咨询。</p></div><span class="number">04</span></div>
+      <iframe src="04-service-tabs.html" title="服务项目分类与独立详情"></iframe>
+      <a class="open" href="04-service-tabs.html">单独打开服务目录留档</a>
+      <a class="open" href="../service-detail-review.html">项目长海报、固定底栏与预约详情</a>
+    </article>
+
+    <article>
+      <div class="card-head"><div><h2>预约提交与详情</h2><p>底部选时卡、独立确认页。提交成功直接进入预约详情。详情的最新顺序见项目与预约详情版式。</p></div><span class="number">05</span></div>
+      <iframe src="05-appointment-flow.html" title="预约提交主流程视觉方向"></iframe>
+      <a class="open" href="05-appointment-flow.html">单独打开预约流程留档</a>
+    </article>
+
+    <article>
+      <div class="card-head"><div><h2>我的预约与预约管理</h2><p>门店抬头预约卡、取消提醒、常驻筛选、临期取消和改约。详情与选时见 05 号。</p></div><span class="number">07</span></div>
+      <iframe src="07-appointment-management.html" title="预约管理视觉方向"></iframe>
+      <a class="open" href="07-appointment-management.html">单独打开预约管理留档</a>
+    </article>
+
+    <article>
+      <div class="card-head"><div><h2>养生科普与文章详情</h2><p>下个大版本参考。记录文章阅读、非医疗提示与微信分享。</p></div><span class="number">08</span></div>
+      <iframe src="08-science-content.html" title="养生科普视觉方向"></iframe>
+      <a class="open" href="08-science-content.html">单独打开科普页面留档</a>
+    </article>
+
+    <article>
+      <div class="card-head"><div><h2>我的页面</h2><p>横排身份栏与「我的服务」卡片，附后续快捷宫格。</p></div><span class="number">09</span></div>
+      <iframe src="09-profile.html" title="我的页面视觉方向"></iframe>
+      <a class="open" href="09-profile.html">单独打开我的页面留档</a>
+    </article>
+
+    <article>
+      <div class="card-head"><div><h2>个人资料、账号与隐私</h2><p>修改显示名称和联系电话、查看协议与隐私、确认注销。预约保留创建时的号码。</p></div><span class="number">10</span></div>
+      <iframe src="10-profile-settings.html" title="账号精简布局视觉方向"></iframe>
+      <a class="open" href="10-profile-settings.html">单独打开账号精简留档</a>
+    </article>
+    <article>
+      <div class="card-head"><div><h2>联系与反馈设计参考</h2><p>当前联系操作以 02 号为准。此页保留后续反馈表单和电话回访示意。</p></div><span class="number">11</span></div>
+      <iframe src="11-contact-feedback.html" title="联系与反馈视觉方向"></iframe>
+      <a class="open" href="11-contact-feedback.html">单独打开联系与反馈留档</a>
+    </article>
+  </section>
+
+  <footer>确认后的改动继续写回同名留档。HTML 交互使用示例数据，真机验收进度见项目状态。</footer>
+</main>
+</body>
+</html>

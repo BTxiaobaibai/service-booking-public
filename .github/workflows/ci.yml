@@ -1,0 +1,276 @@
+# 按本次提交涉及的目录选择快速回归、MySQL 专项、前端构建与文档检查。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    name: 判定检查范围
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      backend: ${{ steps.select.outputs.backend }}
+      mysql: ${{ steps.select.outputs.mysql }}
+      schema: ${{ steps.select.outputs.schema }}
+      client: ${{ steps.select.outputs.client }}
+      admin: ${{ steps.select.outputs.admin }}
+      smoke: ${{ steps.select.outputs.smoke }}
+      maintenance: ${{ steps.select.outputs.maintenance }}
+      docs: ${{ steps.select.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 核对检查选择规则
+        run: python3 -B -m unittest discover -s .github/scripts -v
+      - name: 验证测试后端发布与恢复
+        run: python3 -B -m unittest discover -s ops/deploy -v
+      - name: 比较 Git 改动
+        id: select
+        run: python3 -B .github/scripts/ci_checks.py plan
+
+  backend:
+    name: 后端 SQLite 快速回归
+    needs: plan
+    if: needs.plan.outputs.backend == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/backend
+        shell: bash
+    env:
+      TEST_MYSQL: '0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            apps/backend/requirements.txt
+            apps/backend/tests/requirements.txt
+      - name: 安装并核对测试依赖
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m pip check
+      - name: 运行本地数据库隔离回归
+        run: python -B -m pytest -c tests/pytest.ini -q -o "cache_dir=$RUNNER_TEMP/pytest-cache-sqlite" --basetemp "$RUNNER_TEMP/pytest-sqlite" tests
+
+  mysql:
+    name: 后端独立 MySQL 专项
+    needs: plan
+    if: needs.plan.outputs.mysql == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: apps/backend
+        shell: bash
+    services:
+      mysql:
+        image: mysql:8.0.26
+        env:
+          # 只在当前 job 的容器中有效，应用测试账号仅获测试库权限。
+          MYSQL_ROOT_PASSWORD: ci-root-only-${{ github.run_id }}
+          MYSQL_ROOT_HOST: localhost
+          MYSQL_DATABASE: test_booking_ci
+          MYSQL_USER: ci_booking
+          MYSQL_PASSWORD: ci-user-only-${{ github.run_id }}
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping --host=127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # SQL 专项从已发布历史读取固定旧版本，不依赖服务器备份。
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            apps/backend/requirements.txt
+            apps/backend/tests/requirements.txt
+      - name: 安装 MySQL 测试依赖
+        run: python -m pip install -r tests/requirements.txt
+      - name: 初始化空库并按需验证升级
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+          CHECK_SCHEMA_UPGRADE: ${{ needs.plan.outputs.schema }}
+        run: |
+          schema_args=()
+          if [[ "$CHECK_SCHEMA_UPGRADE" == true ]]; then
+            schema_args+=(--check-upgrade)
+          fi
+          python -B tests/mysql/check_schema.py "${schema_args[@]}" -- \
+            docker exec -i "$MYSQL_CONTAINER" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -u root "$@"' mysql
+      - name: 运行 MySQL 并发与媒体检查
+        env:
+          TEST_MYSQL: '1'
+          DB_HOST: 127.0.0.1
+          DB_PORT: ${{ job.services.mysql.ports['3306'] }}
+          DB_NAME: test_booking_ci
+          DB_USER: ci_booking
+          DB_PASSWORD: ci-user-only-${{ github.run_id }}
+        run: |
+          python -B -m pytest -c tests/pytest.ini -q -o "cache_dir=$RUNNER_TEMP/pytest-cache-mysql" \
+            --basetemp "$RUNNER_TEMP/pytest-mysql" tests/test_appointments_mysql.py tests/test_media_mysql.py
+
+  client:
+    name: 小程序检查、测试和构建
+    needs: plan
+    if: needs.plan.outputs.client == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/client
+        shell: bash
+    env:
+      VITE_API_BASE_URL: https://api.example.invalid
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/client/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build:mp-weixin
+
+  admin:
+    name: PC 后台检查、测试和构建
+    needs: plan
+    if: needs.plan.outputs.admin == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/admin
+        shell: bash
+    env:
+      VITE_API_BASE_URL: https://api.example.invalid
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/admin/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:tourist
+      - run: npm run build
+      - run: npm run build:tourist
+
+  smoke:
+    name: H5 和 PC 离线浏览器冒烟
+    needs: plan
+    if: needs.plan.outputs.smoke == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            apps/client/package-lock.json
+            apps/admin/package-lock.json
+            tests/smoke/package-lock.json
+      - name: 安装页面与浏览器测试依赖
+        run: |
+          npm ci --prefix apps/client
+          npm ci --prefix apps/admin
+          npm ci --prefix tests/smoke
+          npm exec --prefix tests/smoke -- playwright install --with-deps chromium
+      - name: 启动本机页面并运行模拟接口用例
+        env:
+          VITE_API_BASE_URL: http://127.0.0.1:8000
+          SMOKE_OUTPUT_DIR: ${{ runner.temp }}/booking-smoke
+        run: |
+          npm --prefix apps/client run dev:h5 > "$RUNNER_TEMP/client.log" 2>&1 &
+          client_pid=$!
+          npm --prefix apps/admin run dev > "$RUNNER_TEMP/admin.log" 2>&1 &
+          admin_pid=$!
+          trap 'kill "$client_pid" "$admin_pid" 2>/dev/null || true' EXIT
+          if ! curl -fsS --retry 25 --retry-connrefused --retry-delay 1 --max-time 5 http://127.0.0.1:5173/ -o /dev/null ||
+             ! curl -fsS --retry 25 --retry-connrefused --retry-delay 1 --max-time 5 http://127.0.0.1:5174/ -o /dev/null ||
+             ! node tests/smoke/verify-startup.cjs offline all; then
+            cat "$RUNNER_TEMP/client.log" "$RUNNER_TEMP/admin.log"
+            exit 1
+          fi
+
+  maintenance:
+    name: 维护脚本回归
+    needs: plan
+    if: needs.plan.outputs.maintenance == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: ops/maintenance
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests -v
+
+  docs:
+    name: 文档、接口示例和 UI 归档检查
+    needs: plan
+    if: needs.plan.outputs.docs == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: pwsh -NoProfile -File tests/docs/verify-project-handoff.ps1
+      - run: pwsh -NoProfile -File tests/docs/verify-engineering-docs.ps1
+      - run: pwsh -NoProfile -File tests/docs/verify-ui-baseline.ps1
+
+  result:
+    name: CI Result
+    needs: [plan, backend, mysql, client, admin, smoke, maintenance, docs]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 汇总本轮检查
+        env:
+          CI_NEEDS: ${{ toJSON(needs) }}
+        run: python3 -B .github/scripts/ci_checks.py report

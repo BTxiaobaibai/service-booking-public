@@ -1,0 +1,26 @@
+# 后端运行依赖：安装提供 API 服务所需的 Python 库，不含测试工具。
+# API框架：解析请求、校验参数、注册路由并生成接口文档。
+fastapi==0.143.0
+# ASGI服务进程：运行main.py中创建的FastAPI应用。
+uvicorn==0.54.0
+# 加载本地.env配置，避免每次启动手动设置环境变量。
+python-dotenv==1.2.4
+# ORM与异步支持：把模型读写转换为SQL，管理异步数据库会话。
+SQLAlchemy[asyncio]==2.0.54
+# 异步MySQL驱动；底层依赖PyMySQL，不是另一套数据库。
+aiomysql==0.3.2
+# 保留底层驱动版本及rsa认证支持，供aiomysql连接MySQL 8使用。
+PyMySQL[rsa]==1.2.3
+# 后台令牌的签名与验证；算法由服务端固定。
+PyJWT==2.15.1
+# 密码专用哈希与验证，argon2额外依赖提供Argon2id实现。
+pwdlib[argon2]==0.3.1
+# 异步调用微信服务端接口；显式超时，不自动重试一次性的登录code。
+httpx==0.28.1
+# 解析登录表单，供FastAPI与Swagger的OAuth2授权框使用。
+python-multipart==0.0.32
+
+# OSS异步调用、底层HTTP传输及实际图片格式/像素校验。
+alibabacloud-oss-v2==1.4.1
+aiohttp==3.14.5
+Pillow==13.0.0

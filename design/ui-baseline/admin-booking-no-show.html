@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<!-- PC 管理后台标记与更正爽约的已确认交互留档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>若瑶安康堂 · PC 爽约处理</title>
+  <link rel="stylesheet" href="brand-theme.css">
+  <style>body { margin: 0; padding: 12px; } .ry-seal { object-fit: cover; }</style>
+</head>
+<body>
+<div id="ry-admin-no-show">
+  <div class="ry-tools"><button type="button" data-reset>重置演示</button></div>
+  <div class="ry-product">
+    <aside class="ry-rail" aria-label="后台导航">
+      <div class="ry-brand"><img class="ry-seal" src="brand-logo.webp" alt=""><span>若瑶安康堂<small>管理后台</small></span></div>
+      <span class="ry-rail-item">工作台</span>
+      <button class="ry-rail-item ry-rail-active" type="button" data-list>预约管理</button>
+      <span class="ry-rail-item">账号安全</span>
+    </aside>
+    <div class="ry-desk">
+      <header class="ry-top">
+        <nav class="ry-row ry-crumbs" aria-label="当前位置"><span>工作台</span><span aria-hidden="true">/</span><button type="button" class="ry-text-button" data-list>预约管理</button><span aria-hidden="true">/</span><span data-crumb>预约列表</span></nav>
+        <span class="ry-row ry-account"><span class="ry-avatar" aria-hidden="true">运</span>值班运营</span>
+      </header>
+      <nav class="ry-tabs" aria-label="后台页签">
+        <span class="ry-tab">工作台</span>
+        <button type="button" class="ry-tab ry-current" data-list data-list-tab>预约列表</button>
+        <button type="button" class="ry-tab" data-detail data-detail-tab hidden>预约详情</button>
+      </nav>
+      <main class="ry-content">
+        <section data-list-view aria-labelledby="ry-no-show-list-title">
+          <h1 id="ry-no-show-list-title">预约列表</h1>
+          <div class="ry-row ry-filters" data-filters>
+            <label class="ry-field">预约日期<select aria-label="预约日期"><option>全部日期</option><option>12月07日</option></select></label>
+            <label class="ry-field" data-pending-filter>处理事项<select data-filter aria-label="处理事项"><option value="all">全部待处理</option><option value="service" selected>待结单</option><option value="notification">待告知</option></select></label>
+            <button type="button" class="ry-primary" data-query>查询</button>
+          </div>
+          <div class="ry-row ry-list-toolbar">
+            <div class="ry-row" aria-label="预约列表视图">
+              <button type="button" data-mode="all" aria-pressed="false">全部预约</button>
+              <button type="button" class="ry-current" data-mode="pending" aria-pressed="true">待处理 <span class="ry-count" data-count>1</span></button>
+            </div>
+            <button type="button" data-refresh>刷新</button>
+          </div>
+          <div class="ry-table" role="table" aria-label="预约列表">
+            <div class="ry-table-head" role="row"><span role="columnheader">预约时段</span><span role="columnheader">服务项目</span><span role="columnheader">编号</span><span role="columnheader">状态</span><span role="columnheader">处理提示</span><span role="columnheader">操作</span></div>
+            <div class="ry-table-row" role="row" data-booking-row>
+              <span class="ry-muted ry-numbers" role="cell">12月07日 14:30–15:00</span><strong role="cell">肩背舒缓</strong><span class="ry-muted" role="cell">#1042</span>
+              <span class="ry-badge" role="cell" data-list-status data-tone="confirmed">已预约</span><span class="ry-task" role="cell" data-task>待结单</span>
+              <span role="cell"><button type="button" class="ry-text-button" aria-label="查看预约 1042 详情" data-detail>详情</button></span>
+            </div>
+          </div>
+          <p class="ry-empty ry-muted" data-empty hidden>暂无待结单预约</p>
+          <div class="ry-row ry-pagination ry-muted"><span data-total>共 1 条</span><span>每页 10 条</span><span class="ry-page-number" aria-label="第 1 页">1</span></div>
+        </section>
+
+        <section data-detail-view aria-labelledby="ry-no-show-detail-title" hidden>
+          <div class="ry-row ry-split"><h1 id="ry-no-show-detail-title">预约详情</h1><button type="button" data-list>返回列表</button></div>
+          <div class="ry-summary">
+            <div><p class="ry-muted">预约 #1042</p><div class="ry-row"><h2>肩背舒缓</h2><span class="ry-badge" data-detail-status data-tone="confirmed">已预约</span></div></div>
+            <div class="ry-row ry-end" data-pending-actions>
+              <button type="button" class="ry-danger-outline" data-open="mark">标记爽约</button>
+              <button type="button" class="ry-primary" data-other-action data-tooltip="原有的漏签到补记流程">补记完成</button>
+            </div>
+            <button type="button" class="ry-primary" data-open="correct" data-correct-action hidden>更正爽约</button>
+          </div>
+          <div class="ry-columns">
+            <div>
+              <h3>预约资料</h3>
+              <dl class="ry-facts">
+                <div><dt>预约时段</dt><dd class="ry-numbers">12月07日 14:30–15:00</dd></div>
+                <div><dt>预约联系电话</dt><dd class="ry-row"><span class="ry-numbers" data-phone>138****0000</span><button type="button" class="ry-text-button" data-phone-toggle>查看号码</button></dd></div>
+                <div><dt>到店备注</dt><dd>—</dd></div>
+                <div data-resolution-row><dt>处理提示</dt><dd>预约时段已结束，待核实服务结果</dd></div>
+                <div data-cancelled-reason hidden><dt>取消说明</dt><dd>门店已核实并更正预约结果。</dd></div>
+              </dl>
+            </div>
+            <div class="ry-history">
+              <h3>操作记录</h3>
+              <ol>
+                <li>提交预约<small class="ry-numbers">12月07日 09:06</small></li>
+                <li data-marked-event hidden>标记爽约<small class="ry-numbers">12月07日 15:10</small></li>
+                <li data-corrected-event hidden>更正爽约<small class="ry-numbers">12月07日 15:20</small>
+                  <p class="ry-history-result">更正为「<span data-corrected-result></span>」</p>
+                  <p class="ry-history-reason"><span class="ry-muted">仅门店可见</span><br><span data-reason-summary></span></p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+        <p class="ry-toast" data-toast role="status" aria-live="polite" hidden></p>
+      </main>
+    </div>
+
+    <div class="ry-overlay" data-overlay hidden>
+      <section class="ry-dialog" role="dialog" aria-modal="true" aria-labelledby="ry-no-show-dialog-title">
+        <header class="ry-row ry-split"><h2 id="ry-no-show-dialog-title" data-dialog-title>确认标记爽约？</h2><button type="button" class="ry-text-button ry-close" aria-label="关闭" data-close>×</button></header>
+        <div class="ry-row ry-split ry-appointment"><strong>肩背舒缓 · #1042</strong><span class="ry-muted ry-numbers">12月07日 14:30–15:00</span></div>
+        <div data-mark-form>
+          <p class="ry-confirm-copy">请先核实顾客确实未到店。</p>
+          <p class="ry-warning"><span>标记后计入预约违规次数，可能触发预约限制。</span></p>
+          <div class="ry-row ry-end ry-dialog-footer"><button type="button" data-close>返回</button><button type="button" class="ry-danger" data-confirm-mark>确认标记爽约</button></div>
+        </div>
+        <div data-correct-form hidden>
+          <fieldset>
+            <legend>实际结果 <span class="ry-required">必选</span></legend>
+            <div class="ry-row ry-options">
+              <label><input type="radio" name="ry-correct-result" value="completed">已完成</label>
+              <label><input type="radio" name="ry-correct-result" value="cancelled">已取消</label>
+            </div>
+          </fieldset>
+          <label class="ry-field">核实原因 <span class="ry-required">必填</span>
+            <textarea data-reason rows="3" maxlength="500" placeholder="填写核实依据，仅门店可见"></textarea>
+          </label>
+          <div class="ry-counter ry-muted" data-counter>0 / 500</div>
+          <p class="ry-muted ry-context">更正后，这次爽约退出违规计次。</p>
+          <div class="ry-row ry-end ry-dialog-footer"><button type="button" data-close>返回</button><button type="button" class="ry-primary" data-confirm-correct disabled>确认更正</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<style>
+  #ry-admin-no-show {
+    color-scheme: light dark;
+    --ry-paper: light-dark(#f7f5ef,#1c2729);
+    --ry-surface: light-dark(#fffefa,#243134);
+    --ry-ink: light-dark(#24383d,#edf2ef);
+    --ry-muted: light-dark(#566b70,#b4c3c1);
+    --ry-line: light-dark(#dde6e1,#405254);
+    --ry-soft: light-dark(#e8f1ef,#304743);
+    --ry-primary: light-dark(#14505d,#a9d7d2);
+    --ry-on-primary: light-dark(#fffdfa,#163232);
+    --ry-deep: #0c303b;
+    --ry-nav-selected: #245661;
+    --ry-nav-text: #f5efdd;
+    --ry-amber: light-dark(#77521e,#f3d5a8);
+    --ry-amber-soft: light-dark(#f8efdf,#3c3122);
+    --ry-danger: light-dark(#a33933,#f0a49e);
+    --ry-danger-soft: light-dark(#f8e9e6,#462d2c);
+    --ry-danger-contrast: light-dark(#fffefa,#2b1715);
+    --ry-success: light-dark(#27604a,#b2dfbc);
+    --ry-success-soft: light-dark(#e9f3e9,#30483c);
+    --ry-overlay: light-dark(#18363f66,#070e11a8);
+    color: var(--ry-ink);
+    font: 14px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  #ry-admin-no-show * { box-sizing: border-box; }
+  #ry-admin-no-show [hidden] { display: none !important; }
+  #ry-admin-no-show :is(h1,h2,h3,p,dl,dd,ol,fieldset) { margin: 0; }
+  #ry-admin-no-show h1 { font-size: 23px; }
+  #ry-admin-no-show h2 { font-size: 18px; }
+  #ry-admin-no-show h3 { font-size: 15px; }
+  #ry-admin-no-show small { display: block; font-size: 12px; }
+  #ry-admin-no-show :is(button,select,textarea) { font: inherit; color: inherit; }
+  #ry-admin-no-show button { padding: 5px 12px; border: 1px solid var(--ry-line); border-radius: 5px; background: var(--ry-surface); }
+  #ry-admin-no-show button:disabled { opacity: .48; cursor: not-allowed; }
+  #ry-admin-no-show :is(.ry-primary,.ry-current) { color: var(--ry-on-primary); background: var(--ry-primary); border-color: var(--ry-primary); }
+  #ry-admin-no-show .ry-text-button { border: 0; color: var(--ry-primary); background: transparent; padding-inline: 0; }
+  #ry-admin-no-show .ry-danger-outline { color: var(--ry-danger); border-color: color-mix(in srgb,var(--ry-danger) 47%,var(--ry-line)); }
+  #ry-admin-no-show .ry-danger { color: var(--ry-danger-contrast); background: var(--ry-danger); border-color: var(--ry-danger); }
+  #ry-admin-no-show .ry-tools { margin-bottom: 9px; }
+  #ry-admin-no-show .ry-product { min-height: 508px; display: flex; position: relative; background: var(--ry-paper); border: 1px solid var(--ry-line); border-radius: 8px; overflow: hidden; }
+  #ry-admin-no-show .ry-product[data-dialog-open="correct"] { min-height: 530px; }
+  #ry-admin-no-show .ry-rail { flex: 0 0 164px; background: var(--ry-deep); color: var(--ry-nav-text); padding: 8px; }
+  #ry-admin-no-show .ry-brand { display: flex; align-items: center; gap: 8px; padding: 7px 3px 17px; font-weight: 600; white-space: nowrap; }
+  #ry-admin-no-show .ry-brand small { opacity: .82; font-weight: 400; }
+  #ry-admin-no-show .ry-seal { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #c7a66a; color: #efd5a3; border-radius: 50%; }
+  #ry-admin-no-show .ry-rail-item { display: flex; align-items: center; gap: 7px; padding: 8px; width: 100%; margin-bottom: 5px; }
+  #ry-admin-no-show .ry-rail-active { background: var(--ry-nav-selected); border-color: var(--ry-nav-selected); }
+  #ry-admin-no-show :is(.ry-rail,.ry-warning) svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  #ry-admin-no-show .ry-desk { flex: 1; min-width: 0; }
+  #ry-admin-no-show :is(.ry-top,.ry-tabs) { display: flex; justify-content: space-between; align-items: center; padding: 6px 13px; background: var(--ry-surface); border-bottom: 1px solid var(--ry-line); gap: 6px; }
+  #ry-admin-no-show .ry-tabs { justify-content: flex-start; flex-wrap: wrap; }
+  #ry-admin-no-show .ry-tab { padding: 3px 8px; border: 1px solid var(--ry-line); border-radius: 4px; white-space: nowrap; }
+  #ry-admin-no-show .ry-tab.ry-current { border-color: var(--ry-primary); }
+  #ry-admin-no-show .ry-avatar { padding: 3px 6px; border-radius: 50%; color: var(--ry-primary); background: var(--ry-soft); }
+  #ry-admin-no-show .ry-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #ry-admin-no-show .ry-split { justify-content: space-between; }
+  #ry-admin-no-show .ry-end { justify-content: flex-end; }
+  #ry-admin-no-show .ry-muted, #ry-admin-no-show .ry-crumbs { color: var(--ry-muted); }
+  #ry-admin-no-show .ry-numbers, #ry-admin-no-show .ry-count { font-variant-numeric: tabular-nums; }
+  #ry-admin-no-show .ry-content { position: relative; padding: 20px; }
+  #ry-admin-no-show .ry-filters { align-items: flex-end; margin: 13px 0 15px; }
+  #ry-admin-no-show .ry-list-toolbar { justify-content: space-between; margin-bottom: 8px; }
+  #ry-admin-no-show .ry-count { margin-left: 4px; }
+  #ry-admin-no-show .ry-field { display: block; }
+  #ry-admin-no-show :is(select,textarea) { padding: 6px 9px; border: 1px solid var(--ry-line); border-radius: 5px; background: var(--ry-surface); }
+  #ry-admin-no-show .ry-field select { display: block; margin-top: 3px; min-width: 116px; }
+  #ry-admin-no-show :is(.ry-table-head,.ry-table-row) { display: grid; grid-template-columns: minmax(96px,1.45fr) minmax(56px,1fr) 46px 54px 58px 32px; align-items: center; gap: 6px; padding: 9px; border-bottom: 1px solid var(--ry-line); }
+  #ry-admin-no-show .ry-table-head { background: var(--ry-soft); font-size: 12px; font-weight: 600; }
+  #ry-admin-no-show .ry-table-row { background: var(--ry-surface); }
+  #ry-admin-no-show .ry-pagination { justify-content: flex-end; font-size: 12px; padding-top: 11px; }
+  #ry-admin-no-show .ry-page-number { min-width: 24px; padding: 2px 5px; text-align: center; background: var(--ry-soft); border-radius: 4px; color: var(--ry-primary); }
+  #ry-admin-no-show .ry-task { color: var(--ry-amber); }
+  #ry-admin-no-show .ry-empty { text-align: center; padding: 25px 8px; border-bottom: 1px solid var(--ry-line); }
+  #ry-admin-no-show .ry-summary { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; margin-top: 14px; background: var(--ry-surface); border: 1px solid var(--ry-line); border-radius: 7px; }
+  #ry-admin-no-show .ry-badge { display: inline-block; justify-self: start; padding: 1px 7px; border-radius: 4px; color: var(--ry-primary); background: var(--ry-soft); font-size: 12px; white-space: nowrap; }
+  #ry-admin-no-show [data-tone="no-show"] { color: var(--ry-danger); background: var(--ry-danger-soft); }
+  #ry-admin-no-show [data-tone="completed"] { color: var(--ry-success); background: var(--ry-success-soft); }
+  #ry-admin-no-show [data-tone="cancelled"] { color: var(--ry-muted); background: color-mix(in srgb,var(--ry-line) 63%,var(--ry-surface)); }
+  #ry-admin-no-show .ry-columns { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 19px; margin-top: 19px; }
+  #ry-admin-no-show .ry-history { border-left: 1px solid var(--ry-line); padding-left: 17px; }
+  #ry-admin-no-show .ry-history ol { list-style: none; border-left: 1px solid var(--ry-line); padding: 0; margin: 12px 0 0 5px; }
+  #ry-admin-no-show .ry-history li { position: relative; padding: 0 0 12px 15px; }
+  #ry-admin-no-show .ry-history li::before { content: ""; position: absolute; top: 6px; left: -4px; border-radius: 50%; width: 7px; height: 7px; background: var(--ry-primary); }
+  #ry-admin-no-show .ry-history small { margin-top: 2px; color: var(--ry-muted); }
+  #ry-admin-no-show p.ry-history-result { margin-top: 3px; }
+  #ry-admin-no-show p.ry-history-reason { margin-top: 5px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  #ry-admin-no-show .ry-facts { margin-top: 5px; }
+  #ry-admin-no-show .ry-facts > div { display: grid; grid-template-columns: 102px minmax(0,1fr); align-items: center; gap: 9px; padding: 10px 0; border-bottom: 1px solid var(--ry-line); }
+  #ry-admin-no-show .ry-facts dt { color: var(--ry-muted); font-size: 13px; }
+  #ry-admin-no-show .ry-facts button { padding-block: 0; }
+  #ry-admin-no-show .ry-toast { position: absolute; z-index: 1; top: 7px; left: 50%; transform: translateX(-50%); white-space: nowrap; border-radius: 5px; padding: 6px 10px; background: var(--ry-success-soft); color: var(--ry-success); }
+  #ry-admin-no-show .ry-overlay { position: absolute; z-index: 2; inset: 0; display: flex; justify-content: center; align-items: flex-start; padding: 54px 12px 12px; background: var(--ry-overlay); }
+  #ry-admin-no-show .ry-dialog { width: min(455px,100%); padding: 17px; background: var(--ry-surface); border-radius: 8px; box-shadow: 0 12px 35px #102b3955; }
+  #ry-admin-no-show .ry-close { font-size: 21px; line-height: 1; padding-inline: 5px; }
+  #ry-admin-no-show .ry-appointment { padding: 8px 10px; margin: 10px 0 14px; background: var(--ry-soft); border-radius: 5px; }
+  #ry-admin-no-show p.ry-warning { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; padding: 8px 10px; color: var(--ry-amber); background: var(--ry-amber-soft); border-radius: 5px; }
+  #ry-admin-no-show .ry-warning svg { margin-top: 2px; }
+  #ry-admin-no-show fieldset { padding: 0; border: 0; margin-bottom: 13px; }
+  #ry-admin-no-show .ry-options { gap: 16px; }
+  #ry-admin-no-show .ry-options label { display: flex; gap: 6px; align-items: center; min-height: 32px; }
+  #ry-admin-no-show .ry-options input { accent-color: var(--ry-primary); }
+  #ry-admin-no-show .ry-required { font-size: 12px; color: var(--ry-muted); }
+  #ry-admin-no-show textarea { display: block; width: 100%; margin-top: 5px; min-height: 73px; resize: vertical; max-height: 112px; }
+  #ry-admin-no-show .ry-counter { text-align: right; margin-top: 3px; font-size: 12px; }
+  #ry-admin-no-show .ry-context { font-size: 12px; }
+  #ry-admin-no-show .ry-dialog-footer { margin-top: 13px; }
+  @media (max-width: 635px) {
+    #ry-admin-no-show .ry-product { display: block; min-height: 555px; }
+    #ry-admin-no-show .ry-product[data-dialog-open="correct"] { min-height: 580px; }
+    #ry-admin-no-show .ry-rail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+    #ry-admin-no-show .ry-rail-item { width: auto; margin: 0; padding: 5px 7px; }
+    #ry-admin-no-show .ry-brand { padding: 0 3px; }
+    #ry-admin-no-show :is(.ry-brand small,.ry-rail-item svg,.ry-account,.ry-table-head) { display: none; }
+    #ry-admin-no-show .ry-content { padding: 12px; }
+    #ry-admin-no-show .ry-table-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #ry-admin-no-show .ry-columns { grid-template-columns: minmax(0,1fr); }
+    #ry-admin-no-show .ry-history { border-left: 0; border-top: 1px solid var(--ry-line); padding: 9px 0 0; }
+    #ry-admin-no-show .ry-facts > div { grid-template-columns: 88px minmax(0,1fr); }
+    #ry-admin-no-show .ry-overlay { padding-top: 31px; }
+  }
+  @media (pointer: coarse) {
+    #ry-admin-no-show button, #ry-admin-no-show .ry-options label { min-height: 44px; }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('ry-admin-no-show');
+  if (!root) return;
+  const get = (selector) => root.querySelector(selector);
+  const statusLabels = { confirmed: '已预约', 'no-show': '已爽约', completed: '已完成', cancelled: '已取消' };
+  const emptyLabels = { service: '暂无待结单预约', all: '暂无待处理预约', notification: '暂无待告知预约' };
+  const firstState = { page: 'list', phase: 'confirmed', mode: 'pending', filter: 'service', visited: false };
+  const overlay = get('[data-overlay]');
+  const dialog = get('.ry-dialog');
+  const reason = get('[data-reason]');
+  const toast = get('[data-toast]');
+  let state = { ...firstState };
+  let activeDialog = '';
+  let correctionReason = '';
+  let phoneVisible = false;
+  let returnFocus;
+  let toastTimer;
+
+  function render() {
+    const { page, phase, mode, filter, visited } = state;
+    const needsResolution = phase === 'confirmed';
+    const correctionAvailable = phase === 'no-show';
+    const corrected = phase === 'completed' || phase === 'cancelled';
+    const showRow = mode === 'all' || (needsResolution && filter !== 'notification');
+    get('[data-list-view]').hidden = page !== 'list';
+    get('[data-detail-view]').hidden = page !== 'detail';
+    get('[data-crumb]').textContent = page === 'detail' ? '预约详情' : '预约列表';
+    get('[data-list-tab]').classList.toggle('ry-current', page === 'list');
+    get('[data-detail-tab]').classList.toggle('ry-current', page === 'detail');
+    get('[data-detail-tab]').hidden = !visited;
+    for (const control of root.querySelectorAll('[data-mode]')) {
+      const selected = control.dataset.mode === mode;
+      control.classList.toggle('ry-current', selected);
+      control.setAttribute('aria-pressed', String(selected));
+    }
+    get('[data-pending-filter]').hidden = mode === 'all';
+    get('[data-filter]').value = filter;
+    get('[data-count]').textContent = needsResolution ? '1' : '0';
+    get('[data-booking-row]').hidden = !showRow;
+    get('[data-empty]').hidden = showRow;
+    get('[data-empty]').textContent = emptyLabels[filter];
+    get('[data-total]').textContent = showRow ? '共 1 条' : '共 0 条';
+    get('[data-task]').textContent = needsResolution ? '待结单' : '—';
+    for (const badge of root.querySelectorAll('[data-list-status], [data-detail-status]')) {
+      badge.textContent = statusLabels[phase];
+      badge.dataset.tone = phase;
+    }
+    get('[data-pending-actions]').hidden = !needsResolution;
+    get('[data-resolution-row]').hidden = !needsResolution;
+    get('[data-correct-action]').hidden = !correctionAvailable;
+    get('[data-marked-event]').hidden = needsResolution;
+    get('[data-corrected-event]').hidden = !corrected;
+    get('[data-corrected-result]').textContent = corrected ? statusLabels[phase] : '';
+    get('[data-reason-summary]').textContent = corrected ? correctionReason : '';
+    get('[data-cancelled-reason]').hidden = phase !== 'cancelled';
+    get('[data-phone]').textContent = phoneVisible ? '138 0000 0000' : '138****0000';
+    get('[data-phone-toggle]').textContent = phoneVisible ? '隐藏号码' : '查看号码';
+  }
+
+  function changed() {
+    render();
+  }
+
+  function feedback(text) {
+    clearTimeout(toastTimer);
+    toast.textContent = text;
+    toast.hidden = false;
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+  }
+
+  function updateCorrectionForm() {
+    get('[data-counter]').textContent = reason.value.length + ' / 500';
+    get('[data-confirm-correct]').disabled = !reason.value.trim() || !get('input[name="ry-correct-result"]:checked');
+  }
+
+  function showDialog(kind, element) {
+    if (kind === 'mark' ? state.phase !== 'confirmed' : state.phase !== 'no-show') return;
+    returnFocus = element;
+    activeDialog = kind;
+    get('.ry-product').dataset.dialogOpen = kind;
+    get('[data-dialog-title]').textContent = kind === 'mark' ? '确认标记爽约？' : '更正爽约';
+    get('[data-mark-form]').hidden = kind !== 'mark';
+    get('[data-correct-form]').hidden = kind !== 'correct';
+    reason.value = '';
+    for (const option of root.querySelectorAll('input[name="ry-correct-result"]')) option.checked = false;
+    updateCorrectionForm();
+    overlay.hidden = false;
+    get('.ry-desk').inert = true;
+    get('.ry-rail').inert = true;
+    dialog.querySelector('[data-close]').focus();
+  }
+
+  function closeDialog(restoreFocus = true) {
+    if (!activeDialog) return;
+    activeDialog = '';
+    delete get('.ry-product').dataset.dialogOpen;
+    overlay.hidden = true;
+    get('.ry-desk').inert = false;
+    get('.ry-rail').inert = false;
+    if (restoreFocus) returnFocus?.focus();
+    returnFocus = undefined;
+  }
+
+  function navigate(page) {
+    state.page = page;
+    if (page === 'detail') state.visited = true;
+    phoneVisible = false;
+    toast.hidden = true;
+    changed();
+  }
+
+  root.addEventListener('input', (event) => {
+    if (event.target === reason) updateCorrectionForm();
+  });
+  root.addEventListener('change', (event) => {
+    if (event.target.name === 'ry-correct-result') updateCorrectionForm();
+  });
+  root.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled) return;
+    if (button.matches('[data-reset]')) {
+      closeDialog(false);
+      clearTimeout(toastTimer);
+      correctionReason = '';
+      phoneVisible = false;
+      toast.hidden = true;
+      get('[data-filters] select').selectedIndex = 0;
+      state = { ...firstState };
+      changed();
+    }
+    if (button.matches('[data-open]')) showDialog(button.dataset.open, button);
+    if (button.matches('[data-close]')) closeDialog();
+    if (button.matches('[data-list]')) navigate('list');
+    if (button.matches('[data-detail]')) navigate('detail');
+    if (button.matches('[data-mode]')) { state.mode = button.dataset.mode; changed(); }
+    if (button.matches('[data-query]')) { state.filter = get('[data-filter]').value; changed(); }
+    if (button.matches('[data-refresh]')) { render(); feedback('列表已刷新'); }
+    if (button.matches('[data-phone-toggle]')) { phoneVisible = !phoneVisible; render(); }
+    if (button.matches('[data-other-action]')) feedback('补记完成沿用现有流程');
+    if (button.matches('[data-confirm-mark]') && activeDialog === 'mark' && state.phase === 'confirmed') {
+      state.phase = 'no-show';
+      closeDialog(false);
+      changed();
+      feedback('已标记爽约');
+      get('[data-correct-action]').focus();
+    }
+    if (button.matches('[data-confirm-correct]') && activeDialog === 'correct' && state.phase === 'no-show') {
+      const option = get('input[name="ry-correct-result"]:checked');
+      if (!option || !reason.value.trim()) return;
+      correctionReason = reason.value.trim();
+      state.phase = option.value;
+      closeDialog(false);
+      changed();
+      feedback('爽约已更正');
+      get('[data-detail-view] [data-list]').focus();
+    }
+  });
+  root.addEventListener('keydown', (event) => {
+    if (!activeDialog) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeDialog();
+    }
+    if (event.key !== 'Tab' || !dialog.contains(document.activeElement)) return;
+    const controls = [...dialog.querySelectorAll('button:not(:disabled), textarea, input')].filter((control) => !control.closest('[hidden]'));
+    if (event.shiftKey && document.activeElement === controls[0]) {
+      event.preventDefault();
+      controls.at(-1).focus();
+    }
+    if (!event.shiftKey && document.activeElement === controls.at(-1)) {
+      event.preventDefault();
+      controls[0].focus();
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
